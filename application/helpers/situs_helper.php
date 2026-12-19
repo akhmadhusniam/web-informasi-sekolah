@@ -36,3 +36,29 @@ function paragraf($teks){
 function bagikan_wa($teks,$url){
 	return 'https://wa.me/?text='.rawurlencode($teks."\n".$url);
 }
+
+// foto unggahan: ditegakkan, dikecilkan tanpa mengubah bentuk, dan data EXIF (termasuk lokasi GPS) dibuang
+// shortcut: arah EXIF yang tercermin (2, 4, 5, 7) diabaikan, tambahkan imageflip() bila ada kamera yang memakainya
+function rapikan_foto($path,$maks){
+	$info=@getimagesize($path);
+	if(!$info || !in_array($info[2],array(IMAGETYPE_JPEG,IMAGETYPE_PNG))) return FALSE;
+	if(!function_exists('imagecreatetruecolor')){
+		log_message('error','Foto disimpan apa adanya karena ekstensi PHP gd tidak aktif: '.basename($path));
+		return FALSE;
+	}
+	@ini_set('memory_limit','512M'); // foto HP 50 MP butuh sekitar 200 MB saat dibuka
+	$jpeg=$info[2]===IMAGETYPE_JPEG;
+	$asal=$jpeg ? @imagecreatefromjpeg($path) : @imagecreatefrompng($path);
+	if(!$asal) return FALSE;
+	$skala=min(1,$maks/max($info[0],$info[1]));
+	$l=max(1,(int)round($info[0]*$skala)); $t=max(1,(int)round($info[1]*$skala));
+	$hasil=imagecreatetruecolor($l,$t);
+	imagealphablending($hasil,FALSE);
+	imagesavealpha($hasil,TRUE);
+	imagecopyresampled($hasil,$asal,0,0,0,0,$l,$t,$info[0],$info[1]);
+	$exif=$jpeg && function_exists('exif_read_data') ? @exif_read_data($path) : FALSE;
+	$putar=array(3=>180,6=>270,8=>90);
+	$arah=isset($exif['Orientation']) ? (int)$exif['Orientation'] : 1;
+	if(isset($putar[$arah])) $hasil=imagerotate($hasil,$putar[$arah],0);
+	return $jpeg ? imagejpeg($hasil,$path,82) : imagepng($hasil,$path);
+}

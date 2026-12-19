@@ -33,17 +33,7 @@ class Pengguna extends CI_Controller{
 	                if ($this->upload->do_upload('filefoto'))
 	                {
 	                        $gbr = $this->upload->data();
-	                        //Compress Image
-	                        $config['image_library']='gd2';
-	                        $config['source_image']='./assets/images/'.$gbr['file_name'];
-	                        $config['create_thumb']= FALSE;
-	                        $config['maintain_ratio']= FALSE;
-	                        $config['quality']= '60%';
-	                        $config['width']= 300;
-	                        $config['height']= 300;
-	                        $config['new_image']= './assets/images/'.$gbr['file_name'];
-	                        $this->load->library('image_lib', $config);
-	                        $this->image_lib->resize();
+	                        rapikan_foto($gbr['full_path'],600);
 
 	                        $gambar=$gbr['file_name'];
 	                        $nama=$this->input->post('xnama');
@@ -102,17 +92,7 @@ class Pengguna extends CI_Controller{
 	                if ($this->upload->do_upload('filefoto'))
 	                {
 	                        $gbr = $this->upload->data();
-	                        //Compress Image
-	                        $config['image_library']='gd2';
-	                        $config['source_image']='./assets/images/'.$gbr['file_name'];
-	                        $config['create_thumb']= FALSE;
-	                        $config['maintain_ratio']= FALSE;
-	                        $config['quality']= '60%';
-	                        $config['width']= 300;
-	                        $config['height']= 300;
-	                        $config['new_image']= './assets/images/'.$gbr['file_name'];
-	                        $this->load->library('image_lib', $config);
-	                        $this->image_lib->resize();
+	                        rapikan_foto($gbr['full_path'],600);
 
 	                        $gambar=$gbr['file_name'];
 	                        $kode=$this->input->post('kode');

@@ -12,6 +12,7 @@ a:hover, a:focus { color: var(--hijau); }
 /* kerangka */
 .skin-blue .main-header .logo, .skin-blue .main-header .logo:hover { background: var(--hijau-tua); color: var(--kertas); font-size: 18px; font-weight: 700; }
 .logo-mini img { display: inline-block; }
+.img-circle { object-fit: cover; }
 .skin-blue .main-header .navbar { background: var(--kertas); border-bottom: 1px solid var(--garis); }
 .skin-blue .main-header .navbar .nav > li > a, .skin-blue .main-header .navbar .sidebar-toggle, .navbar-text { color: var(--tinta); }
 .skin-blue .main-header .navbar .nav > li > a:hover, .skin-blue .main-header .navbar .sidebar-toggle:hover { background: var(--kertas-teduh); color: var(--tinta); }
