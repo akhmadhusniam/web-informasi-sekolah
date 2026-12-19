@@ -43,9 +43,7 @@ class Tulisan extends CI_Controller{
 	                        $gambar=$gbr['file_name'];
 													$judul=strip_tags($this->input->post('xjudul'));
 													$isi=$this->input->post('xisi');
-													$string   = preg_replace('/[^a-zA-Z0-9 \&%|{.}=,?!*()"-_+$@;<>\']/', '', $judul);
-													$trim     = trim($string);
-													$slug     = strtolower(str_replace(" ", "-", $trim));
+													$slug=$this->slug_baru($judul);
 													$kategori_id=strip_tags($this->input->post('xkategori'));
 													$data=$this->m_kategori->get_kategori_byid($kategori_id);
 													$q=$data->row_array();
@@ -71,6 +69,15 @@ class Tulisan extends CI_Controller{
 
 	}
 
+	// alamat berita dari judulnya: huruf kecil, angka, tanda hubung, dan tidak kembar
+	private function slug_baru($judul){
+		$dasar=trim(preg_replace('/[^a-z0-9]+/','-',strtolower($judul)),'-') ?: 'berita';
+		$slug=$dasar;
+		for($n=2; $this->db->where('tulisan_slug',$slug)->count_all_results('tbl_tulisan'); $n++) $slug=$dasar.'-'.$n;
+		return $slug;
+	}
+
+	// alamat tidak ikut berubah saat judul diubah, supaya tautan yang sudah dibagikan tetap jalan
 	function update_tulisan(){
 
 	            $config['upload_path'] = './assets/images/'; //path folder
@@ -89,9 +96,6 @@ class Tulisan extends CI_Controller{
 	                        $tulisan_id=$this->input->post('kode');
 	                        $judul=strip_tags($this->input->post('xjudul'));
 													$isi=$this->input->post('xisi');
-													$string   = preg_replace('/[^a-zA-Z0-9 \&%|{.}=,?!*()"-_+$@;<>\']/', '', $judul);
-													$trim     = trim($string);
-													$slug     = strtolower(str_replace(" ", "-", $trim));
 													$kategori_id=strip_tags($this->input->post('xkategori'));
 													$data=$this->m_kategori->get_kategori_byid($kategori_id);
 													$q=$data->row_array();
@@ -103,22 +107,19 @@ class Tulisan extends CI_Controller{
 													$p=$user->row_array();
 													$user_id=$p['pengguna_id'];
 													$user_nama=$p['pengguna_nama'];
-													$this->m_tulisan->update_tulisan($tulisan_id,$judul,$isi,$kategori_id,$kategori_nama,$imgslider,$user_id,$user_nama,$gambar,$slug);
+													$this->m_tulisan->update_tulisan($tulisan_id,$judul,$isi,$kategori_id,$kategori_nama,$imgslider,$user_id,$user_nama,$gambar);
 													echo $this->session->set_flashdata('msg','info');
 													redirect('admin/tulisan');
 
 	                }else{
 	                    echo $this->session->set_flashdata('msg','warning');
-	                    redirect('admin/pengguna');
+	                    redirect('admin/tulisan');
 	                }
 
 	            }else{
 									$tulisan_id=$this->input->post('kode');
 									$judul=strip_tags($this->input->post('xjudul'));
 									$isi=$this->input->post('xisi');
-									$string   = preg_replace('/[^a-zA-Z0-9 \&%|{.}=,?!*()"-_+$@;<>\']/', '', $judul);
-									$trim     = trim($string);
-									$slug     = strtolower(str_replace(" ", "-", $trim));
 									$kategori_id=strip_tags($this->input->post('xkategori'));
 									$data=$this->m_kategori->get_kategori_byid($kategori_id);
 									$q=$data->row_array();
@@ -130,7 +131,7 @@ class Tulisan extends CI_Controller{
 									$p=$user->row_array();
 									$user_id=$p['pengguna_id'];
 									$user_nama=$p['pengguna_nama'];
-									$this->m_tulisan->update_tulisan_tanpa_img($tulisan_id,$judul,$isi,$kategori_id,$kategori_nama,$imgslider,$user_id,$user_nama,$slug);
+									$this->m_tulisan->update_tulisan_tanpa_img($tulisan_id,$judul,$isi,$kategori_id,$kategori_nama,$imgslider,$user_id,$user_nama);
 									echo $this->session->set_flashdata('msg','info');
 									redirect('admin/tulisan');
 	            }

@@ -57,7 +57,7 @@
             <div class="box-body">
               <div class="row">
                 <div class="col-md-10">
-                  <input type="text" name="xjudul" aria-label="Judul berita" class="form-control" placeholder="Judul berita atau artikel"
+                  <input type="text" name="xjudul" maxlength="100" aria-label="Judul berita" class="form-control" placeholder="Judul berita atau artikel"
                     required />
                 </div>
                 <!-- /.col -->
@@ -114,8 +114,8 @@
                       $kategori_nama = $i['kategori_nama'];
 
                       ?>
-                      <option value="<?php echo $kategori_id; ?>">
-                        <?php echo $kategori_nama; ?>
+                      <option value="<?php echo html_escape($kategori_id); ?>">
+                        <?php echo html_escape($kategori_nama); ?>
                       </option>
                     <?php endforeach; ?>
                   </select>
@@ -123,7 +123,7 @@
 
                 <div class="form-group">
                   <label>Gambar</label>
-                  <input type="file" name="filefoto" style="width: 100%;" required>
+                  <input type="file" name="filefoto" accept=".jpg,.jpeg,.png,.gif" style="width: 100%;" required>
                 </div>
                 <!-- /.form group -->
                 <div class="form-group">

@@ -58,8 +58,8 @@
             <div class="box-body">
               <div class="row">
                 <div class="col-md-10">
-                  <input type="hidden" name="kode" value="<?php echo $b['tulisan_id']; ?>">
-                  <input type="text" name="xjudul" aria-label="Judul berita" class="form-control" value="<?php echo $b['tulisan_judul']; ?>"
+                  <input type="hidden" name="kode" value="<?php echo html_escape($b['tulisan_id']); ?>">
+                  <input type="text" name="xjudul" maxlength="100" aria-label="Judul berita" class="form-control" value="<?php echo html_escape($b['tulisan_judul']); ?>"
                     placeholder="Judul berita atau artikel" required />
                 </div>
                 <!-- /.col -->
@@ -87,7 +87,7 @@
               </div>
               <div class="box-body">
 
-                <textarea id="ckeditor" name="xisi" required><?php echo $b['tulisan_isi']; ?></textarea>
+                <textarea id="ckeditor" name="xisi" required><?php echo html_escape($b['tulisan_isi']); ?></textarea>
 
               </div>
               <!-- /.box-body -->
@@ -122,7 +122,7 @@
 
                 <div class="form-group">
                   <label>Gambar</label>
-                  <input type="file" name="filefoto" style="width: 100%;">
+                  <input type="file" name="filefoto" accept=".jpg,.jpeg,.png,.gif" style="width: 100%;">
                 </div>
                 <!-- /.form group -->
                 <div class="form-group">

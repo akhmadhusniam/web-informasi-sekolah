@@ -51,6 +51,11 @@ $menu = array(
       label.htmlFor = isian.id;
     });
   });
+  <?php if ($this->session->flashdata('msg') === 'warning'): ?>
+  document.addEventListener('DOMContentLoaded', function () {
+    $.toast({ heading: 'Gagal', text: 'Data belum tersimpan karena berkas ditolak: jenisnya tidak didukung atau terlalu besar. Pakai <?php echo $kini === 'files' ? 'PDF, Word, PowerPoint, atau ZIP' : 'foto JPG, PNG, atau GIF'; ?>.', icon: 'error', hideAfter: false, position: 'bottom-right', bgColor: '#B3261E' });
+  });
+  <?php endif; ?>
   // tautan dari Beranda: admin/agenda#tambah langsung membuka formulir
   addEventListener('load', function () { if (location.hash === '#tambah') $('#myModal').modal('show'); });
 </script>

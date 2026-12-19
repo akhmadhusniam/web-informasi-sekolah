@@ -79,17 +79,17 @@
                         $file = $i['file_data'];
                         ?>
                         <tr>
-                          <td><?php echo $no; ?></td>
+                          <td><?php echo html_escape($no); ?></td>
                           <td><a
-                              href="<?php echo base_url() . 'admin/files/download/' . $id; ?>"><?php echo $judul; ?></a>
+                              href="<?php echo base_url() . 'admin/files/download/' . $id; ?>"><?php echo html_escape($judul); ?></a>
                           </td>
-                          <td><?php echo $tanggal; ?></td>
-                          <td><?php echo $oleh; ?></td>
-                          <td><?php echo $download; ?></td>
+                          <td><?php echo html_escape($tanggal); ?></td>
+                          <td><?php echo html_escape($oleh); ?></td>
+                          <td><?php echo html_escape($download); ?></td>
                           <td style="text-align:right;">
-                            <a class="btn" data-toggle="modal" data-target="#ModalEdit<?php echo $id; ?>"><span
+                            <a class="btn" data-toggle="modal" data-target="#ModalEdit<?php echo html_escape($id); ?>"><span
                                 class="fa fa-pencil"></span> Ubah</a>
-                            <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo $id; ?>"><span
+                            <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo html_escape($id); ?>"><span
                                 class="fa fa-trash"></span> Hapus</a>
                           </td>
                         </tr>
@@ -129,7 +129,7 @@
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">Judul</label>
               <div class="col-sm-7">
-                <input type="text" name="xjudul" class="form-control" id="inputUserName" placeholder="Judul" required>
+                <input type="text" name="xjudul" maxlength="120" class="form-control" id="inputUserName" placeholder="Judul" required>
               </div>
             </div>
             <div class="form-group">
@@ -142,13 +142,13 @@
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">Oleh</label>
               <div class="col-sm-7">
-                <input type="text" name="xoleh" class="form-control" id="inputUserName" placeholder="Oleh" required>
+                <input type="text" name="xoleh" maxlength="60" class="form-control" id="inputUserName" placeholder="Oleh" required>
               </div>
             </div>
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">File</label>
               <div class="col-sm-7">
-                <input type="file" name="filefoto" required>
+                <input type="file" name="filefoto" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip" required>
                 NB: file harus bertype pdf|doc|docx|ppt|pptx|zip. ukuran maksimal 2,7 MB.
               </div>
             </div>
@@ -174,7 +174,7 @@
     $file = $i['file_data'];
     ?>
     <!--Modal Edit Pengguna-->
-    <div class="modal fade" id="ModalEdit<?php echo $id; ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal fade" id="ModalEdit<?php echo html_escape($id); ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
           <div class="modal-header">
@@ -189,9 +189,9 @@
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">Judul</label>
                 <div class="col-sm-7">
-                  <input type="hidden" name="kode" value="<?php echo $id; ?>">
-                  <input type="hidden" name="file" value="<?php echo $file; ?>">
-                  <input type="text" name="xjudul" class="form-control" value="<?php echo $judul; ?>" id="inputUserName"
+                  <input type="hidden" name="kode" value="<?php echo html_escape($id); ?>">
+                  <input type="hidden" name="file" value="<?php echo html_escape($file); ?>">
+                  <input type="text" name="xjudul" maxlength="120" class="form-control" value="<?php echo html_escape($judul); ?>" id="inputUserName"
                     placeholder="Judul" required>
                 </div>
               </div>
@@ -199,20 +199,20 @@
                 <label for="inputUserName" class="col-sm-4 control-label">Deskripsi</label>
                 <div class="col-sm-7">
                   <textarea class="form-control" rows="3" name="xdeskripsi" placeholder="Deskripsi ..."
-                    required><?php echo $deskripsi; ?></textarea>
+                    required><?php echo html_escape($deskripsi); ?></textarea>
                 </div>
               </div>
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">Oleh</label>
                 <div class="col-sm-7">
-                  <input type="text" name="xoleh" class="form-control" value="<?php echo $oleh; ?>" id="inputUserName"
+                  <input type="text" name="xoleh" maxlength="60" class="form-control" value="<?php echo html_escape($oleh); ?>" id="inputUserName"
                     placeholder="Oleh" required>
                 </div>
               </div>
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">File</label>
                 <div class="col-sm-7">
-                  <input type="file" name="filefoto">
+                  <input type="file" name="filefoto" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip">
                   NB: file harus bertype pdf|doc|docx|ppt|pptx|zip. ukuran maksimal 2,7 MB.
                 </div>
               </div>
@@ -238,7 +238,7 @@
     $file = $i['file_data'];
     ?>
     <!--Modal Hapus Pengguna-->
-    <div class="modal fade" id="ModalHapus<?php echo $id; ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal fade" id="ModalHapus<?php echo html_escape($id); ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
           <div class="modal-header">
@@ -249,9 +249,9 @@
           <form class="form-horizontal" action="<?php echo base_url() . 'admin/files/hapus_file' ?>" method="post"
             enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
             <div class="modal-body">
-              <input type="hidden" name="kode" value="<?php echo $id; ?>" />
-              <input type="hidden" name="file" value="<?php echo $file; ?>">
-              <p>Apakah Anda yakin mau menghapus file <b><?php echo $judul; ?></b> ?</p>
+              <input type="hidden" name="kode" value="<?php echo html_escape($id); ?>" />
+              <input type="hidden" name="file" value="<?php echo html_escape($file); ?>">
+              <p>Apakah Anda yakin mau menghapus file <b><?php echo html_escape($judul); ?></b> ?</p>
 
             </div>
             <div class="modal-footer">

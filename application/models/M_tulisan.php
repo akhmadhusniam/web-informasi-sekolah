@@ -13,12 +13,12 @@ class M_tulisan extends CI_Model{
 		$hsl=$this->db->query("SELECT tbl_tulisan.*,DATE_FORMAT(tulisan_tanggal,'%d/%m/%Y') AS tanggal FROM tbl_tulisan where tulisan_id=?", array($kode));
 		return $hsl;
 	}
-	function update_tulisan($tulisan_id,$judul,$isi,$kategori_id,$kategori_nama,$imgslider,$user_id,$user_nama,$gambar,$slug){
-		$hsl=$this->db->query("update tbl_tulisan set tulisan_judul=?,tulisan_isi=?,tulisan_kategori_id=?,tulisan_kategori_nama=?,tulisan_img_slider=?,tulisan_pengguna_id=?,tulisan_author=?,tulisan_gambar=?,tulisan_slug=? where tulisan_id=?", array($judul,$isi,$kategori_id,$kategori_nama,$imgslider,$user_id,$user_nama,$gambar,$slug,$tulisan_id));
+	function update_tulisan($tulisan_id,$judul,$isi,$kategori_id,$kategori_nama,$imgslider,$user_id,$user_nama,$gambar){
+		$hsl=$this->db->query("update tbl_tulisan set tulisan_judul=?,tulisan_isi=?,tulisan_kategori_id=?,tulisan_kategori_nama=?,tulisan_img_slider=?,tulisan_pengguna_id=?,tulisan_author=?,tulisan_gambar=? where tulisan_id=?", array($judul,$isi,$kategori_id,$kategori_nama,$imgslider,$user_id,$user_nama,$gambar,$tulisan_id));
 		return $hsl;
 	}
-	function update_tulisan_tanpa_img($tulisan_id,$judul,$isi,$kategori_id,$kategori_nama,$imgslider,$user_id,$user_nama,$slug){
-		$hsl=$this->db->query("update tbl_tulisan set tulisan_judul=?,tulisan_isi=?,tulisan_kategori_id=?,tulisan_kategori_nama=?,tulisan_img_slider=?,tulisan_pengguna_id=?,tulisan_author=?,tulisan_slug=? where tulisan_id=?", array($judul,$isi,$kategori_id,$kategori_nama,$imgslider,$user_id,$user_nama,$slug,$tulisan_id));
+	function update_tulisan_tanpa_img($tulisan_id,$judul,$isi,$kategori_id,$kategori_nama,$imgslider,$user_id,$user_nama){
+		$hsl=$this->db->query("update tbl_tulisan set tulisan_judul=?,tulisan_isi=?,tulisan_kategori_id=?,tulisan_kategori_nama=?,tulisan_img_slider=?,tulisan_pengguna_id=?,tulisan_author=? where tulisan_id=?", array($judul,$isi,$kategori_id,$kategori_nama,$imgslider,$user_id,$user_nama,$tulisan_id));
 		return $hsl;
 	}
 	function hapus_tulisan($kode){

@@ -92,10 +92,10 @@
                                 src="<?php echo base_url() . 'assets/images/' . $photo; ?>"></td>
                           <?php endif; ?>
                           <td>
-                            <?php echo $nip; ?>
+                            <?php echo html_escape($nip); ?>
                           </td>
                           <td>
-                            <?php echo $nama; ?>
+                            <?php echo html_escape($nama); ?>
                           </td>
                           <td>
                             <?php echo $tmp_lahir . ', ' . $tgl_lahir; ?>
@@ -106,12 +106,12 @@
                             <td>Perempuan</td>
                           <?php endif; ?>
                           <td>
-                            <?php echo $mapel; ?>
+                            <?php echo html_escape($mapel); ?>
                           </td>
                           <td style="text-align:right;">
-                            <a class="btn" data-toggle="modal" data-target="#ModalEdit<?php echo $id; ?>"><span
+                            <a class="btn" data-toggle="modal" data-target="#ModalEdit<?php echo html_escape($id); ?>"><span
                                 class="fa fa-pencil"></span> Ubah</a>
-                            <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo $id; ?>"><span
+                            <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo html_escape($id); ?>"><span
                                 class="fa fa-trash"></span> Hapus</a>
                           </td>
                         </tr>
@@ -151,14 +151,14 @@
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">NIP</label>
               <div class="col-sm-7">
-                <input type="text" name="xnip" class="form-control" id="inputUserName" placeholder="NIP" required>
+                <input type="text" name="xnip" maxlength="30" class="form-control" id="inputUserName" placeholder="NIP" required>
               </div>
             </div>
 
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">Nama</label>
               <div class="col-sm-7">
-                <input type="text" name="xnama" class="form-control" id="inputUserName" placeholder="Nama" required>
+                <input type="text" name="xnama" maxlength="70" class="form-control" id="inputUserName" placeholder="Nama" required>
               </div>
             </div>
 
@@ -179,7 +179,7 @@
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">Tempat Lahir</label>
               <div class="col-sm-7">
-                <input type="text" name="xtmp_lahir" class="form-control" id="inputUserName" placeholder="Tempat Lahir"
+                <input type="text" name="xtmp_lahir" maxlength="80" class="form-control" id="inputUserName" placeholder="Tempat Lahir"
                   required>
               </div>
             </div>
@@ -187,7 +187,7 @@
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">Tanggal Lahir</label>
               <div class="col-sm-7">
-                <input type="text" name="xtgl_lahir" class="form-control" id="inputUserName"
+                <input type="text" name="xtgl_lahir" maxlength="80" class="form-control" id="inputUserName"
                   placeholder="Contoh: 25 September 1993" required>
               </div>
             </div>
@@ -195,7 +195,7 @@
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">Mata Pelajaran</label>
               <div class="col-sm-7">
-                <input type="text" name="xmapel" class="form-control" id="inputUserName"
+                <input type="text" name="xmapel" maxlength="120" class="form-control" id="inputUserName"
                   placeholder="Contoh: PPKN, Matematika" required>
               </div>
             </div>
@@ -203,7 +203,7 @@
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">Foto</label>
               <div class="col-sm-7">
-                <input type="file" name="filefoto" />
+                <input type="file" name="filefoto" accept=".jpg,.jpeg,.png,.gif" />
               </div>
             </div>
 
@@ -230,7 +230,7 @@
     $photo = $i['guru_photo'];
     ?>
 
-    <div class="modal fade" id="ModalEdit<?php echo $id; ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal fade" id="ModalEdit<?php echo html_escape($id); ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
           <div class="modal-header">
@@ -241,12 +241,12 @@
           <form class="form-horizontal" action="<?php echo base_url() . 'admin/guru/update_guru' ?>" method="post"
             enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
             <div class="modal-body">
-              <input type="hidden" name="kode" value="<?php echo $id; ?>" />
-              <input type="hidden" value="<?php echo $photo; ?>" name="gambar">
+              <input type="hidden" name="kode" value="<?php echo html_escape($id); ?>" />
+              <input type="hidden" value="<?php echo html_escape($photo); ?>" name="gambar">
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">NIP</label>
                 <div class="col-sm-7">
-                  <input type="text" name="xnip" value="<?php echo $nip; ?>" class="form-control" id="inputUserName"
+                  <input type="text" name="xnip" maxlength="30" value="<?php echo html_escape($nip); ?>" class="form-control" id="inputUserName"
                     placeholder="NIP" required>
                 </div>
               </div>
@@ -254,7 +254,7 @@
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">Nama</label>
                 <div class="col-sm-7">
-                  <input type="text" name="xnama" value="<?php echo $nama; ?>" class="form-control" id="inputUserName"
+                  <input type="text" name="xnama" maxlength="70" value="<?php echo html_escape($nama); ?>" class="form-control" id="inputUserName"
                     placeholder="Nama" required>
                 </div>
               </div>
@@ -287,7 +287,7 @@
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">Tempat Lahir</label>
                 <div class="col-sm-7">
-                  <input type="text" name="xtmp_lahir" value="<?php echo $tmp_lahir; ?>" class="form-control"
+                  <input type="text" name="xtmp_lahir" maxlength="80" value="<?php echo html_escape($tmp_lahir); ?>" class="form-control"
                     id="inputUserName" placeholder="Tempat Lahir" required>
                 </div>
               </div>
@@ -295,7 +295,7 @@
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">Tanggal Lahir</label>
                 <div class="col-sm-7">
-                  <input type="text" name="xtgl_lahir" value="<?php echo $tgl_lahir; ?>" class="form-control"
+                  <input type="text" name="xtgl_lahir" maxlength="80" value="<?php echo html_escape($tgl_lahir); ?>" class="form-control"
                     id="inputUserName" placeholder="Contoh: 25 September 1993" required>
                 </div>
               </div>
@@ -303,7 +303,7 @@
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">Mata Pelajaran</label>
                 <div class="col-sm-7">
-                  <input type="text" name="xmapel" value="<?php echo $mapel; ?>" class="form-control" id="inputUserName"
+                  <input type="text" name="xmapel" maxlength="120" value="<?php echo html_escape($mapel); ?>" class="form-control" id="inputUserName"
                     placeholder="Contoh: PPKN, Matematika" required>
                 </div>
               </div>
@@ -311,7 +311,7 @@
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">Foto</label>
                 <div class="col-sm-7">
-                  <input type="file" name="filefoto" />
+                  <input type="file" name="filefoto" accept=".jpg,.jpeg,.png,.gif" />
                 </div>
               </div>
 
@@ -338,7 +338,7 @@
     $photo = $i['guru_photo'];
     ?>
     <!--Modal Hapus Pengguna-->
-    <div class="modal fade" id="ModalHapus<?php echo $id; ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal fade" id="ModalHapus<?php echo html_escape($id); ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
           <div class="modal-header">
@@ -349,10 +349,10 @@
           <form class="form-horizontal" action="<?php echo base_url() . 'admin/guru/hapus_guru' ?>" method="post"
             enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
             <div class="modal-body">
-              <input type="hidden" name="kode" value="<?php echo $id; ?>" />
-              <input type="hidden" value="<?php echo $photo; ?>" name="gambar">
+              <input type="hidden" name="kode" value="<?php echo html_escape($id); ?>" />
+              <input type="hidden" value="<?php echo html_escape($photo); ?>" name="gambar">
               <p>Apakah Anda yakin mau menghapus guru <b>
-                  <?php echo $nama; ?>
+                  <?php echo html_escape($nama); ?>
                 </b> ?</p>
 
             </div>

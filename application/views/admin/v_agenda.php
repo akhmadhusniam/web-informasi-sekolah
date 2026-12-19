@@ -87,27 +87,27 @@
                         ?>
                         <tr>
                           <td>
-                            <?php echo $tanggal; ?>
+                            <?php echo html_escape($tanggal); ?>
                           </td>
                           <td>
-                            <?php echo $agenda_nama; ?>
+                            <?php echo html_escape($agenda_nama); ?>
                           </td>
-                          <td data-order="<?php echo $agenda_mulai; ?>">
+                          <td data-order="<?php echo html_escape($agenda_mulai); ?>">
                             <?php echo rentang_indo($agenda_mulai, $agenda_selesai); ?>
                           </td>
                           <td>
-                            <?php echo $agenda_tempat; ?>
+                            <?php echo html_escape($agenda_tempat); ?>
                           </td>
                           <td>
-                            <?php echo $agenda_waktu; ?>
+                            <?php echo html_escape($agenda_waktu); ?>
                           </td>
                           <td>
-                            <?php echo $agenda_author; ?>
+                            <?php echo html_escape($agenda_author); ?>
                           </td>
                           <td style="text-align:right;">
-                            <a class="btn" data-toggle="modal" data-target="#ModalEdit<?php echo $agenda_id; ?>"><span
+                            <a class="btn" data-toggle="modal" data-target="#ModalEdit<?php echo html_escape($agenda_id); ?>"><span
                                 class="fa fa-pencil"></span> Ubah</a>
-                            <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo $agenda_id; ?>"><span
+                            <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo html_escape($agenda_id); ?>"><span
                                 class="fa fa-trash"></span> Hapus</a>
                           </td>
                         </tr>
@@ -147,7 +147,7 @@
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">Nama Agenda</label>
               <div class="col-sm-7">
-                <input type="text" name="xnama_agenda" class="form-control" id="inputUserName" placeholder="Nama Agenda"
+                <input type="text" name="xnama_agenda" maxlength="200" class="form-control" id="inputUserName" placeholder="Nama Agenda"
                   required>
               </div>
             </div>
@@ -190,13 +190,13 @@
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">Tempat</label>
               <div class="col-sm-7">
-                <input type="text" name="xtempat" class="form-control" id="inputUserName" placeholder="Tempat" required>
+                <input type="text" name="xtempat" maxlength="90" class="form-control" id="inputUserName" placeholder="Tempat" required>
               </div>
             </div>
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">Waktu</label>
               <div class="col-sm-7">
-                <input type="text" name="xwaktu" class="form-control" id="inputUserName"
+                <input type="text" name="xwaktu" maxlength="30" class="form-control" id="inputUserName"
                   placeholder="Contoh: 10.30-11.00 WIB" required>
               </div>
             </div>
@@ -204,7 +204,7 @@
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">Keterangan</label>
               <div class="col-sm-7">
-                <textarea class="form-control" name="xketerangan" rows="2" placeholder="Keterangan ..."></textarea>
+                <textarea class="form-control" name="xketerangan" maxlength="200" rows="2" placeholder="Keterangan ..."></textarea>
               </div>
             </div>
 
@@ -232,7 +232,7 @@
     $tangal = $i['tanggal'];
     ?>
     <!--Modal Edit Pengguna-->
-    <div class="modal fade" id="ModalEdit<?php echo $agenda_id; ?>" tabindex="-1" role="dialog"
+    <div class="modal fade" id="ModalEdit<?php echo html_escape($agenda_id); ?>" tabindex="-1" role="dialog"
       aria-labelledby="myModalLabel">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -248,8 +248,8 @@
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">Nama Agenda</label>
                 <div class="col-sm-7">
-                  <input type="hidden" name="kode" value="<?php echo $agenda_id; ?>">
-                  <input type="text" name="xnama_agenda" class="form-control" value="<?php echo $agenda_nama; ?>"
+                  <input type="hidden" name="kode" value="<?php echo html_escape($agenda_id); ?>">
+                  <input type="text" name="xnama_agenda" maxlength="200" class="form-control" value="<?php echo html_escape($agenda_nama); ?>"
                     id="inputUserName" placeholder="Nama Agenda" required>
                 </div>
               </div>
@@ -257,7 +257,7 @@
                 <label for="inputUserName" class="col-sm-4 control-label">Deskripsi</label>
                 <div class="col-sm-7">
                   <textarea class="form-control" rows="3" name="xdeskripsi" placeholder="Deskripsi ..."
-                    required><?php echo $agenda_deskripsi; ?></textarea>
+                    required><?php echo html_escape($agenda_deskripsi); ?></textarea>
                 </div>
               </div>
 
@@ -268,7 +268,7 @@
                     <div class="input-group-addon">
                       <i class="fa fa-calendar"></i>
                     </div>
-                    <input type="text" name="xmulai" value="<?php echo $agenda_mulai; ?>"
+                    <input type="text" name="xmulai" value="<?php echo html_escape($agenda_mulai); ?>"
                       class="form-control pull-right datepicker3" required>
                   </div>
                 </div>
@@ -284,7 +284,7 @@
                     <div class="input-group-addon">
                       <i class="fa fa-calendar"></i>
                     </div>
-                    <input type="text" name="xselesai" value="<?php echo $agenda_selesai; ?>"
+                    <input type="text" name="xselesai" value="<?php echo html_escape($agenda_selesai); ?>"
                       class="form-control pull-right datepicker4" required>
                   </div>
                 </div>
@@ -294,14 +294,14 @@
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">Tempat</label>
                 <div class="col-sm-7">
-                  <input type="text" name="xtempat" class="form-control" value="<?php echo $agenda_tempat; ?>"
+                  <input type="text" name="xtempat" maxlength="90" class="form-control" value="<?php echo html_escape($agenda_tempat); ?>"
                     id="inputUserName" placeholder="Tempat" required>
                 </div>
               </div>
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">Waktu</label>
                 <div class="col-sm-7">
-                  <input type="text" name="xwaktu" class="form-control" value="<?php echo $agenda_waktu; ?>"
+                  <input type="text" name="xwaktu" maxlength="30" class="form-control" value="<?php echo html_escape($agenda_waktu); ?>"
                     id="inputUserName" placeholder="Contoh: 10.30-11.00 WIB" required>
                 </div>
               </div>
@@ -309,8 +309,8 @@
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">Keterangan</label>
                 <div class="col-sm-7">
-                  <textarea class="form-control" name="xketerangan" rows="2"
-                    placeholder="Keterangan ..."><?php echo $agenda_keterangan; ?></textarea>
+                  <textarea class="form-control" name="xketerangan" maxlength="200" rows="2"
+                    placeholder="Keterangan ..."><?php echo html_escape($agenda_keterangan); ?></textarea>
                 </div>
               </div>
 
@@ -338,7 +338,7 @@
     $tangal = $i['tanggal'];
     ?>
     <!--Modal Hapus Pengguna-->
-    <div class="modal fade" id="ModalHapus<?php echo $agenda_id; ?>" tabindex="-1" role="dialog"
+    <div class="modal fade" id="ModalHapus<?php echo html_escape($agenda_id); ?>" tabindex="-1" role="dialog"
       aria-labelledby="myModalLabel">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -350,9 +350,9 @@
           <form class="form-horizontal" action="<?php echo base_url() . 'admin/agenda/hapus_agenda' ?>" method="post"
             enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
             <div class="modal-body">
-              <input type="hidden" name="kode" value="<?php echo $agenda_id; ?>" />
+              <input type="hidden" name="kode" value="<?php echo html_escape($agenda_id); ?>" />
               <p>Apakah Anda yakin mau menghapus Pengguna <b>
-                  <?php echo $agenda_nama; ?>
+                  <?php echo html_escape($agenda_nama); ?>
                 </b> ?</p>
 
             </div>

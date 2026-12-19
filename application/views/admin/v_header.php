@@ -11,7 +11,7 @@
     <a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button"><span class="sr-only">Buka atau tutup menu</span></a>
     <div class="navbar-custom-menu">
       <ul class="nav navbar-nav">
-        <li class="hidden-xs"><p class="navbar-text"><?php echo $saya['pengguna_nama']; ?> (<?php echo $saya['pengguna_level'] == '1' ? 'Administrator' : 'Penulis'; ?>)</p></li>
+        <li class="hidden-xs"><p class="navbar-text"><?php echo html_escape($saya['pengguna_nama']); ?> (<?php echo $saya['pengguna_level'] == '1' ? 'Administrator' : 'Penulis'; ?>)</p></li>
         <li><a href="<?php echo base_url(); ?>" target="_blank">Lihat situs</a></li>
       </ul>
     </div>

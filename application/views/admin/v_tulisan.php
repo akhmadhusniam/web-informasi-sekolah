@@ -97,26 +97,26 @@
                               style="width:90px;">
                           </td>
                           <td>
-                            <?php echo $tulisan_judul; ?>
+                            <?php echo html_escape($tulisan_judul); ?>
                           </td>
 
                           <td>
-                            <?php echo $tulisan_tanggal; ?>
+                            <?php echo html_escape($tulisan_tanggal); ?>
                           </td>
                           <td>
-                            <?php echo $tulisan_author; ?>
+                            <?php echo html_escape($tulisan_author); ?>
                           </td>
                           <td>
-                            <?php echo $tulisan_views; ?>
+                            <?php echo html_escape($tulisan_views); ?>
                           </td>
                           <td>
-                            <?php echo $kategori_nama; ?>
+                            <?php echo html_escape($kategori_nama); ?>
                           </td>
                           <td style="text-align:right;">
                             <a class="btn"
                               href="<?php echo base_url() . 'admin/tulisan/get_edit/' . $tulisan_id; ?>"><span
                                 class="fa fa-pencil"></span> Ubah</a>
-                            <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo $tulisan_id; ?>"><span
+                            <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo html_escape($tulisan_id); ?>"><span
                                 class="fa fa-trash"></span> Hapus</a>
                           </td>
                         </tr>
@@ -148,7 +148,7 @@
     $tulisan_gambar = $i['tulisan_gambar'];
     ?>
     <!--Modal Hapus Pengguna-->
-    <div class="modal fade" id="ModalHapus<?php echo $tulisan_id; ?>" tabindex="-1" role="dialog"
+    <div class="modal fade" id="ModalHapus<?php echo html_escape($tulisan_id); ?>" tabindex="-1" role="dialog"
       aria-labelledby="myModalLabel">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -160,10 +160,10 @@
           <form class="form-horizontal" action="<?php echo base_url() . 'admin/tulisan/hapus_tulisan' ?>" method="post"
             enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
             <div class="modal-body">
-              <input type="hidden" name="kode" value="<?php echo $tulisan_id; ?>" />
-              <input type="hidden" value="<?php echo $tulisan_gambar; ?>" name="gambar">
+              <input type="hidden" name="kode" value="<?php echo html_escape($tulisan_id); ?>" />
+              <input type="hidden" value="<?php echo html_escape($tulisan_gambar); ?>" name="gambar">
               <p>Apakah Anda yakin mau menghapus Posting <b>
-                  <?php echo $tulisan_judul; ?>
+                  <?php echo html_escape($tulisan_judul); ?>
                 </b> ?</p>
 
             </div>

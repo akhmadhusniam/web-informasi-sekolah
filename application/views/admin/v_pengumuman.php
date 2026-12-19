@@ -78,15 +78,15 @@
 
                         ?>
                         <tr>
-                          <td><?php echo $no; ?></td>
-                          <td><?php echo $judul; ?></td>
-                          <td><?php echo $deskripsi; ?></td>
-                          <td><?php echo $tanggal; ?></td>
-                          <td><?php echo $author; ?></td>
+                          <td><?php echo html_escape($no); ?></td>
+                          <td><?php echo html_escape($judul); ?></td>
+                          <td><?php echo html_escape($deskripsi); ?></td>
+                          <td><?php echo html_escape($tanggal); ?></td>
+                          <td><?php echo html_escape($author); ?></td>
                           <td style="text-align:right;">
-                            <a class="btn" data-toggle="modal" data-target="#ModalEdit<?php echo $id; ?>"><span
+                            <a class="btn" data-toggle="modal" data-target="#ModalEdit<?php echo html_escape($id); ?>"><span
                                 class="fa fa-pencil"></span> Ubah</a>
-                            <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo $id; ?>"><span
+                            <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo html_escape($id); ?>"><span
                                 class="fa fa-trash"></span> Hapus</a>
                           </td>
                         </tr>
@@ -126,7 +126,7 @@
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">Judul</label>
               <div class="col-sm-7">
-                <input type="text" name="xjudul" class="form-control" id="inputUserName" placeholder="Judul" required>
+                <input type="text" name="xjudul" maxlength="150" class="form-control" id="inputUserName" placeholder="Judul" required>
               </div>
             </div>
             <div class="form-group">
@@ -156,7 +156,7 @@
     $tanggal = $i['tanggal'];
     ?>
     <!--Modal Edit Pengguna-->
-    <div class="modal fade" id="ModalEdit<?php echo $id; ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal fade" id="ModalEdit<?php echo html_escape($id); ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
           <div class="modal-header">
@@ -171,8 +171,8 @@
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">Judul</label>
                 <div class="col-sm-7">
-                  <input type="hidden" name="kode" value="<?php echo $id; ?>">
-                  <input type="text" name="xjudul" class="form-control" value="<?php echo $judul; ?>" id="inputUserName"
+                  <input type="hidden" name="kode" value="<?php echo html_escape($id); ?>">
+                  <input type="text" name="xjudul" maxlength="150" class="form-control" value="<?php echo html_escape($judul); ?>" id="inputUserName"
                     placeholder="Judul" required>
                 </div>
               </div>
@@ -180,7 +180,7 @@
                 <label for="inputUserName" class="col-sm-4 control-label">Deskripsi</label>
                 <div class="col-sm-7">
                   <textarea class="form-control" rows="3" name="xdeskripsi" placeholder="Deskripsi ..."
-                    required><?php echo $deskripsi; ?></textarea>
+                    required><?php echo html_escape($deskripsi); ?></textarea>
                 </div>
               </div>
 
@@ -203,7 +203,7 @@
     $tanggal = $i['tanggal'];
     ?>
     <!--Modal Hapus Pengguna-->
-    <div class="modal fade" id="ModalHapus<?php echo $id; ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal fade" id="ModalHapus<?php echo html_escape($id); ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
           <div class="modal-header">
@@ -214,8 +214,8 @@
           <form class="form-horizontal" action="<?php echo base_url() . 'admin/pengumuman/hapus_pengumuman' ?>"
             method="post" enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
             <div class="modal-body">
-              <input type="hidden" name="kode" value="<?php echo $id; ?>" />
-              <p>Apakah Anda yakin mau menghapus pengumuman <b><?php echo $judul; ?></b> ?</p>
+              <input type="hidden" name="kode" value="<?php echo html_escape($id); ?>" />
+              <p>Apakah Anda yakin mau menghapus pengumuman <b><?php echo html_escape($judul); ?></b> ?</p>
 
             </div>
             <div class="modal-footer">

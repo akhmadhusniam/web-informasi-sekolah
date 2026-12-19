@@ -76,23 +76,23 @@
                     ?>
                 <tr>
                   <td><img alt="" width="40" height="40" class="img-circle" src="<?php echo base_url().'assets/images/'.($pengguna_photo ?: 'user_blank.png');?>"></td>
-                  <td><?php echo $pengguna_nama;?></td>
-                  <td><?php echo $pengguna_email;?></td>
+                  <td><?php echo html_escape($pengguna_nama); ?></td>
+                  <td><?php echo html_escape($pengguna_email); ?></td>
                   <?php if($pengguna_jenkel=='L'):?>
                         <td>Laki-Laki</td>
                   <?php else:?>
                         <td>Perempuan</td>
                   <?php endif;?>
-                  <td><?php echo $pengguna_nohp;?></td>
+                  <td><?php echo html_escape($pengguna_nohp); ?></td>
                   <?php if($pengguna_level=='1'):?>
                         <td>Administrator</td>
                   <?php else:?>
                         <td>Author</td>
                   <?php endif;?>
                   <td style="text-align:right;">
-                        <a class="btn" data-toggle="modal" data-target="#ModalEdit<?php echo $pengguna_id;?>"><span class="fa fa-pencil"></span> Ubah</a>
-                        <form action="<?php echo base_url().'admin/pengguna/reset_password'?>" method="post" style="display:inline"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>"><input type="hidden" name="kode" value="<?php echo $pengguna_id;?>"><button type="submit" class="btn btn-link" ><span class="fa fa-refresh"></span> Atur ulang sandi</button></form>
-                        <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo $pengguna_id;?>"><span class="fa fa-trash"></span> Hapus</a>
+                        <a class="btn" data-toggle="modal" data-target="#ModalEdit<?php echo html_escape($pengguna_id); ?>"><span class="fa fa-pencil"></span> Ubah</a>
+                        <form action="<?php echo base_url().'admin/pengguna/reset_password'?>" method="post" style="display:inline"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>"><input type="hidden" name="kode" value="<?php echo html_escape($pengguna_id); ?>"><button type="submit" class="btn btn-link" ><span class="fa fa-refresh"></span> Atur ulang sandi</button></form>
+                        <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo html_escape($pengguna_id); ?>"><span class="fa fa-trash"></span> Hapus</a>
                   </td>
                 </tr>
 				<?php endforeach;?>
@@ -129,13 +129,13 @@
                                     <div class="form-group">
                                         <label for="inputUserName" class="col-sm-4 control-label">Nama</label>
                                         <div class="col-sm-7">
-                                            <input type="text" name="xnama" class="form-control" id="inputUserName" placeholder="Nama Lengkap" required>
+                                            <input type="text" name="xnama" maxlength="50" class="form-control" id="inputUserName" placeholder="Nama Lengkap" required>
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label for="inputEmail3" class="col-sm-4 control-label">Email</label>
                                         <div class="col-sm-7">
-                                            <input type="email" name="xemail" class="form-control" id="inputEmail3" placeholder="Email" required>
+                                            <input type="email" name="xemail" maxlength="50" class="form-control" id="inputEmail3" placeholder="Email" required>
                                         </div>
                                     </div>
                                     <div class="form-group">
@@ -154,7 +154,7 @@
                                     <div class="form-group">
                                         <label for="inputUserName" class="col-sm-4 control-label">Username</label>
                                         <div class="col-sm-7">
-                                            <input type="text" name="xusername" class="form-control" id="inputUserName" placeholder="Username" required>
+                                            <input type="text" name="xusername" maxlength="30" class="form-control" id="inputUserName" placeholder="Username" required>
                                         </div>
                                     </div>
                                     <div class="form-group">
@@ -172,7 +172,7 @@
                                     <div class="form-group">
                                         <label for="inputUserName" class="col-sm-4 control-label">Kontak Person</label>
                                         <div class="col-sm-7">
-                                            <input type="text" name="xkontak" class="form-control" id="inputUserName" placeholder="Kontak Person" required>
+                                            <input type="text" name="xkontak" maxlength="20" class="form-control" id="inputUserName" placeholder="Kontak Person" required>
                                         </div>
                                     </div>
                                     <div class="form-group">
@@ -187,7 +187,7 @@
                                     <div class="form-group">
                                         <label for="inputUserName" class="col-sm-4 control-label">Foto</label>
                                         <div class="col-sm-7">
-                                            <input type="file" name="filefoto" required/>
+                                            <input type="file" name="filefoto" accept=".jpg,.jpeg,.png,.gif" required/>
                                         </div>
                                     </div>
 
@@ -215,7 +215,7 @@
               $pengguna_photo=$i['pengguna_photo'];
             ?>
 	<!--Modal Edit Pengguna-->
-        <div class="modal fade" id="ModalEdit<?php echo $pengguna_id;?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal fade" id="ModalEdit<?php echo html_escape($pengguna_id); ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -228,14 +228,14 @@
                                     <div class="form-group">
                                         <label for="inputUserName" class="col-sm-4 control-label">Nama</label>
                                         <div class="col-sm-7">
-											<input type="hidden" name="kode" value="<?php echo $pengguna_id;?>"/>
-                                            <input type="text" name="xnama" class="form-control" id="inputUserName" value="<?php echo $pengguna_nama;?>" placeholder="Nama Lengkap" required>
+											<input type="hidden" name="kode" value="<?php echo html_escape($pengguna_id); ?>"/>
+                                            <input type="text" name="xnama" maxlength="50" class="form-control" id="inputUserName" value="<?php echo html_escape($pengguna_nama); ?>" placeholder="Nama Lengkap" required>
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label for="inputEmail3" class="col-sm-4 control-label">Email</label>
                                         <div class="col-sm-7">
-                                            <input type="email" name="xemail" class="form-control" value="<?php echo $pengguna_email;?>" id="inputEmail3" placeholder="Email" required>
+                                            <input type="email" name="xemail" maxlength="50" class="form-control" value="<?php echo html_escape($pengguna_email); ?>" id="inputEmail3" placeholder="Email" required>
                                         </div>
                                     </div>
                                     <div class="form-group">
@@ -265,7 +265,7 @@
                                     <div class="form-group">
                                         <label for="inputUserName" class="col-sm-4 control-label">Username</label>
                                         <div class="col-sm-7">
-                                            <input type="text" name="xusername" class="form-control" value="<?php echo $pengguna_username;?>" id="inputUserName" placeholder="Username" required>
+                                            <input type="text" name="xusername" maxlength="30" class="form-control" value="<?php echo html_escape($pengguna_username); ?>" id="inputUserName" placeholder="Username" required>
                                         </div>
                                     </div>
                                     <div class="form-group">
@@ -283,7 +283,7 @@
                                     <div class="form-group">
                                         <label for="inputUserName" class="col-sm-4 control-label">Kontak Person</label>
                                         <div class="col-sm-7">
-                                            <input type="text" name="xkontak" class="form-control" value="<?php echo $pengguna_nohp;?>" id="inputUserName" placeholder="Kontak Person" required>
+                                            <input type="text" name="xkontak" maxlength="20" class="form-control" value="<?php echo html_escape($pengguna_nohp); ?>" id="inputUserName" placeholder="Kontak Person" required>
                                         </div>
                                     </div>
                                     <div class="form-group">
@@ -303,7 +303,7 @@
                                     <div class="form-group">
                                         <label for="inputUserName" class="col-sm-4 control-label">Foto</label>
                                         <div class="col-sm-7">
-                                            <input type="file" name="filefoto"/>
+                                            <input type="file" name="filefoto" accept=".jpg,.jpeg,.png,.gif"/>
                                         </div>
                                     </div>
 
@@ -331,7 +331,7 @@
               $pengguna_photo=$i['pengguna_photo'];
             ?>
 	<!--Modal Hapus Pengguna-->
-        <div class="modal fade" id="ModalHapus<?php echo $pengguna_id;?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal fade" id="ModalHapus<?php echo html_escape($pengguna_id); ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -340,8 +340,8 @@
                     </div>
                     <form class="form-horizontal" action="<?php echo base_url().'admin/pengguna/hapus_pengguna'?>" method="post" enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
                     <div class="modal-body">
-							<input type="hidden" name="kode" value="<?php echo $pengguna_id;?>"/>
-                            <p>Apakah Anda yakin mau menghapus Pengguna <b><?php echo $pengguna_nama;?></b> ?</p>
+							<input type="hidden" name="kode" value="<?php echo html_escape($pengguna_id); ?>"/>
+                            <p>Apakah Anda yakin mau menghapus Pengguna <b><?php echo html_escape($pengguna_nama); ?></b> ?</p>
 
                     </div>
                     <div class="modal-footer">
@@ -426,18 +426,6 @@
                     hideAfter: false,
                     position: 'bottom-right',
                     bgColor: '#FF4859'
-                });
-        </script>
-    <?php elseif($this->session->flashdata('msg')=='warning'):?>
-        <script type="text/javascript">
-                $.toast({
-                    heading: 'Perhatian',
-                    text: "Gambar yang Anda masukan terlalu besar.",
-                    showHideTransition: 'slide',
-                    icon: 'warning',
-                    hideAfter: false,
-                    position: 'bottom-right',
-                    bgColor: '#FFC017'
                 });
         </script>
     <?php elseif($this->session->flashdata('msg')=='success'):?>

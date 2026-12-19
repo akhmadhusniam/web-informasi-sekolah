@@ -72,13 +72,13 @@
 
                         ?>
                         <tr>
-                          <td><?php echo $no; ?></td>
-                          <td><?php echo $kategori_nama; ?></td>
+                          <td><?php echo html_escape($no); ?></td>
+                          <td><?php echo html_escape($kategori_nama); ?></td>
 
                           <td style="text-align:right;">
-                            <a class="btn" data-toggle="modal" data-target="#ModalEdit<?php echo $kategori_id; ?>"><span
+                            <a class="btn" data-toggle="modal" data-target="#ModalEdit<?php echo html_escape($kategori_id); ?>"><span
                                 class="fa fa-pencil"></span> Ubah</a>
-                            <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo $kategori_id; ?>"><span
+                            <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo html_escape($kategori_id); ?>"><span
                                 class="fa fa-trash"></span> Hapus</a>
                           </td>
                         </tr>
@@ -118,7 +118,7 @@
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">Kategori</label>
               <div class="col-sm-7">
-                <input type="text" name="xkategori" class="form-control" id="inputUserName" placeholder="Kategori"
+                <input type="text" name="xkategori" maxlength="30" class="form-control" id="inputUserName" placeholder="Kategori"
                   required>
               </div>
             </div>
@@ -139,7 +139,7 @@
     $kategori_nama = $i['kategori_nama'];
     ?>
     <!--Modal Edit Pengguna-->
-    <div class="modal fade" id="ModalEdit<?php echo $kategori_id; ?>" tabindex="-1" role="dialog"
+    <div class="modal fade" id="ModalEdit<?php echo html_escape($kategori_id); ?>" tabindex="-1" role="dialog"
       aria-labelledby="myModalLabel">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -155,9 +155,9 @@
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">Kategori</label>
                 <div class="col-sm-7">
-                  <input type="hidden" name="kode" value="<?php echo $kategori_id; ?>" />
-                  <input type="text" name="xkategori" class="form-control" id="inputUserName"
-                    value="<?php echo $kategori_nama; ?>" placeholder="Kategori" required>
+                  <input type="hidden" name="kode" value="<?php echo html_escape($kategori_id); ?>" />
+                  <input type="text" name="xkategori" maxlength="30" class="form-control" id="inputUserName"
+                    value="<?php echo html_escape($kategori_nama); ?>" placeholder="Kategori" required>
                 </div>
               </div>
 
@@ -177,7 +177,7 @@
     $kategori_nama = $i['kategori_nama'];
     ?>
     <!--Modal Hapus Pengguna-->
-    <div class="modal fade" id="ModalHapus<?php echo $kategori_id; ?>" tabindex="-1" role="dialog"
+    <div class="modal fade" id="ModalHapus<?php echo html_escape($kategori_id); ?>" tabindex="-1" role="dialog"
       aria-labelledby="myModalLabel">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -189,8 +189,8 @@
           <form class="form-horizontal" action="<?php echo base_url() . 'admin/kategori/hapus_kategori' ?>" method="post"
             enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
             <div class="modal-body">
-              <input type="hidden" name="kode" value="<?php echo $kategori_id; ?>" />
-              <p>Apakah Anda yakin mau menghapus Pengguna <b><?php echo $kategori_nama; ?></b> ?</p>
+              <input type="hidden" name="kode" value="<?php echo html_escape($kategori_id); ?>" />
+              <p>Apakah Anda yakin mau menghapus Pengguna <b><?php echo html_escape($kategori_nama); ?></b> ?</p>
 
             </div>
             <div class="modal-footer">

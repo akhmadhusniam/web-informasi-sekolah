@@ -84,21 +84,21 @@
                           <td><img alt="" src="<?php echo base_url() . 'assets/images/' . $album_cover; ?>" style="width:80px;">
                           </td>
                           <td>
-                            <?php echo $album_nama; ?>
+                            <?php echo html_escape($album_nama); ?>
                           </td>
                           <td>
-                            <?php echo $album_tanggal; ?>
+                            <?php echo html_escape($album_tanggal); ?>
                           </td>
                           <td>
-                            <?php echo $album_author; ?>
+                            <?php echo html_escape($album_author); ?>
                           </td>
                           <td>
-                            <?php echo $album_jumlah; ?>
+                            <?php echo html_escape($album_jumlah); ?>
                           </td>
                           <td style="text-align:right;">
-                            <a class="btn" data-toggle="modal" data-target="#ModalEdit<?php echo $album_id; ?>"><span
+                            <a class="btn" data-toggle="modal" data-target="#ModalEdit<?php echo html_escape($album_id); ?>"><span
                                 class="fa fa-pencil"></span> Ubah</a>
-                            <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo $album_id; ?>"><span
+                            <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo html_escape($album_id); ?>"><span
                                 class="fa fa-trash"></span> Hapus</a>
                           </td>
                         </tr>
@@ -138,7 +138,7 @@
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">Nama Album</label>
               <div class="col-sm-7">
-                <input type="text" name="xnama_album" class="form-control" id="inputUserName" placeholder="Nama Album"
+                <input type="text" name="xnama_album" maxlength="50" class="form-control" id="inputUserName" placeholder="Nama Album"
                   required>
               </div>
             </div>
@@ -146,7 +146,7 @@
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">Cover Album</label>
               <div class="col-sm-7">
-                <input type="file" name="filefoto" required />
+                <input type="file" name="filefoto" accept=".jpg,.jpeg,.png,.gif" required />
               </div>
             </div>
 
@@ -171,7 +171,7 @@
     $album_jumlah = $i['album_count'];
     ?>
 
-    <div class="modal fade" id="ModalEdit<?php echo $album_id; ?>" tabindex="-1" role="dialog"
+    <div class="modal fade" id="ModalEdit<?php echo html_escape($album_id); ?>" tabindex="-1" role="dialog"
       aria-labelledby="myModalLabel">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -183,12 +183,12 @@
           <form class="form-horizontal" action="<?php echo base_url() . 'admin/album/update_album' ?>" method="post"
             enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
             <div class="modal-body">
-              <input type="hidden" name="kode" value="<?php echo $album_id; ?>" />
-              <input type="hidden" value="<?php echo $album_cover; ?>" name="gambar">
+              <input type="hidden" name="kode" value="<?php echo html_escape($album_id); ?>" />
+              <input type="hidden" value="<?php echo html_escape($album_cover); ?>" name="gambar">
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">Nama Album</label>
                 <div class="col-sm-7">
-                  <input type="text" name="xnama_album" class="form-control" value="<?php echo $album_nama; ?>"
+                  <input type="text" name="xnama_album" maxlength="50" class="form-control" value="<?php echo html_escape($album_nama); ?>"
                     id="inputUserName" placeholder="Nama Album" required>
                 </div>
               </div>
@@ -196,7 +196,7 @@
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">Cover Album</label>
                 <div class="col-sm-7">
-                  <input type="file" name="filefoto" />
+                  <input type="file" name="filefoto" accept=".jpg,.jpeg,.png,.gif" />
                 </div>
               </div>
 
@@ -221,7 +221,7 @@
     $album_jumlah = $i['album_count'];
     ?>
     <!--Modal Hapus Pengguna-->
-    <div class="modal fade" id="ModalHapus<?php echo $album_id; ?>" tabindex="-1" role="dialog"
+    <div class="modal fade" id="ModalHapus<?php echo html_escape($album_id); ?>" tabindex="-1" role="dialog"
       aria-labelledby="myModalLabel">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -233,10 +233,10 @@
           <form class="form-horizontal" action="<?php echo base_url() . 'admin/album/hapus_album' ?>" method="post"
             enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
             <div class="modal-body">
-              <input type="hidden" name="kode" value="<?php echo $album_id; ?>" />
-              <input type="hidden" value="<?php echo $album_cover; ?>" name="gambar">
+              <input type="hidden" name="kode" value="<?php echo html_escape($album_id); ?>" />
+              <input type="hidden" value="<?php echo html_escape($album_cover); ?>" name="gambar">
               <p>Apakah Anda yakin mau menghapus Posting <b>
-                  <?php echo $album_nama; ?>
+                  <?php echo html_escape($album_nama); ?>
                 </b> ?</p>
 
             </div>

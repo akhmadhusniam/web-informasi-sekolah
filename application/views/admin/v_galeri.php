@@ -86,21 +86,21 @@
                               style="width:80px;">
                           </td>
                           <td>
-                            <?php echo $galeri_judul; ?>
+                            <?php echo html_escape($galeri_judul); ?>
                           </td>
                           <td>
-                            <?php echo $galeri_tanggal; ?>
+                            <?php echo html_escape($galeri_tanggal); ?>
                           </td>
                           <td>
-                            <?php echo $galeri_album_nama; ?>
+                            <?php echo html_escape($galeri_album_nama); ?>
                           </td>
                           <td>
-                            <?php echo $galeri_author; ?>
+                            <?php echo html_escape($galeri_author); ?>
                           </td>
                           <td style="text-align:right;">
-                            <a class="btn" data-toggle="modal" data-target="#ModalEdit<?php echo $galeri_id; ?>"><span
+                            <a class="btn" data-toggle="modal" data-target="#ModalEdit<?php echo html_escape($galeri_id); ?>"><span
                                 class="fa fa-pencil"></span> Ubah</a>
-                            <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo $galeri_id; ?>"><span
+                            <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo html_escape($galeri_id); ?>"><span
                                 class="fa fa-trash"></span> Hapus</a>
                           </td>
                         </tr>
@@ -140,7 +140,7 @@
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">Judul</label>
               <div class="col-sm-7">
-                <input type="text" name="xjudul" class="form-control" id="inputUserName" placeholder="Judul" required>
+                <input type="text" name="xjudul" maxlength="60" class="form-control" id="inputUserName" placeholder="Judul" required>
               </div>
             </div>
 
@@ -158,8 +158,8 @@
                     $alb_nama = $a['album_nama'];
 
                     ?>
-                    <option value="<?php echo $alb_id; ?>">
-                      <?php echo $alb_nama; ?>
+                    <option value="<?php echo html_escape($alb_id); ?>">
+                      <?php echo html_escape($alb_nama); ?>
                     </option>
                   <?php endforeach; ?>
                 </select>
@@ -169,7 +169,7 @@
             <div class="form-group">
               <label for="inputUserName" class="col-sm-4 control-label">Foto</label>
               <div class="col-sm-7">
-                <input type="file" name="filefoto" required />
+                <input type="file" name="filefoto" accept=".jpg,.jpeg,.png,.gif" required />
               </div>
             </div>
 
@@ -195,7 +195,7 @@
     $galeri_album_nama = $i['album_nama'];
     ?>
 
-    <div class="modal fade" id="ModalEdit<?php echo $galeri_id; ?>" tabindex="-1" role="dialog"
+    <div class="modal fade" id="ModalEdit<?php echo html_escape($galeri_id); ?>" tabindex="-1" role="dialog"
       aria-labelledby="myModalLabel">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -207,12 +207,12 @@
           <form class="form-horizontal" action="<?php echo base_url() . 'admin/galeri/update_galeri' ?>" method="post"
             enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
             <div class="modal-body">
-              <input type="hidden" name="kode" value="<?php echo $galeri_id; ?>" />
-              <input type="hidden" value="<?php echo $galeri_gambar; ?>" name="gambar">
+              <input type="hidden" name="kode" value="<?php echo html_escape($galeri_id); ?>" />
+              <input type="hidden" value="<?php echo html_escape($galeri_gambar); ?>" name="gambar">
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">Judul</label>
                 <div class="col-sm-7">
-                  <input type="text" name="xjudul" class="form-control" value="<?php echo $galeri_judul; ?>"
+                  <input type="text" name="xjudul" maxlength="60" class="form-control" value="<?php echo html_escape($galeri_judul); ?>"
                     id="inputUserName" placeholder="Judul" required>
                 </div>
               </div>
@@ -239,7 +239,7 @@
               <div class="form-group">
                 <label for="inputUserName" class="col-sm-4 control-label">Foto</label>
                 <div class="col-sm-7">
-                  <input type="file" name="filefoto" />
+                  <input type="file" name="filefoto" accept=".jpg,.jpeg,.png,.gif" />
                 </div>
               </div>
 
@@ -265,7 +265,7 @@
     $galeri_album_nama = $i['album_nama'];
     ?>
     <!--Modal Hapus Pengguna-->
-    <div class="modal fade" id="ModalHapus<?php echo $galeri_id; ?>" tabindex="-1" role="dialog"
+    <div class="modal fade" id="ModalHapus<?php echo html_escape($galeri_id); ?>" tabindex="-1" role="dialog"
       aria-labelledby="myModalLabel">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -277,11 +277,11 @@
           <form class="form-horizontal" action="<?php echo base_url() . 'admin/galeri/hapus_galeri' ?>" method="post"
             enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
             <div class="modal-body">
-              <input type="hidden" name="kode" value="<?php echo $galeri_id; ?>" />
-              <input type="hidden" value="<?php echo $galeri_gambar; ?>" name="gambar">
-              <input type="hidden" value="<?php echo $galeri_album_id; ?>" name="album">
+              <input type="hidden" name="kode" value="<?php echo html_escape($galeri_id); ?>" />
+              <input type="hidden" value="<?php echo html_escape($galeri_gambar); ?>" name="gambar">
+              <input type="hidden" value="<?php echo html_escape($galeri_album_id); ?>" name="album">
               <p>Apakah Anda yakin mau menghapus Posting <b>
-                  <?php echo $galeri_judul; ?>
+                  <?php echo html_escape($galeri_judul); ?>
                 </b> ?</p>
 
             </div>
