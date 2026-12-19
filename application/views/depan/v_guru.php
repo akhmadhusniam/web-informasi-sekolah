@@ -3,7 +3,7 @@
 <div class="bagian rapat baris">
     <div class="pinggir"></div>
     <div class="isi">
-        <figure class="sampul akan"><img src="<?php echo base_url('theme/images/profilguru.jpg'); ?>" width="2048" height="1536" alt="Para guru SD Negeri 1 Sumampir berfoto bersama"></figure>
+        <figure class="sampul akan"><img src="<?php echo base_url('theme/images/profilguru-1200.jpg'); ?>" width="1200" height="900" alt="Para guru SD Negeri 1 Sumampir berfoto bersama"></figure>
         <ul class="guru">
             <?php foreach ($data->result() as $row): ?>
                 <li class="akan">

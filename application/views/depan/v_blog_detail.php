@@ -24,7 +24,7 @@
             <?php foreach ($populer->result() as $row): if ($row->tulisan_slug === $slug) continue; ?>
                 <article class="butir">
                     <time><?php echo tanggal_indo($row->tulisan_tanggal); ?></time>
-                    <h4><a href="<?php echo site_url('artikel/' . $row->tulisan_slug); ?>"><?php echo html_escape($row->tulisan_judul); ?></a></h4>
+                    <h3><a href="<?php echo site_url('artikel/' . $row->tulisan_slug); ?>"><?php echo html_escape($row->tulisan_judul); ?></a></h3>
                 </article>
             <?php endforeach; ?>
         </div>

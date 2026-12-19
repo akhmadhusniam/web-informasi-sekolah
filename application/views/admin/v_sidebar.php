@@ -41,6 +41,16 @@ $menu = array(
       sEmptyTable: 'Belum ada data.', sZeroRecords: 'Tidak ada yang cocok.', oPaginate: { sPrevious: 'Sebelumnya', sNext: 'Berikutnya' }
     }});
   });
+  // formulir tambah/ubah di template memakai id yang sama; tautkan tiap label ke isiannya sendiri
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.form-group > label').forEach(function (label, n) {
+      var isian = label.parentNode.querySelector('input:not([type=hidden]), select, textarea');
+      if (!isian) return;
+      if (isian.type === 'radio') { label.removeAttribute('for'); return; }
+      if (!isian.id || document.getElementById(isian.id) !== isian) isian.id = 'isian' + n;
+      label.htmlFor = isian.id;
+    });
+  });
   // tautan dari Beranda: admin/agenda#tambah langsung membuka formulir
   addEventListener('load', function () { if (location.hash === '#tambah') $('#myModal').modal('show'); });
 </script>

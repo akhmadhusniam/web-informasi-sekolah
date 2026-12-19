@@ -233,9 +233,9 @@ dialog.lihat button { min-height: 44px; padding: 0 1.25rem; background: var(--ke
 .panel { padding-bottom: 5rem; }
 .panel > h3 { font-size: 1.05rem; color: var(--tinta-lembut); font-weight: 400; padding-bottom: .75rem; border-bottom: 2px solid var(--tinta); }
 .butir { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: .25rem 1.5rem; padding: 1.4rem 0; border-bottom: 1px solid var(--garis); }
-.butir h4 { text-wrap: balance; margin: 0; font-size: 1.25rem; line-height: 1.4; }
-.butir h4 a { text-decoration: none; }
-.butir h4 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.butir :is(h3, h4) { text-wrap: balance; margin: 0; font-size: 1.25rem; line-height: 1.4; }
+.butir :is(h3, h4) a { text-decoration: none; }
+.butir :is(h3, h4) a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
 .butir time { color: var(--tinta-lembut); line-height: 1.75rem; }
 .panel .tautan { display: inline-block; margin-top: 1.5rem; }
 

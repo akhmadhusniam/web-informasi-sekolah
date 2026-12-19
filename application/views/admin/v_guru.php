@@ -7,7 +7,7 @@
   <title>Guru | Panel SDN 1 Sumampir</title>
   <!-- Tell the browser to be responsive to screen width -->
   <meta content="width=device-width, initial-scale=1" name="viewport">
-  <link rel="shorcut icon" type="text/css" href="<?php echo base_url() . 'theme/images/tutwuri.png' ?>">
+  <link rel="shorcut icon" type="text/css" href="<?php echo base_url() . 'theme/images/tutwuri-192.png' ?>">
   <!-- Bootstrap 3.3.6 -->
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/bootstrap/css/bootstrap.min.css' ?>">
   <!-- Font Awesome -->
@@ -85,10 +85,10 @@
                         ?>
                         <tr>
                           <?php if (empty($photo)): ?>
-                            <td><img width="40" height="40" class="img-circle"
+                            <td><img alt="" width="40" height="40" class="img-circle"
                                 src="<?php echo base_url() . 'assets/images/user_blank.png'; ?>"></td>
                           <?php else: ?>
-                            <td><img width="40" height="40" class="img-circle"
+                            <td><img alt="" width="40" height="40" class="img-circle"
                                 src="<?php echo base_url() . 'assets/images/' . $photo; ?>"></td>
                           <?php endif; ?>
                           <td>
@@ -419,7 +419,7 @@
         icon: 'success',
         hideAfter: false,
         position: 'bottom-right',
-        bgColor: '#7EC857'
+        bgColor: '#0B6B3F'
       });
     </script>
   <?php elseif ($this->session->flashdata('msg') == 'info'): ?>
@@ -443,7 +443,7 @@
         icon: 'success',
         hideAfter: false,
         position: 'bottom-right',
-        bgColor: '#7EC857'
+        bgColor: '#0B6B3F'
       });
     </script>
   <?php else: ?>

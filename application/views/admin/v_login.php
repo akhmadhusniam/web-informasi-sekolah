@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masuk panel | SD Negeri 1 Sumampir</title>
-  <link rel="icon" href="<?php echo base_url() . 'theme/images/tutwuri.png'; ?>">
+  <link rel="icon" href="<?php echo base_url() . 'theme/images/tutwuri-192.png'; ?>">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;family=Playwrite+ID&amp;display=swap">
   <link rel="stylesheet" href="<?php echo base_url() . 'theme/css/situs.css'; ?>">
 </head>

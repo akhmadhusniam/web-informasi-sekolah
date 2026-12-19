@@ -4,7 +4,7 @@
 <?php $saya = $this->db->get_where('tbl_pengguna', array('pengguna_id' => $this->session->userdata('idadmin')))->row_array(); ?>
 <header class="main-header">
   <a href="<?php echo base_url() . 'admin/dashboard'; ?>" class="logo">
-    <span class="logo-mini"><img src="<?php echo base_url() . 'theme/images/tutwuri.png'; ?>" alt="Beranda" width="32" height="32"></span>
+    <span class="logo-mini"><img src="<?php echo base_url() . 'theme/images/tutwuri-192.png'; ?>" alt="Beranda" width="32" height="32"></span>
     <span class="logo-lg">SDN 1 Sumampir</span>
   </a>
   <nav class="navbar navbar-static-top">

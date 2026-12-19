@@ -21,7 +21,7 @@ $ringkasan = isset($ringkasan) ? $ringkasan : 'Pengumuman, agenda, berita, dan i
     <meta property="og:title" content="<?php echo html_escape($judul); ?>">
     <meta property="og:description" content="<?php echo $ringkasan; ?>">
     <meta property="og:image" content="<?php echo isset($gambar) ? $gambar : base_url('theme/images/profil10.jpg'); ?>">
-    <link rel="icon" href="<?php echo base_url('theme/images/tutwuri.png'); ?>">
+    <link rel="icon" href="<?php echo base_url('theme/images/tutwuri-192.png'); ?>">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;family=Playwrite+ID&amp;display=swap">
     <link rel="stylesheet" href="<?php echo base_url('theme/css/situs.css'); ?>">
@@ -34,7 +34,7 @@ $ringkasan = isset($ringkasan) ? $ringkasan : 'Pengumuman, agenda, berita, dan i
 <body>
     <a class="lewati" href="#isi">Langsung ke isi</a>
     <header class="kepala baris">
-        <a class="lambang" href="<?php echo site_url(); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo base_url('theme/images/tutwuri.png'); ?>" alt="" width="48" height="48"></a>
+        <a class="lambang" href="<?php echo site_url(); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo base_url('theme/images/tutwuri-192.png'); ?>" alt="" width="48" height="48"></a>
         <div class="isi">
             <a class="nama" href="<?php echo site_url(); ?>">SD Negeri 1 Sumampir</a>
             <button class="menu-tombol" type="button" aria-expanded="false" aria-controls="menu">Menu</button>

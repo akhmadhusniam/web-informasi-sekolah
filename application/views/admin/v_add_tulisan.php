@@ -7,7 +7,7 @@
   <title>Tulis berita | Panel SDN 1 Sumampir</title>
   <!-- Tell the browser to be responsive to screen width -->
   <meta content="width=device-width, initial-scale=1" name="viewport">
-  <link rel="shorcut icon" type="text/css" href="<?php echo base_url() . 'theme/images/tutwuri.png' ?>">
+  <link rel="shorcut icon" type="text/css" href="<?php echo base_url() . 'theme/images/tutwuri-192.png' ?>">
   <!-- Bootstrap 3.3.6 -->
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/bootstrap/css/bootstrap.min.css' ?>">
   <!-- Font Awesome -->
@@ -57,7 +57,7 @@
             <div class="box-body">
               <div class="row">
                 <div class="col-md-10">
-                  <input type="text" name="xjudul" class="form-control" placeholder="Judul berita atau artikel"
+                  <input type="text" name="xjudul" aria-label="Judul berita" class="form-control" placeholder="Judul berita atau artikel"
                     required />
                 </div>
                 <!-- /.col -->
