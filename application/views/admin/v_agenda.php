@@ -1,19 +1,12 @@
-<!--Counter Inbox-->
-<?php
-$query = $this->db->query("SELECT * FROM tbl_inbox WHERE inbox_status='1'");
-$query2 = $this->db->query("SELECT * FROM tbl_komentar WHERE komentar_status='0'");
-$jum_comment = $query2->num_rows();
-$jum_pesan = $query->num_rows();
-?>
 <!DOCTYPE html>
-<html>
+<html lang="id">
 
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title> Agenda</title>
+  <title>Agenda | Panel SDN 1 Sumampir</title>
   <!-- Tell the browser to be responsive to screen width -->
-  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
   <link rel="shorcut icon" type="text/css" href="<?php echo base_url() . 'theme/images/tutwuri.png' ?>">
   <!-- Bootstrap 3.3.6 -->
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/bootstrap/css/bootstrap.min.css' ?>">
@@ -21,16 +14,15 @@ $jum_pesan = $query->num_rows();
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/font-awesome/css/font-awesome.min.css' ?>">
   <!-- DataTables -->
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/plugins/datatables/dataTables.bootstrap.css' ?>">
-  <link rel="stylesheet" href="<?php echo base_url() . 'assets/plugins/daterangepicker/daterangepicker.css' ?>">
   <!-- Theme style -->
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/dist/css/AdminLTE.min.css' ?>">
-  <link rel="stylesheet" href="<?php echo base_url() . 'assets/plugins/daterangepicker/daterangepicker.css' ?>">
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/plugins/timepicker/bootstrap-timepicker.min.css' ?>">
   <!-- bootstrap datepicker -->
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/plugins/datepicker/datepicker3.css' ?>">
   <!-- AdminLTE Skins. Choose a skin from the css/skins
        folder instead of downloading all of them to reduce the load. -->
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/dist/css/skins/_all-skins.min.css' ?>">
+  <link rel="stylesheet" href="<?php echo base_url() . 'assets/dist/css/panel.css'; ?>">
   <link rel="stylesheet" type="text/css"
     href="<?php echo base_url() . 'assets/plugins/toast/jquery.toast.min.css' ?>" />
 
@@ -43,125 +35,13 @@ $jum_pesan = $query->num_rows();
     $this->load->view('admin/v_header');
     ?>
     <!-- Left side column. contains the logo and sidebar -->
-    <aside class="main-sidebar">
-      <!-- sidebar: style can be found in sidebar.less -->
-      <section class="sidebar">
-
-        <!-- /.search form -->
-        <!-- sidebar menu: : style can be found in sidebar.less -->
-        <ul class="sidebar-menu">
-          <li class="header">Menu Utama</li>
-          <li>
-            <a href="<?php echo base_url() . 'admin/dashboard' ?>">
-              <i class="fa fa-home"></i> <span>Dashboard</span>
-              <span class="pull-right-container">
-                <small class="label pull-right"></small>
-              </span>
-            </a>
-          </li>
-          <li class="treeview">
-            <a href="#">
-              <i class="fa fa-newspaper-o"></i>
-              <span>Berita</span>
-              <span class="pull-right-container">
-                <i class="fa fa-angle-left pull-right"></i>
-              </span>
-            </a>
-            <ul class="treeview-menu">
-              <li><a href="<?php echo base_url() . 'admin/tulisan' ?>"><i class="fa fa-list"></i> List Berita</a></li>
-              <li><a href="<?php echo base_url() . 'admin/tulisan/add_tulisan' ?>"><i class="fa fa-thumb-tack"></i> Post
-                  Berita</a></li>
-              <li><a href="<?php echo base_url() . 'admin/kategori' ?>"><i class="fa fa-wrench"></i> Kategori</a></li>
-            </ul>
-          </li>
-          <li>
-            <a href="<?php echo base_url() . 'admin/pengguna' ?>">
-              <i class="fa fa-users"></i> <span>Pengguna</span>
-              <span class="pull-right-container">
-                <small class="label pull-right"></small>
-              </span>
-            </a>
-          </li>
-          <li class="active">
-            <a href="<?php echo base_url() . 'admin/agenda' ?>">
-              <i class="fa fa-calendar"></i> <span>Agenda</span>
-              <span class="pull-right-container">
-                <small class="label pull-right"></small>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="<?php echo base_url() . 'admin/pengumuman' ?>">
-              <i class="fa fa-volume-up"></i> <span>Pengumuman</span>
-              <span class="pull-right-container">
-                <small class="label pull-right"></small>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="<?php echo base_url() . 'admin/files' ?>">
-              <i class="fa fa-download"></i> <span>Download</span>
-              <span class="pull-right-container">
-                <small class="label pull-right"></small>
-              </span>
-            </a>
-          </li>
-          <li class="treeview">
-            <a href="#">
-              <i class="fa fa-camera"></i>
-              <span>Gallery</span>
-              <span class="pull-right-container">
-                <i class="fa fa-angle-left pull-right"></i>
-              </span>
-            </a>
-            <ul class="treeview-menu">
-              <li><a href="<?php echo base_url() . 'admin/album' ?>"><i class="fa fa-clone"></i> Album</a></li>
-              <li><a href="<?php echo base_url() . 'admin/galeri' ?>"><i class="fa fa-picture-o"></i> Photos</a></li>
-            </ul>
-          </li>
-
-
-
-          <li>
-            <a href="<?php echo base_url() . 'admin/inbox' ?>">
-              <i class="fa fa-envelope"></i> <span>Inbox</span>
-              <span class="pull-right-container">
-                <small class="label pull-right bg-green">
-                  <?php echo $jum_pesan; ?>
-                </small>
-              </span>
-            </a>
-          </li>
-
-
-
-          <li>
-            <a href="<?php echo base_url() . 'admin/login/logout'?>">
-              <i class="fa fa-sign-out"></i> <span>Sign Out</span>
-              <span class="pull-right-container">
-                <small class="label pull-right"></small>
-              </span>
-            </a>
-          </li>
-
-
-        </ul>
-      </section>
-      <!-- /.sidebar -->
-    </aside>
+    <?php $this->load->view('admin/v_sidebar'); ?>
 
     <!-- Content Wrapper. Contains page content -->
     <div class="content-wrapper">
       <!-- Content Header (Page header) -->
       <section class="content-header">
-        <h1>
-          Data Agenda
-          <small></small>
-        </h1>
-        <ol class="breadcrumb">
-          <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-          <li class="active">Agenda</li>
-        </ol>
+        <h1>Agenda</h1>
       </section>
 
       <!-- Main content -->
@@ -173,19 +53,19 @@ $jum_pesan = $query->num_rows();
               <div class="box">
                 <div class="box-header">
                   <a class="btn btn-success btn-flat" data-toggle="modal" data-target="#myModal"><span
-                      class="fa fa-plus"></span> Add Agenda</a>
+                      class="fa fa-plus"></span> Tambah agenda</a>
                 </div>
                 <!-- /.box-header -->
                 <div class="box-body">
-                  <table id="example1" class="table table-striped" style="font-size:12px;">
+                  <table id="example1" class="table table-striped">
                     <thead>
                       <tr>
-                        <th style="width:70px;">#</th>
+                        <th>Ditulis</th>
                         <th>Agenda</th>
                         <th>Tanggal</th>
                         <th>Tempat</th>
                         <th>Waktu</th>
-                        <th>Author</th>
+                        <th>Penulis</th>
                         <th style="text-align:right;">Aksi</th>
                       </tr>
                     </thead>
@@ -213,8 +93,8 @@ $jum_pesan = $query->num_rows();
                           <td>
                             <?php echo $agenda_nama; ?>
                           </td>
-                          <td>
-                            <?php echo $agenda_mulai . ' s/d ' . $agenda_selesai; ?>
+                          <td data-order="<?php echo $agenda_mulai; ?>">
+                            <?php echo rentang_indo($agenda_mulai, $agenda_selesai); ?>
                           </td>
                           <td>
                             <?php echo $agenda_tempat; ?>
@@ -227,9 +107,9 @@ $jum_pesan = $query->num_rows();
                           </td>
                           <td style="text-align:right;">
                             <a class="btn" data-toggle="modal" data-target="#ModalEdit<?php echo $agenda_id; ?>"><span
-                                class="fa fa-pencil"></span></a>
+                                class="fa fa-pencil"></span> Ubah</a>
                             <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo $agenda_id; ?>"><span
-                                class="fa fa-trash"></span></a>
+                                class="fa fa-trash"></span> Hapus</a>
                           </td>
                         </tr>
                       <?php endforeach; ?>
@@ -247,217 +127,19 @@ $jum_pesan = $query->num_rows();
       <!-- /.content -->
     </div>
     <!-- /.content-wrapper -->
-    <footer class="main-footer">
-      <div class="pull-right hidden-xs">
+    <footer class="main-footer">&copy; <?php echo date('Y'); ?> SD Negeri 1 Sumampir</footer>
 
-      </div>
-      <center><strong>Copyright &copy; 2023 <a href="#">SD N 1 SUMAMPIR</a>.</strong></center>
-    </footer>
-
-    <!-- Control Sidebar -->
-    <aside class="control-sidebar control-sidebar-dark">
-      <!-- Create the tabs -->
-      <ul class="nav nav-tabs nav-justified control-sidebar-tabs">
-        <li><a href="#control-sidebar-home-tab" data-toggle="tab"><i class="fa fa-home"></i></a></li>
-        <li><a href="#control-sidebar-settings-tab" data-toggle="tab"><i class="fa fa-gears"></i></a></li>
-      </ul>
-      <!-- Tab panes -->
-      <div class="tab-content">
-        <!-- Home tab content -->
-        <div class="tab-pane" id="control-sidebar-home-tab">
-          <h3 class="control-sidebar-heading">Recent Activity</h3>
-          <ul class="control-sidebar-menu">
-            <li>
-              <a href="javascript:void(0)">
-                <i class="menu-icon fa fa-birthday-cake bg-red"></i>
-
-                <div class="menu-info">
-                  <h4 class="control-sidebar-subheading">Langdon's Birthday</h4>
-
-                  <p>Will be 23 on April 24th</p>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a href="javascript:void(0)">
-                <i class="menu-icon fa fa-user bg-yellow"></i>
-
-                <div class="menu-info">
-                  <h4 class="control-sidebar-subheading">Frodo Updated His Profile</h4>
-
-                  <p>New phone +1(800)555-1234</p>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a href="javascript:void(0)">
-                <i class="menu-icon fa fa-envelope-o bg-light-blue"></i>
-
-                <div class="menu-info">
-                  <h4 class="control-sidebar-subheading">Nora Joined Mailing List</h4>
-
-                  <p>nora@example.com</p>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a href="javascript:void(0)">
-                <i class="menu-icon fa fa-file-code-o bg-green"></i>
-
-                <div class="menu-info">
-                  <h4 class="control-sidebar-subheading">Cron Job 254 Executed</h4>
-
-                  <p>Execution time 5 seconds</p>
-                </div>
-              </a>
-            </li>
-          </ul>
-          <!-- /.control-sidebar-menu -->
-
-          <h3 class="control-sidebar-heading">Tasks Progress</h3>
-          <ul class="control-sidebar-menu">
-            <li>
-              <a href="javascript:void(0)">
-                <h4 class="control-sidebar-subheading">
-                  Custom Template Design
-                  <span class="label label-danger pull-right">70%</span>
-                </h4>
-
-                <div class="progress progress-xxs">
-                  <div class="progress-bar progress-bar-danger" style="width: 70%"></div>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a href="javascript:void(0)">
-                <h4 class="control-sidebar-subheading">
-                  Update Resume
-                  <span class="label label-success pull-right">95%</span>
-                </h4>
-
-                <div class="progress progress-xxs">
-                  <div class="progress-bar progress-bar-success" style="width: 95%"></div>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a href="javascript:void(0)">
-                <h4 class="control-sidebar-subheading">
-                  Laravel Integration
-                  <span class="label label-warning pull-right">50%</span>
-                </h4>
-
-                <div class="progress progress-xxs">
-                  <div class="progress-bar progress-bar-warning" style="width: 50%"></div>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a href="javascript:void(0)">
-                <h4 class="control-sidebar-subheading">
-                  Back End Framework
-                  <span class="label label-primary pull-right">68%</span>
-                </h4>
-
-                <div class="progress progress-xxs">
-                  <div class="progress-bar progress-bar-primary" style="width: 68%"></div>
-                </div>
-              </a>
-            </li>
-          </ul>
-          <!-- /.control-sidebar-menu -->
-
-        </div>
-        <!-- /.tab-pane -->
-        <!-- Stats tab content -->
-        <div class="tab-pane" id="control-sidebar-stats-tab">Stats Tab Content</div>
-        <!-- /.tab-pane -->
-        <!-- Settings tab content -->
-        <div class="tab-pane" id="control-sidebar-settings-tab">
-          <form method="post"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
-            <h3 class="control-sidebar-heading">General Settings</h3>
-
-            <div class="form-group">
-              <label class="control-sidebar-subheading">
-                Report panel usage
-                <input type="checkbox" class="pull-right" checked>
-              </label>
-
-              <p>
-                Some information about this general settings option
-              </p>
-            </div>
-            <!-- /.form-group -->
-
-            <div class="form-group">
-              <label class="control-sidebar-subheading">
-                Allow mail redirect
-                <input type="checkbox" class="pull-right" checked>
-              </label>
-
-              <p>
-                Other sets of options are available
-              </p>
-            </div>
-            <!-- /.form-group -->
-
-            <div class="form-group">
-              <label class="control-sidebar-subheading">
-                Expose author name in posts
-                <input type="checkbox" class="pull-right" checked>
-              </label>
-
-              <p>
-                Allow the user to show his name in blog posts
-              </p>
-            </div>
-            <!-- /.form-group -->
-
-            <h3 class="control-sidebar-heading">Chat Settings</h3>
-
-            <div class="form-group">
-              <label class="control-sidebar-subheading">
-                Show me as online
-                <input type="checkbox" class="pull-right" checked>
-              </label>
-            </div>
-            <!-- /.form-group -->
-
-            <div class="form-group">
-              <label class="control-sidebar-subheading">
-                Turn off notifications
-                <input type="checkbox" class="pull-right">
-              </label>
-            </div>
-            <!-- /.form-group -->
-
-            <div class="form-group">
-              <label class="control-sidebar-subheading">
-                Delete chat history
-                <a href="javascript:void(0)" class="text-red pull-right"><i class="fa fa-trash-o"></i></a>
-              </label>
-            </div>
-            <!-- /.form-group -->
-          </form>
-        </div>
-        <!-- /.tab-pane -->
-      </div>
-    </aside>
-    <!-- /.control-sidebar -->
-    <!-- Add the sidebar's background. This div must be placed
-       immediately after the control sidebar -->
-    <div class="control-sidebar-bg"></div>
   </div>
   <!-- ./wrapper -->
 
-  <!--Modal Add Pengguna-->
+  <!--Modal Tambah Pengguna-->
   <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
           <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true"><span
                 class="fa fa-close"></span></span></button>
-          <h4 class="modal-title" id="myModalLabel">Add Agenda</h4>
+          <h4 class="modal-title" id="myModalLabel">Tambah agenda</h4>
         </div>
         <form class="form-horizontal" action="<?php echo base_url() . 'admin/agenda/simpan_agenda' ?>" method="post"
           enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
@@ -529,7 +211,7 @@ $jum_pesan = $query->num_rows();
 
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-default btn-flat" data-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-default btn-flat" data-dismiss="modal">Batal</button>
             <button type="submit" class="btn btn-primary btn-flat" id="simpan">Simpan</button>
           </div>
         </form>
@@ -558,7 +240,7 @@ $jum_pesan = $query->num_rows();
           <div class="modal-header">
             <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true"><span
                   class="fa fa-close"></span></span></button>
-            <h4 class="modal-title" id="myModalLabel">Edit Agenda</h4>
+            <h4 class="modal-title" id="myModalLabel">Ubah agenda</h4>
           </div>
           <form class="form-horizontal" action="<?php echo base_url() . 'admin/agenda/update_agenda' ?>" method="post"
             enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
@@ -635,8 +317,8 @@ $jum_pesan = $query->num_rows();
 
             </div>
             <div class="modal-footer">
-              <button type="button" class="btn btn-default btn-flat" data-dismiss="modal">Close</button>
-              <button type="submit" class="btn btn-primary btn-flat" id="simpan">Update</button>
+              <button type="button" class="btn btn-default btn-flat" data-dismiss="modal">Batal</button>
+              <button type="submit" class="btn btn-primary btn-flat" id="simpan">Simpan</button>
             </div>
           </form>
         </div>
@@ -664,7 +346,7 @@ $jum_pesan = $query->num_rows();
           <div class="modal-header">
             <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true"><span
                   class="fa fa-close"></span></span></button>
-            <h4 class="modal-title" id="myModalLabel">Hapus Agenda</h4>
+            <h4 class="modal-title" id="myModalLabel">Hapus agenda</h4>
           </div>
           <form class="form-horizontal" action="<?php echo base_url() . 'admin/agenda/hapus_agenda' ?>" method="post"
             enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
@@ -676,7 +358,7 @@ $jum_pesan = $query->num_rows();
 
             </div>
             <div class="modal-footer">
-              <button type="button" class="btn btn-default btn-flat" data-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-default btn-flat" data-dismiss="modal">Batal</button>
               <button type="submit" class="btn btn-primary btn-flat" id="simpan">Hapus</button>
             </div>
           </form>
@@ -699,13 +381,10 @@ $jum_pesan = $query->num_rows();
   <script src="<?php echo base_url() . 'assets/plugins/slimScroll/jquery.slimscroll.min.js' ?>"></script>
   <script src="<?php echo base_url() . 'assets/plugins/datepicker/bootstrap-datepicker.js' ?>"></script>
   <script src="<?php echo base_url() . 'assets/plugins/timepicker/bootstrap-timepicker.min.js' ?>"></script>
-  <script src="<?php echo base_url() . 'assets/plugins/daterangepicker/daterangepicker.js' ?>"></script>
   <!-- FastClick -->
   <script src="<?php echo base_url() . 'assets/plugins/fastclick/fastclick.js' ?>"></script>
   <!-- AdminLTE App -->
   <script src="<?php echo base_url() . 'assets/dist/js/app.min.js' ?>"></script>
-  <!-- AdminLTE for demo purposes -->
-  <script src="<?php echo base_url() . 'assets/dist/js/demo.js' ?>"></script>
   <script type="text/javascript" src="<?php echo base_url() . 'assets/plugins/toast/jquery.toast.min.js' ?>"></script>
   <!-- page script -->
   <script>
@@ -745,7 +424,7 @@ $jum_pesan = $query->num_rows();
   <?php if ($this->session->flashdata('msg') == 'error'): ?>
     <script type="text/javascript">
       $.toast({
-        heading: 'Error',
+        heading: 'Gagal',
         text: "Password dan Ulangi Password yang Anda masukan tidak sama.",
         showHideTransition: 'slide',
         icon: 'error',
@@ -758,8 +437,8 @@ $jum_pesan = $query->num_rows();
   <?php elseif ($this->session->flashdata('msg') == 'success'): ?>
     <script type="text/javascript">
       $.toast({
-        heading: 'Success',
-        text: "Agenda Berhasil disimpan ke database.",
+        heading: 'Berhasil',
+        text: "Agenda berhasil disimpan.",
         showHideTransition: 'slide',
         icon: 'success',
         hideAfter: false,
@@ -770,8 +449,8 @@ $jum_pesan = $query->num_rows();
   <?php elseif ($this->session->flashdata('msg') == 'info'): ?>
     <script type="text/javascript">
       $.toast({
-        heading: 'Info',
-        text: "Agenda berhasil di update",
+        heading: 'Berhasil',
+        text: "Agenda berhasil diperbarui.",
         showHideTransition: 'slide',
         icon: 'info',
         hideAfter: false,
@@ -782,8 +461,8 @@ $jum_pesan = $query->num_rows();
   <?php elseif ($this->session->flashdata('msg') == 'success-hapus'): ?>
     <script type="text/javascript">
       $.toast({
-        heading: 'Success',
-        text: "Agenda Berhasil dihapus.",
+        heading: 'Berhasil',
+        text: "Agenda berhasil dihapus.",
         showHideTransition: 'slide',
         icon: 'success',
         hideAfter: false,

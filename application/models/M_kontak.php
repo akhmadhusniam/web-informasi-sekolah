@@ -7,7 +7,7 @@ class M_kontak extends CI_Model{
 	}
 
 	function get_all_inbox(){
-		$hsl=$this->db->query("SELECT tbl_inbox.*,DATE_FORMAT(inbox_tanggal,'%d %M %Y') AS tanggal FROM tbl_inbox ORDER BY inbox_id DESC");
+		$hsl=$this->db->query("SELECT tbl_inbox.*,DATE_FORMAT(inbox_tanggal,'%d/%m/%Y') AS tanggal FROM tbl_inbox ORDER BY inbox_id DESC");
 		return $hsl;
 	}
 

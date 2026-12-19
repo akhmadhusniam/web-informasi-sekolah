@@ -41,7 +41,7 @@ class Login extends CI_Controller{
          }
 
        }else{
-         echo $this->session->set_flashdata('msg','<div class="alert alert-danger" role="alert"><button type="button" class="close" data-dismiss="alert"><span class="fa fa-close"></span></button> Username Atau Password Salah</div>');
+         echo $this->session->set_flashdata('msg','<div class="alert alert-danger" role="alert">Nama pengguna atau kata sandi salah.</div>');
          redirect('admin/login');
        }
 

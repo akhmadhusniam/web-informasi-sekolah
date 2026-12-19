@@ -1,19 +1,12 @@
-<!--Counter Inbox-->
-<?php
-$query = $this->db->query("SELECT * FROM tbl_inbox WHERE inbox_status='1'");
-$query2 = $this->db->query("SELECT * FROM tbl_komentar WHERE komentar_status='0'");
-$jum_comment = $query2->num_rows();
-$jum_pesan = $query->num_rows();
-?>
 <!DOCTYPE html>
-<html>
+<html lang="id">
 
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Komentar</title>
+  <title>Komentar | Panel SDN 1 Sumampir</title>
   <!-- Tell the browser to be responsive to screen width -->
-  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
   <link rel="shorcut icon" type="text/css" href="<?php echo base_url() . 'theme/images/tutwuri.png' ?>">
   <!-- Bootstrap 3.3.6 -->
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/bootstrap/css/bootstrap.min.css' ?>">
@@ -21,16 +14,15 @@ $jum_pesan = $query->num_rows();
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/font-awesome/css/font-awesome.min.css' ?>">
   <!-- DataTables -->
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/plugins/datatables/dataTables.bootstrap.css' ?>">
-  <link rel="stylesheet" href="<?php echo base_url() . 'assets/plugins/daterangepicker/daterangepicker.css' ?>">
   <!-- Theme style -->
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/dist/css/AdminLTE.min.css' ?>">
-  <link rel="stylesheet" href="<?php echo base_url() . 'assets/plugins/daterangepicker/daterangepicker.css' ?>">
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/plugins/timepicker/bootstrap-timepicker.min.css' ?>">
   <!-- bootstrap datepicker -->
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/plugins/datepicker/datepicker3.css' ?>">
   <!-- AdminLTE Skins. Choose a skin from the css/skins
        folder instead of downloading all of them to reduce the load. -->
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/dist/css/skins/_all-skins.min.css' ?>">
+  <link rel="stylesheet" href="<?php echo base_url() . 'assets/dist/css/panel.css'; ?>">
   <link rel="stylesheet" type="text/css"
     href="<?php echo base_url() . 'assets/plugins/toast/jquery.toast.min.css' ?>" />
 
@@ -43,136 +35,13 @@ $jum_pesan = $query->num_rows();
     $this->load->view('admin/v_header');
     ?>
     <!-- Left side column. contains the logo and sidebar -->
-    <aside class="main-sidebar">
-      <!-- sidebar: style can be found in sidebar.less -->
-      <section class="sidebar">
-
-        <!-- /.search form -->
-        <!-- sidebar menu: : style can be found in sidebar.less -->
-        <ul class="sidebar-menu">
-          <li class="header">Menu Utama</li>
-          <li>
-            <a href="<?php echo base_url() . 'admin/dashboard' ?>">
-              <i class="fa fa-home"></i> <span>Dashboard</span>
-              <span class="pull-right-container">
-                <small class="label pull-right"></small>
-              </span>
-            </a>
-          </li>
-          <li class="treeview">
-            <a href="#">
-              <i class="fa fa-newspaper-o"></i>
-              <span>Berita</span>
-              <span class="pull-right-container">
-                <i class="fa fa-angle-left pull-right"></i>
-              </span>
-            </a>
-            <ul class="treeview-menu">
-              <li><a href="<?php echo base_url() . 'admin/tulisan' ?>"><i class="fa fa-list"></i> List Berita</a></li>
-              <li><a href="<?php echo base_url() . 'admin/tulisan/add_tulisan' ?>"><i class="fa fa-thumb-tack"></i> Post
-                  Berita</a></li>
-              <li><a href="<?php echo base_url() . 'admin/kategori' ?>"><i class="fa fa-wrench"></i> Kategori</a></li>
-            </ul>
-          </li>
-          <li>
-            <a href="<?php echo base_url() . 'admin/pengguna' ?>">
-              <i class="fa fa-users"></i> <span>Pengguna</span>
-              <span class="pull-right-container">
-                <small class="label pull-right"></small>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="<?php echo base_url() . 'admin/agenda' ?>">
-              <i class="fa fa-calendar"></i> <span>Agenda</span>
-              <span class="pull-right-container">
-                <small class="label pull-right"></small>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="<?php echo base_url() . 'admin/pengumuman' ?>">
-              <i class="fa fa-volume-up"></i> <span>Pengumuman</span>
-              <span class="pull-right-container">
-                <small class="label pull-right"></small>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="<?php echo base_url() . 'admin/files' ?>">
-              <i class="fa fa-download"></i> <span>Download</span>
-              <span class="pull-right-container">
-                <small class="label pull-right"></small>
-              </span>
-            </a>
-          </li>
-          <li class="treeview">
-            <a href="#">
-              <i class="fa fa-camera"></i>
-              <span>Gallery</span>
-              <span class="pull-right-container">
-                <i class="fa fa-angle-left pull-right"></i>
-              </span>
-            </a>
-            <ul class="treeview-menu">
-              <li><a href="<?php echo base_url() . 'admin/album' ?>"><i class="fa fa-clone"></i> Album</a></li>
-              <li><a href="<?php echo base_url() . 'admin/galeri' ?>"><i class="fa fa-picture-o"></i> Photos</a></li>
-            </ul>
-          </li>
-
-
-
-
-
-          <li>
-            <a href="<?php echo base_url() . 'admin/inbox' ?>">
-              <i class="fa fa-envelope"></i> <span>Inbox</span>
-              <span class="pull-right-container">
-                <small class="label pull-right bg-green">
-                  <?php echo $jum_pesan; ?>
-                </small>
-              </span>
-            </a>
-          </li>
-
-          <li class="active">
-            <a href="<?php echo base_url() . 'admin/komentar' ?>">
-              <i class="fa fa-comments"></i> <span>Komentar</span>
-              <span class="pull-right-container">
-                <small class="label pull-right bg-green">
-                  <?php echo $jum_comment; ?>
-                </small>
-              </span>
-            </a>
-          </li>
-
-          <li>
-            <a href="<?php echo base_url() . 'admin/login/logout'?>">
-              <i class="fa fa-sign-out"></i> <span>Sign Out</span>
-              <span class="pull-right-container">
-                <small class="label pull-right"></small>
-              </span>
-            </a>
-          </li>
-
-
-        </ul>
-      </section>
-      <!-- /.sidebar -->
-    </aside>
+    <?php $this->load->view('admin/v_sidebar'); ?>
 
     <!-- Content Wrapper. Contains page content -->
     <div class="content-wrapper">
       <!-- Content Header (Page header) -->
       <section class="content-header">
-        <h1>
-          Komentar
-          <small></small>
-        </h1>
-        <ol class="breadcrumb">
-          <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-          <li class="active">Komentar</li>
-        </ol>
+        <h1>Komentar</h1>
       </section>
 
       <!-- Main content -->
@@ -184,7 +53,7 @@ $jum_pesan = $query->num_rows();
               <div class="box">
                 <!-- /.box-header -->
                 <div class="box-body">
-                  <table id="example1" class="table table-striped" style="font-size:12px;">
+                  <table id="example1" class="table table-striped">
                     <thead>
                       <tr>
                         <th>Nama</th>
@@ -216,14 +85,14 @@ $jum_pesan = $query->num_rows();
                                 data-post_id="<?php echo $row->komentar_tulisan_id; ?>" title="Balas"><span
                                   class="fa fa-reply"></span></a>
                               <a class="btn btn-hapus" href="javascript:void(0);" data-id="<?php echo $row->komentar_id; ?>"
-                                title="Hapus"><span class="fa fa-trash"></span></a>
+                                title="Hapus"><span class="fa fa-trash"></span> Hapus</a>
                             <?php elseif ($row->komentar_status == '1'): ?>
                               <a class="btn btn-hapus" href="javascript:void(0);" data-id="<?php echo $row->komentar_id; ?>"
-                                title="Hapus"><span class="fa fa-trash"></span></a>
+                                title="Hapus"><span class="fa fa-trash"></span> Hapus</a>
                             <?php else: ?>
                               <form action="<?php echo site_url('admin/komentar/publish'); ?>" method="post" style="display:inline"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>"><input type="hidden" name="kode" value="<?php echo $row->komentar_id; ?>"><button type="submit" class="btn btn-link" title="Publish"><span class="fa fa-send"></span></button></form>
                               <a class="btn btn-hapus" href="javascript:void(0);" data-id="<?php echo $row->komentar_id; ?>"
-                                title="Hapus"><span class="fa fa-trash"></span></a>
+                                title="Hapus"><span class="fa fa-trash"></span> Hapus</a>
                             <?php endif; ?>
                           </td>
                         </tr>
@@ -242,105 +111,11 @@ $jum_pesan = $query->num_rows();
       <!-- /.content -->
     </div>
     <!-- /.content-wrapper -->
-    <footer class="main-footer">
-      <div class="pull-right hidden-xs">
+    <footer class="main-footer">&copy; <?php echo date('Y'); ?> SD Negeri 1 Sumampir</footer>
 
-      </div>
-      <center><strong>Copyright &copy; 2023 <a href="#">SD N 1 SUMAMPIR</a>.</strong></center>
-    </footer>
-
-    <!-- Add the sidebar's background. This div must be placed
-       immediately after the control sidebar -->
-    <div class="control-sidebar-bg"></div>
   </div>
   <!-- ./wrapper -->
 
-  <!--Modal Add Pengguna-->
-  <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true"><span
-                class="fa fa-close"></span></span></button>
-          <h4 class="modal-title" id="myModalLabel">Add Agenda</h4>
-        </div>
-        <form class="form-horizontal" action="<?php echo base_url() . 'admin/agenda/simpan_agenda' ?>" method="post"
-          enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
-          <div class="modal-body">
-
-            <div class="form-group">
-              <label for="inputUserName" class="col-sm-4 control-label">Nama Agenda</label>
-              <div class="col-sm-7">
-                <input type="text" name="xnama_agenda" class="form-control" id="inputUserName" placeholder="Nama Agenda"
-                  required>
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="inputUserName" class="col-sm-4 control-label">Deskripsi</label>
-              <div class="col-sm-7">
-                <textarea class="form-control" rows="3" name="xdeskripsi" placeholder="Deskripsi ..."
-                  required></textarea>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="inputUserName" class="col-sm-4 control-label">Mulai</label>
-              <div class="col-sm-7">
-                <div class="input-group date">
-                  <div class="input-group-addon">
-                    <i class="fa fa-calendar"></i>
-                  </div>
-                  <input type="text" name="xmulai" class="form-control pull-right" id="datepicker" required>
-                </div>
-              </div>
-              <!-- /.input group -->
-            </div>
-            <!-- /.form group -->
-
-            <!-- Date range -->
-            <div class="form-group">
-              <label for="inputUserName" class="col-sm-4 control-label">Selesai</label>
-              <div class="col-sm-7">
-                <div class="input-group date">
-                  <div class="input-group-addon">
-                    <i class="fa fa-calendar"></i>
-                  </div>
-                  <input type="text" name="xselesai" class="form-control pull-right" id="datepicker2" required>
-                </div>
-              </div>
-              <!-- /.input group -->
-            </div>
-            <!-- /.form group -->
-            <div class="form-group">
-              <label for="inputUserName" class="col-sm-4 control-label">Tempat</label>
-              <div class="col-sm-7">
-                <input type="text" name="xtempat" class="form-control" id="inputUserName" placeholder="Tempat" required>
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="inputUserName" class="col-sm-4 control-label">Waktu</label>
-              <div class="col-sm-7">
-                <input type="text" name="xwaktu" class="form-control" id="inputUserName"
-                  placeholder="Contoh: 10.30-11.00 WIB" required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="inputUserName" class="col-sm-4 control-label">Keterangan</label>
-              <div class="col-sm-7">
-                <textarea class="form-control" name="xketerangan" rows="2" placeholder="Keterangan ..."></textarea>
-              </div>
-            </div>
-
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-default btn-flat" data-dismiss="modal">Close</button>
-            <button type="submit" class="btn btn-primary btn-flat" id="simpan">Simpan</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
 
 
 
@@ -350,7 +125,7 @@ $jum_pesan = $query->num_rows();
         <div class="modal-header">
           <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true"><span
                 class="fa fa-close"></span></span></button>
-          <h4 class="modal-title" id="myModalLabel">Hapus Komentar</h4>
+          <h4 class="modal-title" id="myModalLabel">Hapus komentar</h4>
         </div>
         <form class="form-horizontal" action="<?php echo base_url() . 'admin/komentar/hapus' ?>" method="post"
           enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
@@ -360,7 +135,7 @@ $jum_pesan = $query->num_rows();
 
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-default btn-flat" data-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-default btn-flat" data-dismiss="modal">Batal</button>
             <button type="submit" class="btn btn-primary btn-flat" id="simpan">Hapus</button>
           </div>
         </form>
@@ -375,7 +150,7 @@ $jum_pesan = $query->num_rows();
         <div class="modal-header">
           <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true"><span
                 class="fa fa-close"></span></span></button>
-          <h4 class="modal-title" id="myModalLabel">Reply</h4>
+          <h4 class="modal-title" id="myModalLabel">Balas</h4>
         </div>
         <form class="form-horizontal" action="<?php echo base_url() . 'admin/komentar/reply' ?>" method="post"
           enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
@@ -385,8 +160,8 @@ $jum_pesan = $query->num_rows();
             <textarea name="komentar" class="form-control" rows="8" cols="80" required></textarea>
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-default btn-flat" data-dismiss="modal">Close</button>
-            <button type="submit" class="btn btn-primary btn-flat" id="simpan">Relpy</button>
+            <button type="button" class="btn btn-default btn-flat" data-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary btn-flat" id="simpan">Balas</button>
           </div>
         </form>
       </div>
@@ -404,13 +179,10 @@ $jum_pesan = $query->num_rows();
   <script src="<?php echo base_url() . 'assets/plugins/slimScroll/jquery.slimscroll.min.js' ?>"></script>
   <script src="<?php echo base_url() . 'assets/plugins/datepicker/bootstrap-datepicker.js' ?>"></script>
   <script src="<?php echo base_url() . 'assets/plugins/timepicker/bootstrap-timepicker.min.js' ?>"></script>
-  <script src="<?php echo base_url() . 'assets/plugins/daterangepicker/daterangepicker.js' ?>"></script>
   <!-- FastClick -->
   <script src="<?php echo base_url() . 'assets/plugins/fastclick/fastclick.js' ?>"></script>
   <!-- AdminLTE App -->
   <script src="<?php echo base_url() . 'assets/dist/js/app.min.js' ?>"></script>
-  <!-- AdminLTE for demo purposes -->
-  <script src="<?php echo base_url() . 'assets/dist/js/demo.js' ?>"></script>
   <script type="text/javascript" src="<?php echo base_url() . 'assets/plugins/toast/jquery.toast.min.js' ?>"></script>
   <!-- page script -->
   <script>
@@ -464,7 +236,7 @@ $jum_pesan = $query->num_rows();
   <?php if ($this->session->flashdata('msg') == 'error'): ?>
     <script type="text/javascript">
       $.toast({
-        heading: 'Error',
+        heading: 'Gagal',
         text: "Password dan Ulangi Password yang Anda masukan tidak sama.",
         showHideTransition: 'slide',
         icon: 'error',
@@ -477,8 +249,8 @@ $jum_pesan = $query->num_rows();
   <?php elseif ($this->session->flashdata('msg') == 'info'): ?>
     <script type="text/javascript">
       $.toast({
-        heading: 'Info',
-        text: "Komentar berhasil di Balas",
+        heading: 'Berhasil',
+        text: "Komentar berhasil dibalas.",
         showHideTransition: 'slide',
         icon: 'info',
         hideAfter: false,
@@ -489,8 +261,8 @@ $jum_pesan = $query->num_rows();
   <?php elseif ($this->session->flashdata('msg') == 'success'): ?>
     <script type="text/javascript">
       $.toast({
-        heading: 'Success',
-        text: "Komentar Berhasil Publish.",
+        heading: 'Berhasil',
+        text: "Komentar berhasil ditampilkan.",
         showHideTransition: 'slide',
         icon: 'success',
         hideAfter: false,
@@ -501,8 +273,8 @@ $jum_pesan = $query->num_rows();
   <?php elseif ($this->session->flashdata('msg') == 'success-hapus'): ?>
     <script type="text/javascript">
       $.toast({
-        heading: 'Success',
-        text: "Komentar Berhasil dihapus.",
+        heading: 'Berhasil',
+        text: "Komentar berhasil dihapus.",
         showHideTransition: 'slide',
         icon: 'success',
         hideAfter: false,

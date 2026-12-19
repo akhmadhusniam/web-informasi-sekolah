@@ -19,29 +19,10 @@ class Blog extends CI_Controller{
             $config['total_rows'] = $jum->num_rows();
             $config['per_page'] = $limit;
             $config['uri_segment'] = 3;
-						//Tambahan untuk styling
-	          $config['full_tag_open']    = '<div class="pagging text-center"><nav><ul class="pagination justify-content-center">';
-	          $config['full_tag_close']   = '</ul></nav></div>';
-	          $config['num_tag_open']     = '<li class="page-item"><span class="page-link">';
-	          $config['num_tag_close']    = '</span></li>';
-	          $config['cur_tag_open']     = '<li class="page-item"><span class="page-link">';
-	          $config['cur_tag_close']    = '<span class="sr-only">(current)</span></span></li>';
-	          $config['next_tag_open']    = '<li class="page-item"><span class="page-link">';
-	          $config['next_tagl_close']  = '<span aria-hidden="true">&raquo;</span></span></li>';
-	          $config['prev_tag_open']    = '<li class="page-item"><span class="page-link">';
-	          $config['prev_tagl_close']  = '</span>Next</li>';
-	          $config['first_tag_open']   = '<li class="page-item"><span class="page-link">';
-	          $config['first_tagl_close'] = '</span></li>';
-	          $config['last_tag_open']    = '<li class="page-item"><span class="page-link">';
-	          $config['last_tagl_close']  = '</span></li>';
-            $config['first_link'] = 'Awal';
-            $config['last_link'] = 'Akhir';
-            $config['next_link'] = 'Next >>';
-            $config['prev_link'] = '<< Prev';
             $this->pagination->initialize($config);
             $x['page'] =$this->pagination->create_links();
 						$x['data']=$this->m_tulisan->berita_perpage($offset,$limit);
-						$x['category']=$this->db->get('tbl_kategori');
+						$x['category']=$this->kategori_terisi();
 						$x['populer']=$this->db->query("SELECT * FROM tbl_tulisan ORDER BY tulisan_views DESC LIMIT 5");
 						$this->load->view('depan/v_blog',$x);
 	}
@@ -58,11 +39,11 @@ class Blog extends CI_Controller{
 			$x['title']=$row['tulisan_judul'];
 			$x['image']=$row['tulisan_gambar'];
 			$x['blog'] =$row['tulisan_isi'];
-			$x['tanggal']=$row['tanggal'];
+			$x['tanggal']=$row['tulisan_tanggal'];
 			$x['author']=$row['tulisan_author'];
 			$x['kategori']=$row['tulisan_kategori_nama'];
 			$x['slug']=$row['tulisan_slug'];
-			$x['category']=$this->db->get('tbl_kategori');
+			$x['category']=$this->kategori_terisi();
 			$x['populer']=$this->db->query("SELECT * FROM tbl_tulisan ORDER BY tulisan_views DESC LIMIT 5");
 			$this->load->view('depan/v_blog_detail',$x);
 		}else{
@@ -72,10 +53,10 @@ class Blog extends CI_Controller{
 
 	function kategori(){
 		 $kategori=str_replace("-"," ",$this->uri->segment(3));
-		 $query = $this->db->query("SELECT tbl_tulisan.*,DATE_FORMAT(tulisan_tanggal,'%d/%m/%Y') AS tanggal FROM tbl_tulisan WHERE tulisan_kategori_nama LIKE ? ORDER BY tulisan_views DESC LIMIT 5", array('%'.$kategori.'%'));
+		 $query = $this->db->query("SELECT tbl_tulisan.*,DATE_FORMAT(tulisan_tanggal,'%d/%m/%Y') AS tanggal FROM tbl_tulisan WHERE tulisan_kategori_nama LIKE ? ORDER BY tulisan_id DESC LIMIT 50", array('%'.$kategori.'%'));
 		 if($query->num_rows() > 0){
 			 $x['data']=$query;
-			 $x['category']=$this->db->get('tbl_kategori');
+			 $x['category']=$this->kategori_terisi();
  			 $x['populer']=$this->db->query("SELECT * FROM tbl_tulisan ORDER BY tulisan_views DESC LIMIT 5");
 			 $this->load->view('depan/v_blog',$x);
 		 }else{
@@ -89,7 +70,7 @@ class Blog extends CI_Controller{
         $query=$this->m_tulisan->cari_berita($keyword);
 				if($query->num_rows() > 0){
 					$x['data']=$query;
-					$x['category']=$this->db->get('tbl_kategori');
+					$x['category']=$this->kategori_terisi();
   				$x['populer']=$this->db->query("SELECT * FROM tbl_tulisan ORDER BY tulisan_views DESC LIMIT 5");
           $this->load->view('depan/v_blog',$x);
 	 		 }else{
@@ -98,5 +79,8 @@ class Blog extends CI_Controller{
 			 }
     }
 
-
+	// hanya kategori yang punya berita, supaya tidak ada tautan yang berujung kosong
+	private function kategori_terisi(){
+		return $this->db->query("SELECT DISTINCT tulisan_kategori_nama AS kategori_nama FROM tbl_tulisan ORDER BY tulisan_kategori_nama");
+	}
 }

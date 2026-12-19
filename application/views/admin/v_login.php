@@ -1,82 +1,35 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Admin Login</title>
-  <!-- Tell the browser to be responsive to screen width -->
-  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
-  <link rel="shorcut icon" type="text/css" href="<?php echo base_url() . 'theme/images/tutwuri.png' ?>">
-  <!-- Bootstrap 3.3.6 -->
-  <link rel="stylesheet" href="<?php echo base_url() . 'assets/bootstrap/css/bootstrap.min.css' ?>">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="<?php echo base_url() . 'assets/font-awesome/css/font-awesome.min.css' ?>">
-  <!-- Theme style -->
-  <link rel="stylesheet" href="<?php echo base_url() . 'assets/dist/css/AdminLTE.min.css' ?>">
-  <!-- iCheck -->
-  <link rel="stylesheet" href="<?php echo base_url() . 'assets/plugins/iCheck/square/blue.css' ?>">
-
-
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk panel | SD Negeri 1 Sumampir</title>
+  <link rel="icon" href="<?php echo base_url() . 'theme/images/tutwuri.png'; ?>">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;family=Playwrite+ID&amp;display=swap">
+  <link rel="stylesheet" href="<?php echo base_url() . 'theme/css/situs.css'; ?>">
 </head>
 
-<body class="hold-transition login-page" style="background-color: #c9d0ed">
-  <div class="login-box">
-    <div>
-      <p>
+<body>
+  <main class="lembar layar-penuh">
+    <div class="kop bergaris baris">
+      <p class="pinggir"><span>Panel guru</span></p>
+      <div class="isi"><h1 class="tulis">Masuk</h1></div>
+    </div>
+    <div class="baris">
+      <div class="pinggir"></div>
+      <div class="isi">
         <?php echo $this->session->flashdata('msg'); ?>
-      </p>
+        <form class="isian" action="<?php echo site_url() . 'admin/login/auth'; ?>" method="post">
+          <input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
+          <label>Nama pengguna <input type="text" name="username" autocomplete="username" autocapitalize="none" required></label>
+          <label>Kata sandi <input type="password" name="password" autocomplete="current-password" required></label>
+          <button class="tombol" type="submit">Masuk</button>
+        </form>
+        <p class="aksi"><a href="<?php echo base_url(); ?>">Kembali ke situs</a></p>
+      </div>
     </div>
-    <div class="login-box-body">
-      <h1>
-        <center>SD N 1 SUMAMPIR</center>
-      </h1>
-      <p class="login-box-msg"> <img width="100px;" src="<?php echo base_url() . 'assets/images/logo-sd1.png' ?>"></p>
-      <hr />
-      <h3>
-        <center>Login</center>
-      </h3><br>
-      <form action="<?php echo site_url() . 'admin/login/auth' ?>" method="post"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
-        <div class="form-group has-feedback">
-          <input type="text" name="username" class="form-control" placeholder="Username" required>
-          <span class="glyphicon glyphicon-user form-control-feedback"></span>
-        </div>
-        <div class="form-group has-feedback">
-          <input type="password" name="password" class="form-control" placeholder="Password" required>
-          <span class="glyphicon glyphicon-lock form-control-feedback"></span>
-        </div>
-        <div class="row">
-          <div class="col-xs-8">
-            <div class="checkbox icheck">
-            </div>
-          </div>
-          <div class="col-xs-4">
-            <button type="submit" class="btn btn-primary btn-block btn-flat">Login</button>
-          </div>
-        </div>
-      </form>
-      <hr />
-      <p>
-        <center>Copyright©
-          <?php echo date('Y'); ?> | SD N 1 SUMAMPIR <br />
-        </center>
-      </p>
-    </div>
-  </div>
-
-  <script src="<?php echo base_url() . 'assets/plugins/jQuery/jquery-2.2.3.min.js' ?>"></script>
-  <script src="<?php echo base_url() . 'assets/bootstrap/js/bootstrap.min.js' ?>"></script>
-  <script src="<?php echo base_url() . 'assets/plugins/iCheck/icheck.min.js' ?>"></script>
-  <script>
-    $(function () {
-      $('input').iCheck({
-        checkboxClass: 'icheckbox_square-blue',
-        radioClass: 'iradio_square-blue',
-        increaseArea: '20%' // optional
-      });
-    });
-  </script>
+  </main>
 </body>
 
 </html>

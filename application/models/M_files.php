@@ -2,7 +2,7 @@
 class M_files extends CI_Model{
 
 	function get_all_files(){
-		$hsl=$this->db->query("SELECT file_id,file_judul,file_deskripsi,DATE_FORMAT(file_tanggal,'%d/%m/%Y') AS tanggal,file_oleh,file_download,file_data FROM tbl_files ORDER BY file_id DESC");
+		$hsl=$this->db->query("SELECT file_id,file_judul,file_deskripsi,file_tanggal,DATE_FORMAT(file_tanggal,'%d/%m/%Y') AS tanggal,file_oleh,file_download,file_data FROM tbl_files ORDER BY file_id DESC");
 		return $hsl;
 	}
 	function simpan_file($judul,$deskripsi,$oleh,$file){

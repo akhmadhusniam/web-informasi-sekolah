@@ -19,9 +19,10 @@ class Download extends CI_Controller{
 		if(empty($q)) show_404();
 		$file=$q['file_data'];
 		$path='./assets/files/'.$file;
-		$data = file_get_contents($path);
-		$name = $file;
-		force_download($name, $data);
+		if(!is_file($path)) show_404();
+		// nama berkas dari judulnya, bukan kode acak
+		$name=(url_title($q['file_judul']) ?: 'berkas').'.'.pathinfo($file,PATHINFO_EXTENSION);
+		force_download($name, file_get_contents($path));
 	}
 
 }
