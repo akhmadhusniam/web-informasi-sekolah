@@ -107,7 +107,10 @@ class Tulisan extends CI_Controller{
 													$p=$user->row_array();
 													$user_id=$p['pengguna_id'];
 													$user_nama=$p['pengguna_nama'];
+													$lama=$this->m_tulisan->get_tulisan_by_kode($tulisan_id)->row_array();
 													$this->m_tulisan->update_tulisan($tulisan_id,$judul,$isi,$kategori_id,$kategori_nama,$imgslider,$user_id,$user_nama,$gambar);
+													$path='./assets/images/'.basename((string)($lama['tulisan_gambar'] ?? ''));
+													if(is_file($path)) unlink($path);
 													echo $this->session->set_flashdata('msg','info');
 													redirect('admin/tulisan');
 

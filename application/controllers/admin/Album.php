@@ -102,6 +102,11 @@ class Album extends CI_Controller{
 
 	function hapus_album(){
 		$kode=$this->input->post('kode');
+		// tanpa ini fotonya lenyap dari panel, tetapi file-nya tetap bisa dibuka umum
+		if($this->db->where('galeri_album_id',$kode)->count_all_results('tbl_galeri')){
+			$this->session->set_flashdata('gagal','Album ini masih berisi foto. Hapus atau pindahkan fotonya dulu lewat menu Foto.');
+			redirect('admin/album');
+		}
 		$gambar=$this->input->post('gambar');
 		$path='./assets/images/'.basename((string)$gambar);
 		if(is_file($path)) unlink($path);

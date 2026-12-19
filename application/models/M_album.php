@@ -2,7 +2,7 @@
 class M_album extends CI_Model{
 
 	function get_all_album(){
-		$hsl=$this->db->query("SELECT tbl_album.*,DATE_FORMAT(album_tanggal,'%d/%m/%Y') AS tanggal FROM tbl_album ORDER BY album_id DESC");
+		$hsl=$this->db->query("SELECT tbl_album.*,(SELECT COUNT(*) FROM tbl_galeri WHERE galeri_album_id=album_id) AS album_count,DATE_FORMAT(album_tanggal,'%d/%m/%Y') AS tanggal FROM tbl_album ORDER BY album_id DESC");
 		return $hsl;
 	}
 	function simpan_album($album,$user_id,$user_nama,$gambar){

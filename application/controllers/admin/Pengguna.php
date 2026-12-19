@@ -22,7 +22,18 @@ class Pengguna extends CI_Controller{
 		$this->load->view('admin/v_pengguna',$x);
 	}
 
+	private function tolak($pesan){
+		$this->session->set_flashdata('gagal',$pesan);
+		redirect('admin/pengguna');
+	}
+
+	private function cek_username($username,$kode=0){
+		$ada=$this->db->where('pengguna_username',$username)->where('pengguna_id !=',(int)$kode)->count_all_results('tbl_pengguna');
+		if($ada) $this->tolak('Data belum tersimpan karena username itu sudah dipakai akun lain.');
+	}
+
 	function simpan_pengguna(){
+		$this->cek_username($this->input->post('xusername'));
 	            $config['upload_path'] = './assets/images/'; //path folder
 	            $config['allowed_types'] = 'gif|jpg|png|jpeg|bmp'; //type yang dapat diakses bisa anda sesuaikan
 	            $config['encrypt_name'] = TRUE; //nama yang terupload nantinya
@@ -81,6 +92,8 @@ class Pengguna extends CI_Controller{
 	}
 
 	function update_pengguna(){
+		$this->cek_username($this->input->post('xusername'),$this->input->post('kode'));
+		if((int)$this->input->post('kode')===(int)$this->session->userdata('idadmin') && $this->input->post('xlevel')!='1') $this->tolak('Level akun yang sedang Anda pakai tidak bisa diturunkan.');
 				
 	            $config['upload_path'] = './assets/images/'; //path folder
 	            $config['allowed_types'] = 'gif|jpg|png|jpeg|bmp'; //type yang dapat diakses bisa anda sesuaikan
@@ -141,7 +154,7 @@ class Pengguna extends CI_Controller{
 	               		redirect('admin/pengguna');
      				}else{
 	               		$this->m_pengguna->update_pengguna_tanpa_gambar($kode,$nama,$jenkel,$username,$password,$email,$nohp,$level);
-	                    echo $this->session->set_flashdata('msg','warning');
+	                    echo $this->session->set_flashdata('msg','info');
 	               		redirect('admin/pengguna');
 	               	}
 	            } 
@@ -150,6 +163,7 @@ class Pengguna extends CI_Controller{
 
 	function hapus_pengguna(){
 		$kode=$this->input->post('kode');
+		if((int)$kode===(int)$this->session->userdata('idadmin')) $this->tolak('Akun yang sedang Anda pakai tidak bisa dihapus.');
 		$data=$this->m_pengguna->get_pengguna_login($kode);
 		$q=$data->row_array();
 		$p=$q['pengguna_photo'];

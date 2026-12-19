@@ -8,10 +8,9 @@ class Login extends CI_Controller{
         $this->load->view('admin/v_login');
     }
     function auth(){
-        $username=strip_tags(str_replace("'", "", $this->input->post('username')));
-        $password=strip_tags(str_replace("'", "", $this->input->post('password')));
-        $u=$username;
-        $p=$password;
+        // apa adanya, sama seperti saat disimpan: query sudah memakai binding dan password dicek lewat hash
+        $u=(string)$this->input->post('username');
+        $p=(string)$this->input->post('password');
         $ip=$this->input->ip_address();
         if($this->m_login->terkunci($u,$ip)){
             $this->session->set_flashdata('msg','<div class="alert alert-danger" role="alert">Terlalu banyak percobaan login. Coba lagi dalam 15 menit.</div>');

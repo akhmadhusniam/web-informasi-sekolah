@@ -11,6 +11,7 @@ class M_kategori extends CI_Model{
 	}
 	function update_kategori($kode,$kategori){
 		$hsl=$this->db->query("update tbl_kategori set kategori_nama=? where kategori_id=?", array($kategori,$kode));
+		$this->db->query("update tbl_tulisan set tulisan_kategori_nama=? where tulisan_kategori_id=?", array($kategori,$kode));
 		return $hsl;
 	}
 	function hapus_kategori($kode){
