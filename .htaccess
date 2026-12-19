@@ -1,0 +1,13 @@
+Options -Indexes
+RewriteEngine On
+
+# tidak boleh dibuka dari browser: kode, dump database, dokumentasi, file tersembunyi, PHP di folder aset/upload
+RewriteRule ^(application|system|tests)(/|$) - [F,L]
+RewriteRule (^|/)\.(?!well-known) - [F,L]
+RewriteRule \.(sql|md|rst)$ - [F,NC,L]
+RewriteRule ^composer\.json$ - [F,L]
+RewriteRule ^(assets|theme|PPDB_SD-master/(assets|images))/.*\.(php\d?|phtml|phar)$ - [F,NC,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)$ index.php?/$1 [L]

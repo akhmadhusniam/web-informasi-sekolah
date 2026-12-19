@@ -1,0 +1,33 @@
+# kredensial server
+application/config/produksi.php
+
+# dump database: berisi akun, pesan, dan data pribadi
+*.sql
+
+# unggahan lewat panel admin
+assets/files/*
+!assets/files/.gitkeep
+assets/images/*
+!assets/images/favicon.png
+!assets/images/logo-sd1.png
+!assets/images/blank.png
+!assets/images/user_blank.png
+
+# foto orang, belum ada izin untuk dipublikasikan
+theme/images/kepsek.jpg
+theme/images/profilguru.jpg
+theme/images/profilmurid.jpg
+theme/images/profilmuridd.jpg
+theme/images/profil2.jpg
+theme/images/siswa p.jpg
+PPDB_SD-master/assets/style/images/img_[1-6].jpg
+
+# log dan cache
+application/logs/*
+application/cache/*
+!application/logs/index.html
+!application/cache/index.html
+
+# alat pengembangan lokal
+.claude/
+skills-lock.json
