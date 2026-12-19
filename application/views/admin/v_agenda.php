@@ -16,7 +16,6 @@
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/plugins/datatables/dataTables.bootstrap.css' ?>">
   <!-- Theme style -->
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/dist/css/AdminLTE.min.css' ?>">
-  <link rel="stylesheet" href="<?php echo base_url() . 'assets/plugins/timepicker/bootstrap-timepicker.min.css' ?>">
   <!-- bootstrap datepicker -->
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/plugins/datepicker/datepicker3.css' ?>">
   <!-- AdminLTE Skins. Choose a skin from the css/skins
@@ -380,7 +379,6 @@
   <!-- SlimScroll -->
   <script src="<?php echo base_url() . 'assets/plugins/slimScroll/jquery.slimscroll.min.js' ?>"></script>
   <script src="<?php echo base_url() . 'assets/plugins/datepicker/bootstrap-datepicker.js' ?>"></script>
-  <script src="<?php echo base_url() . 'assets/plugins/timepicker/bootstrap-timepicker.min.js' ?>"></script>
   <!-- FastClick -->
   <script src="<?php echo base_url() . 'assets/plugins/fastclick/fastclick.js' ?>"></script>
   <!-- AdminLTE App -->
@@ -414,9 +412,6 @@
       $('.datepicker4').datepicker({
         autoclose: true,
         format: 'yyyy-mm-dd'
-      });
-      $(".timepicker").timepicker({
-        showInputs: true
       });
 
     });
