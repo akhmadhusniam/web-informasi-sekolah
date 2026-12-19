@@ -75,7 +75,7 @@
                        $pengguna_photo=$i['pengguna_photo'];
                     ?>
                 <tr>
-                  <td><img width="40" height="40" class="img-circle" src="<?php echo base_url().'assets/images/'.$pengguna_photo;?>"></td>
+                  <td><img width="40" height="40" class="img-circle" src="<?php echo base_url().'assets/images/'.($pengguna_photo ?: 'user_blank.png');?>"></td>
                   <td><?php echo $pengguna_nama;?></td>
                   <td><?php echo $pengguna_email;?></td>
                   <?php if($pengguna_jenkel=='L'):?>
