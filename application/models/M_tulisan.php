@@ -51,7 +51,7 @@ class M_tulisan extends CI_Model{
 	}
 
 	function cari_berita($keyword){
-		$hsl=$this->db->query("SELECT tbl_tulisan.*,DATE_FORMAT(tulisan_tanggal,'%d/%m/%Y') AS tanggal FROM tbl_tulisan WHERE tulisan_judul LIKE ? ORDER BY tulisan_id DESC LIMIT 50", array('%'.$keyword.'%'));
+		$hsl=$this->db->query("SELECT tbl_tulisan.*,DATE_FORMAT(tulisan_tanggal,'%d/%m/%Y') AS tanggal FROM tbl_tulisan WHERE tulisan_judul LIKE ? ESCAPE '!' ORDER BY tulisan_id DESC LIMIT 50", array('%'.str_replace(array('!','%','_'), array('!!','!%','!_'), $keyword).'%')); // escape_like_str() juga meng-escape kutip, jadi dobel dengan binding
 		return $hsl;
 	}
 

@@ -66,7 +66,8 @@ class Blog extends CI_Controller{
 	}
 
     function search(){
-        $keyword=str_replace("'", "", htmlspecialchars($this->input->get('keyword',TRUE),ENT_QUOTES));
+        // kueri sudah berparameter: kata kunci dicari apa adanya (judul disimpan tanpa escape), escape hanya saat ditampilkan
+        $keyword=mb_substr(trim((string) $this->input->get('keyword')),0,100);
         $query=$this->m_tulisan->cari_berita($keyword);
 				if($query->num_rows() > 0){
 					$x['data']=$query;
@@ -74,7 +75,7 @@ class Blog extends CI_Controller{
   				$x['populer']=$this->db->query("SELECT * FROM tbl_tulisan ORDER BY tulisan_views DESC LIMIT 5");
           $this->load->view('depan/v_blog',$x);
 	 		 }else{
-				 echo $this->session->set_flashdata('msg','<div class="alert alert-danger">Tidak dapat menemukan artikel dengan kata kunci <b>'.$keyword.'</b></div>');
+				 echo $this->session->set_flashdata('msg','<div class="alert alert-danger">Tidak dapat menemukan artikel dengan kata kunci <b>'.html_escape($keyword).'</b></div>');
 				 redirect('artikel');
 			 }
     }
