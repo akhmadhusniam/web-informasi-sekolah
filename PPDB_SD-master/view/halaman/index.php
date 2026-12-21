@@ -103,47 +103,6 @@
     </div>
 
 
-    <div class="site-section">
-      <div class="container">
-        <div class="row mb-5">
-          <div class="col-12 text-center">
-            <span class="text-cursive h5 text-red d-block">Galeri</span>
-            <h2 class="text-black">Kegiatan Siswa</h2>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-6 col-md-4 mb-4">
-            <a href="../../assets/style/images/img_1.jpg" data-fancybox="gal"><img
-                src="../../assets/style/images/img_1.jpg" alt="Kegiatan siswa SD Negeri 1 Sumampir" class="img-fluid" loading="lazy"></a>
-          </div>
-          <div class="col-6 col-md-4 mb-4">
-            <a href="../../assets/style/images/img_2.jpg" data-fancybox="gal"><img
-                src="../../assets/style/images/img_2.jpg" alt="Kegiatan siswa SD Negeri 1 Sumampir" class="img-fluid" loading="lazy"></a>
-          </div>
-          <div class="col-6 col-md-4 mb-4">
-            <a href="../../assets/style/images/img_3.jpg" data-fancybox="gal"><img
-                src="../../assets/style/images/img_3.jpg" alt="Kegiatan siswa SD Negeri 1 Sumampir" class="img-fluid" loading="lazy"></a>
-          </div>
-          <div class="col-6 col-md-4 mb-4">
-            <a href="../../assets/style/images/img_4.jpg" data-fancybox="gal"><img
-                src="../../assets/style/images/img_4.jpg" alt="Kegiatan siswa SD Negeri 1 Sumampir" class="img-fluid" loading="lazy"></a>
-          </div>
-          <div class="col-6 col-md-4 mb-4">
-            <a href="../../assets/style/images/img_5.jpg" data-fancybox="gal"><img
-                src="../../assets/style/images/img_5.jpg" alt="Kegiatan siswa SD Negeri 1 Sumampir" class="img-fluid" loading="lazy"></a>
-          </div>
-          <div class="col-6 col-md-4 mb-4">
-            <a href="../../assets/style/images/img_6.jpg" data-fancybox="gal"><img
-                src="../../assets/style/images/img_6.jpg" alt="Kegiatan siswa SD Negeri 1 Sumampir" class="img-fluid" loading="lazy"></a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-
-
-
     <div class="site-section py-5 bg-warning">
       <div class="container">
         <div class="row justify-content-center">
