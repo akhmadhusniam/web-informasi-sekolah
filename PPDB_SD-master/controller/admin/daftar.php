@@ -379,10 +379,16 @@
 	if (isset($_POST['loginDataPeserta'])) {
 		$nisn 			= mysqli_real_escape_string($conn, $_POST['nisn']); 
 		$tanggal_lahir 	= mysqli_real_escape_string($conn, $_POST['tanggal_lahir']);
+		if (terkunci($conn, 'peserta:' . $_POST['nisn'])) {
+			$_SESSION['alert'] = pesan_terkunci();
+			header('Location: ../../view/halaman/login.php');
+			exit;
+		}
 
 		$query = mysqli_query($conn, "SELECT * FROM identitas_siswa WHERE NISN = '$nisn' AND Tanggal_Lahir = '$tanggal_lahir'") or die('Terjadi kesalahan database.');
 
 		if(mysqli_num_rows($query) > 0) {
+			hapus_gagal($conn, 'peserta:' . $_POST['nisn']);
 			session_regenerate_id(true);
 			foreach ($query as $row) {
 				$_SESSION['nisnPeserta'] = $nisn; 

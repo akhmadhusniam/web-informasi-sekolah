@@ -7,6 +7,11 @@
 	if (isset($_POST['loginData'])) {
 		$username 	= mysqli_real_escape_string($conn, $_POST['username']); 
 		$password 	= $_POST['password'];
+		if (terkunci($conn, 'admin:' . $_POST['username'])) {
+			$_SESSION['alert'] = pesan_terkunci();
+			header('Location: ../../view/login/index.php');
+			exit;
+		}
 
 		$query = mysqli_query($conn, "SELECT * FROM user WHERE username = '$username' AND status = 'aktif'") or die('Terjadi kesalahan database.');
 		$row = mysqli_fetch_assoc($query);
@@ -18,6 +23,7 @@
 				$hash = password_hash($password, PASSWORD_DEFAULT);
 				mysqli_query($conn, "UPDATE user SET password = '$hash' WHERE id = $row[id]");
 			}
+			hapus_gagal($conn, 'admin:' . $_POST['username']);
 			session_regenerate_id(true);
 			$_SESSION['idne'] = $row['id'];
 			$_SESSION['nama'] = $row['nama'];
