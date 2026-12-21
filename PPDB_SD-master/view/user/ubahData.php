@@ -58,32 +58,32 @@
 		      	<input type="hidden" name="id" value="<?= e($row['id']); ?>">
 
 		        <div class="form-group">
-		          <label>Nama Lengkap</label>
-		          <input type="text" class="form-control" name="nama" required="" minlength="8" value="<?= e($row['nama']); ?>">
+		          <label for="isian-nama">Nama Lengkap</label>
+		          <input id="isian-nama" type="text" class="form-control" name="nama" required="" minlength="8" value="<?= e($row['nama']); ?>">
 		          <!-- Validation -->
 		          <div class="valid-feedback"> Baguss! </div>
 		          <div class="invalid-feedback"> Minimal 8 kata</div>
 		          <!-- End Validation -->
 		        </div>
 		        <div class="form-group">
-		          <label>Username</label>
-		          <input type="text" class="form-control" name="username" required="" minlength="8" value="<?= e($row['username']); ?>">
+		          <label for="isian-username">Username</label>
+		          <input id="isian-username" type="text" class="form-control" name="username" required="" minlength="8" value="<?= e($row['username']); ?>">
 		          <!-- Validation -->
 		          <div class="valid-feedback"> Baguss! </div>
 		          <div class="invalid-feedback"> Minimal 8 kata</div>
 		          <!-- End Validation -->
 		        </div>
 		        <div class="form-group">
-		          <label>Password</label>
-		          <input type="password" class="form-control" name="password" minlength="8" placeholder="Kosongkan jika tidak diubah">
+		          <label for="isian-password">Password</label>
+		          <input id="isian-password" type="password" class="form-control" name="password" minlength="8" placeholder="Kosongkan jika tidak diubah">
 		          <!-- Validation -->
 		          <div class="valid-feedback"> Baguss! </div>
 		          <div class="invalid-feedback"> Minimal 8 kata </div>
 		          <!-- End Validation -->
 		        </div>
 		        <div class="form-group mb-0">
-		          <label>Hak</label>
-		          <select class="form-control" name="hak" required="">
+		          <label for="isian-hak">Hak</label>
+		          <select id="isian-hak" class="form-control" name="hak" required="">
 		            <option value=""> ~~~ PILIH HAK AKSESNYA ~~~ </option>
 		            <option value="admin" <?php if ($row['hak'] == 'admin') { echo 'selected'; } ?>>Admin</option>
 		            <option value="pegawai" <?php if ($row['hak'] == 'pegawai') { echo 'selected'; } ?>>Pegawai</option>

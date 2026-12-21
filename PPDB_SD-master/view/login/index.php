@@ -69,7 +69,7 @@ if (isset($_SESSION['idne'])) {
 
             <div class="card card-primary">
               <div class="card-header">
-                <h4>Masuk Admin</h4>
+                <h4 role="heading" aria-level="1">Masuk Admin</h4>
               </div>
 
               <div class="card-body">
@@ -111,7 +111,7 @@ if (isset($_SESSION['idne'])) {
               <a href="../../../">SD Negeri 1 Sumampir</a>
             </div>
             <div class="simple-footer">
-              Copyright &copy; 2024
+              &copy; <?= date('Y') ?> SD Negeri 1 Sumampir
             </div>
           </div>
         </div>

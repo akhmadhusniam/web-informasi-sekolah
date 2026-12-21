@@ -35,7 +35,7 @@ class Pengguna extends CI_Controller{
 	function simpan_pengguna(){
 		$this->cek_username($this->input->post('xusername'));
 	            $config['upload_path'] = './assets/images/'; //path folder
-	            $config['allowed_types'] = 'gif|jpg|png|jpeg|bmp'; //type yang dapat diakses bisa anda sesuaikan
+	            $config['allowed_types'] = 'gif|jpg|png|jpeg'; //type yang dapat diakses bisa anda sesuaikan
 	            $config['encrypt_name'] = TRUE; //nama yang terupload nantinya
 
 	            $this->upload->initialize($config);
@@ -96,7 +96,7 @@ class Pengguna extends CI_Controller{
 		if((int)$this->input->post('kode')===(int)$this->session->userdata('idadmin') && $this->input->post('xlevel')!='1') $this->tolak('Level akun yang sedang Anda pakai tidak bisa diturunkan.');
 				
 	            $config['upload_path'] = './assets/images/'; //path folder
-	            $config['allowed_types'] = 'gif|jpg|png|jpeg|bmp'; //type yang dapat diakses bisa anda sesuaikan
+	            $config['allowed_types'] = 'gif|jpg|png|jpeg'; //type yang dapat diakses bisa anda sesuaikan
 	            $config['encrypt_name'] = TRUE; //nama yang terupload nantinya
 
 	            $this->upload->initialize($config);

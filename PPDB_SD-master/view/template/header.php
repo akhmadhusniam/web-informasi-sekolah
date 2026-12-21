@@ -57,7 +57,7 @@ if (!isset($title)) {
       <nav class="navbar navbar-expand-lg main-navbar">
         <form class="form-inline mr-auto">
           <ul class="navbar-nav mr-3">
-            <li><a href="#" data-toggle="sidebar" class="nav-link nav-link-lg"><i class="fas fa-bars"></i></a></li>
+            <li><a href="#" data-toggle="sidebar" class="nav-link nav-link-lg" aria-label="Menu"><i class="fas fa-bars"></i></a></li>
           </ul>
         </form>
         <ul class="navbar-nav navbar-right">
@@ -79,10 +79,10 @@ if (!isset($title)) {
       <div class="main-sidebar">
         <aside id="sidebar-wrapper">
           <div class="sidebar-brand">
-            <a href=""><img src="../../assets/img/avatar/icone.png" alt="LP" width="30px"> PPDB</a>
+            <a href="../home/index.php"><img src="../../assets/img/avatar/icone.png" alt="" width="30px"> PPDB</a>
           </div>
           <div class="sidebar-brand sidebar-brand-sm">
-            <a href=""><img src="../../assets/img/avatar/icone.png" alt="LP" width="47px"></a>
+            <a href="../home/index.php"><img src="../../assets/img/avatar/icone.png" alt="PPDB" width="47px"></a>
           </div>
           <ul class="sidebar-menu">
             <li class="menu-header">Menu</li>

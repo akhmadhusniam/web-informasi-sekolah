@@ -38,8 +38,8 @@
 		      <div class="modal-body">
 		      	<!-- Peserta -->
 		      	<div class="form-group">
-		          <label>Peserta</label>
-			      <select class="form-control" name="peserta" required="">
+		          <label for="isian-peserta">Peserta</label>
+			      <select id="isian-peserta" class="form-control" name="peserta" required="">
 			        <option value=""> ~~~ PILIH PESERTA ~~~ </option>
 			        <?php 
 			        	include('../../config/connection.php');
@@ -54,16 +54,16 @@
 
 			    <!-- Administrasi -->
 		        <div class="form-group">
-		          <label>Harga</label>
-		          <input type="number" class="form-control" name="harga" required="">
+		          <label for="isian-harga">Harga</label>
+		          <input id="isian-harga" type="number" class="form-control" name="harga" required="">
 		          <!-- Validation -->
 		          <div class="valid-feedback"> Baguss! </div>
 		          <div class="invalid-feedback"> Wajib Diisi! </div>
 		          <!-- End Validation -->
 		        </div>
 		        <div class="form-group mb-0">
-		          <label>Status Pembayaran</label>
-		          <select class="form-control" name="status" required="">
+		          <label for="isian-status">Status Pembayaran</label>
+		          <select id="isian-status" class="form-control" name="status" required="">
 		            <option value=""> ~~~ PILIH STATUS PEMBAYARAN ~~~ </option>
 		            <option value="Lunas">Lunas</option>
 		            <option value="Belum Lunas">Belum Lunas</option>
