@@ -158,13 +158,13 @@
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label for="inputPassword3" class="col-sm-4 control-label">Password</label>
+                                        <label for="inputPassword3" class="col-sm-4 control-label">Kata sandi</label>
                                         <div class="col-sm-7">
                                             <input type="password" name="xpassword" class="form-control" id="inputPassword3" placeholder="Password" required>
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label for="inputPassword4" class="col-sm-4 control-label">Ulangi Password</label>
+                                        <label for="inputPassword4" class="col-sm-4 control-label">Ulangi kata sandi</label>
                                         <div class="col-sm-7">
                                             <input type="password" name="xpassword2" class="form-control" id="inputPassword4" placeholder="Ulangi Password" required>
                                         </div>
@@ -269,13 +269,13 @@
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label for="inputPassword3" class="col-sm-4 control-label">Password</label>
+                                        <label for="inputPassword3" class="col-sm-4 control-label">Kata sandi</label>
                                         <div class="col-sm-7">
                                             <input type="password" name="xpassword" class="form-control" id="inputPassword3" placeholder="Password">
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label for="inputPassword4" class="col-sm-4 control-label">Ulangi Password</label>
+                                        <label for="inputPassword4" class="col-sm-4 control-label">Ulangi kata sandi</label>
                                         <div class="col-sm-7">
                                             <input type="password" name="xpassword2" class="form-control" id="inputPassword4" placeholder="Ulangi Password">
                                         </div>
@@ -372,7 +372,7 @@
                                     <th><?php echo $this->session->flashdata('uname');?></th>
                                 </tr>
                                 <tr>
-                                    <th style="width:120px;">Password Baru</th>
+                                    <th style="width:120px;">Kata sandi baru</th>
                                     <th>:</th>
                                     <th><?php echo $this->session->flashdata('upass');?></th>
                                 </tr>
@@ -420,7 +420,7 @@
         <script type="text/javascript">
                 $.toast({
                     heading: 'Gagal',
-                    text: "Password dan Ulangi Password yang Anda masukan tidak sama.",
+                    text: "Kata sandi dan ulangan kata sandi tidak sama.",
                     showHideTransition: 'slide',
                     icon: 'error',
                     hideAfter: false,

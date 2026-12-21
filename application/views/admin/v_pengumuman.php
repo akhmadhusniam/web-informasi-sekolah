@@ -265,7 +265,7 @@
     <script type="text/javascript">
       $.toast({
         heading: 'Gagal',
-        text: "Password dan Ulangi Password yang Anda masukan tidak sama.",
+        text: "Kata sandi dan ulangan kata sandi tidak sama.",
         showHideTransition: 'slide',
         icon: 'error',
         hideAfter: false,
