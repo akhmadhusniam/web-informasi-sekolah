@@ -24,7 +24,7 @@ $ringkasan = isset($ringkasan) ? $ringkasan : 'Pengumuman, agenda, berita, dan i
     <link rel="icon" href="<?php echo base_url('theme/images/tutwuri-192.png'); ?>">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;family=Playwrite+ID&amp;display=swap">
-    <link rel="stylesheet" href="<?php echo base_url('theme/css/situs.css'); ?>">
+    <link rel="stylesheet" href="<?php echo aset('theme/css/situs.css'); ?>">
     <script>
         // gerak hanya dinyalakan bila pengunjung tidak meminta hemat gerak atau hemat data
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('gerak');

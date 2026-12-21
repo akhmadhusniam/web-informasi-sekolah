@@ -38,7 +38,7 @@ a:hover, a:focus { color: var(--hijau); }
 .table > tbody > tr > td { border-top: 1px solid var(--garis); vertical-align: middle; padding: 10px 8px; }
 .table-striped > tbody > tr:nth-of-type(odd) { background: none; }
 .table > tbody > tr:hover { background: var(--kertas-teduh); }
-.table td:last-child { white-space: nowrap; }
+.table td:last-child .btn { white-space: nowrap; margin: 2px 0; }
 table.dataTable td, table.dataTable th { text-align: left; }
 .table > tbody > tr > td:last-child .btn { color: var(--tinta); border: 1px solid var(--garis); background: var(--kertas); }
 .table > tbody > tr > td:last-child .btn:hover { border-color: var(--tinta); }
@@ -72,7 +72,9 @@ textarea.form-control { height: auto; min-height: 120px; }
   .content-wrapper { background-position: 6px 0; padding-left: 8px; }
   .content-header > h1 { font-size: 26px; }
   .tugas strong { font-size: 19px; }
-  .table td:last-child, .table th:last-child { position: sticky; right: 0; background: var(--kertas); white-space: normal; }
+  .table td:last-child, .table > thead > tr > th:last-child { position: sticky; right: 0; background: var(--kertas); white-space: normal; }
+  /* bayangan: tanda kolom lain bergeser di bawah kolom Aksi (box-shadow tidak tampil di sel tabel) */
+  .table td:last-child::before, .table > thead > tr > th:last-child::before { content: ""; position: absolute; inset: 0 auto 0 -12px; width: 12px; background: linear-gradient(to left, rgb(23 38 95 / .14), transparent); }
   .table td:last-child .btn { display: block; margin-bottom: 6px; }
   .skin-blue .main-header .navbar .sidebar-toggle { padding: 15px 18px; }
 }

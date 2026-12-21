@@ -126,7 +126,7 @@ h2.tulis { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.8; }
 
 /* ---------- catatan: satu pola untuk berita, pengumuman, agenda ---------- */
 .catatan { padding-block: clamp(1.5rem, 3vw, 2.5rem); border-bottom: 1px solid var(--garis); }
-.catatan:first-of-type { padding-top: 0; }
+.catatan:first-of-type, .judul-kelompok-baris + .catatan { padding-top: 0; }
 .catatan h2, .catatan h3 { font: 700 clamp(1.25rem, 2.2vw, 1.6rem)/1.35 Andika, "Trebuchet MS", sans-serif; text-wrap: balance; }
 .catatan h2 + *, .catatan h3 + * { margin-top: .4rem; } .catatan h2 a, .catatan h3 a { text-decoration: none; }
 .catatan h2 a:hover, .catatan h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
@@ -219,7 +219,7 @@ dialog.lihat button { min-height: 44px; padding: 0 1.25rem; background: var(--ke
 .pembuka h1 span { display: block; width: max-content; }
 .pembuka-kata { position: relative; z-index: 2; font-size: 1.2rem; line-height: 1.6; padding: 1.2rem var(--kanan) 2rem calc(var(--batas) + var(--sela)); }
 .pembuka-kata p { max-width: 25rem; background: var(--kertas); }
-.pembuka-foto { position: absolute; inset: 0; z-index: 3; transform-origin: 50% 50%; transform: translate(30.4vw, 18vh) scale(.33) rotate(-2.2deg); pointer-events: none; }
+.pembuka-foto { position: absolute; inset: 0; z-index: 3; transform-origin: 50% 50%; transform: translate(32.5vw, 18vh) scale(.3) rotate(-2.2deg); pointer-events: none; }
 .pembuka-foto img { width: 100%; height: 100%; object-fit: cover; box-shadow: 0 60px 90px -40px rgb(var(--tinta-rgb) / .5); }
 .pembuka-foto figcaption { position: absolute; inset: auto 0 0; padding: 6rem var(--kanan) 2.2rem calc(var(--batas) + var(--sela)); color: var(--kertas); font-size: 1.3rem; background: linear-gradient(transparent, rgb(8 14 40 / .75)); opacity: 0; }
 .coretan { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
@@ -293,7 +293,7 @@ dialog.lihat button { min-height: 44px; padding: 0 1.25rem; background: var(--ke
   .gerak .pembuka-foto {
     --t: min(1, var(--p, 0) * 1.25);
     --s: calc(1 - var(--t));
-    transform: translate(calc(var(--s) * 30.4vw), calc(var(--s) * 18vh)) scale(calc(.33 + .67 * var(--t))) rotate(calc(var(--s) * -2.2deg));
+    transform: translate(calc(var(--s) * 32.5vw), calc(var(--s) * 18vh)) scale(calc(.3 + .7 * var(--t))) rotate(calc(var(--s) * -2.2deg));
   }
   .gerak .pembuka-foto figcaption { opacity: calc((var(--p, 0) - .72) * 6); }
   .gerak .panel { min-height: 62vh; }
@@ -317,8 +317,8 @@ dialog.lihat button { min-height: 44px; padding: 0 1.25rem; background: var(--ke
   .isi { padding-left: calc(var(--batas) + var(--sela)); }
   .pinggir .tgl { display: inline; font-size: 1.1rem; }
   .pinggir:empty { display: none; }
-  .kop { padding-top: 0; font-size: clamp(2rem, 8.6vw, 3.25rem); }
-  .kop.bergaris { background-position: 0 1.729em, 0 .259em; }
+  .kop { padding-top: .49em; font-size: clamp(2rem, 8.6vw, 3.25rem); }
+  .kop.bergaris { background-position: 0 2.219em, 0 .259em; }
   .kop .pinggir { display: none; }
   .catatan:target { background: rgb(244 196 48 / .22); }
 
@@ -350,6 +350,7 @@ dialog.lihat button { min-height: 44px; padding: 0 1.25rem; background: var(--ke
   .kabar-daftar ul { display: none; }
   .panel { padding-bottom: 3rem; }
   .butir { grid-template-columns: minmax(0, 1fr); }
+  .guru { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 2rem 1rem; } /* dua kolom di ponsel, bukan satu foto setinggi layar per guru */
   .gerak .visi { height: 200vh; }
   .label-buku dl { grid-template-columns: minmax(0, 1fr); }
   .label-buku dt { padding-bottom: 0; }

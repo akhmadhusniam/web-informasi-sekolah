@@ -21,7 +21,7 @@
   <!-- AdminLTE Skins. Choose a skin from the css/skins
        folder instead of downloading all of them to reduce the load. -->
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/dist/css/skins/_all-skins.min.css' ?>">
-  <link rel="stylesheet" href="<?php echo base_url() . 'assets/dist/css/panel.css'; ?>">
+  <link rel="stylesheet" href="<?php echo aset('assets/dist/css/panel.css'); ?>">
   <link rel="stylesheet" type="text/css"
     href="<?php echo base_url() . 'assets/plugins/toast/jquery.toast.min.css' ?>" />
 

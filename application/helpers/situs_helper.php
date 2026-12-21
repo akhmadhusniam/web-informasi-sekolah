@@ -41,6 +41,11 @@ function kirim_berkas($q){
 	force_download((url_title($q['file_judul']) ?: 'berkas').'.'.pathinfo($path,PATHINFO_EXTENSION), file_get_contents($path));
 }
 
+// alamat aset dengan versi = waktu ubah file, supaya browser pengunjung tidak memakai CSS/JS lama
+function aset($path){
+	return base_url($path).'?v='.@filemtime(FCPATH.$path);
+}
+
 function bagikan_wa($teks,$url){
 	return 'https://wa.me/?text='.rawurlencode($teks."\n".$url);
 }

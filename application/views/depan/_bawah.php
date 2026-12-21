@@ -23,7 +23,7 @@
         </ul>
         <small>&copy; <?php echo date('Y'); ?> SD Negeri 1 Sumampir</small>
     </footer>
-    <script src="<?php echo base_url('theme/js/situs.js'); ?>" defer></script>
+    <script src="<?php echo aset('theme/js/situs.js'); ?>" defer></script>
 </body>
 
 </html>

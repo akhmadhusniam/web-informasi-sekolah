@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/font-awesome/css/font-awesome.min.css'; ?>">
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/dist/css/AdminLTE.min.css'; ?>">
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/dist/css/skins/_all-skins.min.css'; ?>">
-  <link rel="stylesheet" href="<?php echo base_url() . 'assets/dist/css/panel.css'; ?>">
+  <link rel="stylesheet" href="<?php echo aset('assets/dist/css/panel.css'); ?>">
 </head>
 
 <body class="hold-transition skin-blue sidebar-mini">
