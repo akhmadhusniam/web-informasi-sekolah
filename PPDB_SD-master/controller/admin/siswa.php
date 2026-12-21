@@ -201,6 +201,7 @@
 	if (isset($_GET['hapusData'])) {
 		$id = (int) $_GET['hapusData'];
 
+		mysqli_query($conn, "DELETE FROM administrasi WHERE id_identitas_siswa = $id"); // modul biaya sudah dibuang; sisa barisnya jangan mengunci penghapusan
 		$query = mysqli_query($conn, "DELETE FROM identitas_siswa WHERE Id_Identitas_Siswa = $id");
 
 		if($query) {
@@ -223,7 +224,7 @@
 			                            <span>×</span>
 			                          </button>
 			                          <div class="alert-title">Gagal</div>
-			                          ' . (mysqli_errno($conn) == 1451 ? 'Siswa ini masih punya data orang tua atau administrasi. Hapus data itu dulu.' : 'Data gagal dihapus.') . '
+			                          ' . (mysqli_errno($conn) == 1451 ? 'Siswa ini masih punya data orang tua. Hapus data itu dulu.' : 'Data gagal dihapus.') . '
 			                        </div>
 			                      </div>';
 			header('Location: ../../view/siswa/tampilData.php');

@@ -38,8 +38,6 @@
                     <th class="text-center"> # </th>
                     <th>NISN</th>
                     <th>Nama</th>
-                    <th>Harga</th>
-                    <th>Status Pembayaran</th>
                     <th>Tanggal</th>
                     <th class="text-center">Aksi</th>
                   </tr>
@@ -49,18 +47,14 @@
                   	include('../../config/connection.php');
 
                     $no = 1;
-                    $data = mysqli_query($conn, "SELECT a.*, b.NISN, b.Nama_Peserta_Didik, b.Id_Identitas_Siswa FROM administrasi a 
-                                                      RIGHT JOIN identitas_siswa b 
-                                                      ON a.id_identitas_siswa = b.Id_Identitas_Siswa") or die('Terjadi kesalahan database.');
+                    $data = mysqli_query($conn, "SELECT NISN, Nama_Peserta_Didik, tgl_ubah FROM identitas_siswa ORDER BY Id_Identitas_Siswa") or die('Terjadi kesalahan database.');
                     foreach ($data as $row) { 
                   ?>
                   <tr>
                   	<td><?= $no++; ?></td>
                   	<td><?= e($row['NISN']); ?></td>
                   	<td><?= e($row['Nama_Peserta_Didik']); ?></td>
-                  	<td><?php if ($row['harga'] == NULL) { echo '-'; } echo $row['harga']; ?></td>
-                  	<td><?php if ($row['status'] == NULL) { echo 'Belum Lunas'; } echo $row['status']; ?></td>
-                  	<td><?php if ($row['tgl_ubah'] == NULL) { echo '-'; } echo $row['tgl_ubah']; ?></td>              	
+                  	<td><?= e($row['tgl_ubah'] ?? '-'); ?></td>              	
                     <td class="text-center" style="white-space:nowrap">
                       <a href="#" class="btn btn-primary" onclick="cetak(<?= e(json_encode($row['NISN'])); ?>)"><i class="fas fa-print"></i></a>
                   	</td>

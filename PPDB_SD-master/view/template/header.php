@@ -105,11 +105,6 @@ if (!isset($title)) {
                     href="../ortu/tampilData.php">Data Orang Tua</a></li>
               </ul>
             </li>
-            <li <?php if ($title == "Administrasi") {
-              echo 'class="active"';
-            } ?>><a class="nav-link"
-                href="../administrasi/tampilData.php"><i class="fas fa-money-bill-alt"></i>
-                <span>Administrasi</span></a></li>
             <li <?php if ($title == "Cetak Kartu") {
               echo 'class="active"';
             } ?>><a class="nav-link"

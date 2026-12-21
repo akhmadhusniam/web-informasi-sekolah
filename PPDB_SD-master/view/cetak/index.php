@@ -52,11 +52,9 @@ if (!isset($_SESSION['nisnPeserta']) || $_SESSION['nisnPeserta'] !== ($_GET['id'
 
 		$NISN = mysqli_real_escape_string($conn, $_GET['id'] ?? '');
 
-		$query = mysqli_query($conn, "SELECT a.NISN, a.Nama_Peserta_Didik, a.Tanggal_Lahir, a.Alamat_Tinggal, b.Nama_Ayah, b.Telepon_Ayah, b.Nama_Ibu, b.Telepon_Ibu, c.harga, c.status  FROM identitas_siswa a 
+		$query = mysqli_query($conn, "SELECT a.NISN, a.Nama_Peserta_Didik, a.Tanggal_Lahir, a.Alamat_Tinggal, b.Nama_Ayah, b.Telepon_Ayah, b.Nama_Ibu, b.Telepon_Ibu FROM identitas_siswa a 
   										LEFT JOIN orang_tua_wali b 
-  										ON a.Id_Identitas_Siswa = b.Id_Identitas_Siswa 
-  										LEFT JOIN administrasi c 
-  										ON a.Id_Identitas_Siswa = c.id_identitas_siswa
+  										ON a.Id_Identitas_Siswa = b.Id_Identitas_Siswa
   										WHERE a.NISN = '$NISN'");
 
 		foreach ($query as $row) {
@@ -112,17 +110,6 @@ if (!isset($_SESSION['nisnPeserta']) || $_SESSION['nisnPeserta'] !== ($_GET['id'
 							<td width="300px"><?= e($row['Telepon_Ibu']); ?></td>
 						</tr>
 					</table>
-				</div>
-			</div>
-			<br>
-			<div class="container">
-				<div class="row container">
-					<div class="col-md-6" style="font-size: 30px; ">
-						<?php if ($row['harga'] !== NULL) echo 'Rp ' . e(number_format((int) $row['harga'], 0, ',', '.')); ?></div>
-					<div class="col-md-6" style="font-size: 20px;">
-						<p style="border-style: double; text-align: center; max-width: 280px; padding: 5px;">
-							<?= e($row['status'] ?? 'Belum Lunas'); ?></p>
-					</div>
 				</div>
 			</div>
 		<?php } ?>
