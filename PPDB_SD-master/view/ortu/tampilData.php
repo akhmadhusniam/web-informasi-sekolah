@@ -42,8 +42,8 @@
                     <th>Nama Ayah</th>
                     <th>Nama Ibu</th>
                     <th>Nama Wali</th>
-                    <th>Tanggal Buat</th>
-                    <th class="text-center">Action</th>
+                    <th>Tanggal Ubah</th>
+                    <th class="text-center">Aksi</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -62,7 +62,7 @@
                   	<td><?= e($row['Nama_Ibu']); ?></td>
                     <td><?= e($row['Nama_Wali']); ?></td>
                   	<td><?= e($row['tgl_ubah']); ?></td>              	
-                    <td class="text-center" width="120px">
+                    <td class="text-center" style="white-space:nowrap">
                       <a href="ubahData.php?id=<?= e($row['Id_Orang_Tua_Wali']); ?>" class="btn btn-warning"><i class="fas fa-pencil-alt"></i></a>
                       <a href="../../controller/admin/ortu.php?hapusData=<?= e($row['Id_Orang_Tua_Wali']); ?>" class="btn btn-danger my-2" onclick="return confirm('Anda Yakin');"><i class="fas fa-trash"></i></a>
                   	</td>

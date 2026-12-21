@@ -69,7 +69,7 @@ if (isset($_SESSION['idne'])) {
 
             <div class="card card-primary">
               <div class="card-header">
-                <h4>Login </h4>
+                <h4>Masuk Admin</h4>
               </div>
 
               <div class="card-body">

@@ -41,8 +41,8 @@ require ("../template/header.php"); // include headernya
                     <th>Nama Lengkap</th>
                     <th>Tanggal Lahir</th>
                     <th>Alamat</th>
-                    <th>Tanggal Buat</th>
-                    <th class="text-center">Action</th>
+                    <th>Tanggal Ubah</th>
+                    <th class="text-center">Aksi</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -60,7 +60,7 @@ require ("../template/header.php"); // include headernya
                       <td><?= e($row['Tanggal_Lahir']); ?></td>
                       <td><?= e($row['Alamat_Tinggal']); ?></td>
                       <td><?= e($row['tgl_ubah']); ?></td>
-                      <td class="text-center" width="120px">
+                      <td class="text-center" style="white-space:nowrap">
                         <a href="ubahData.php?id=<?= e($row['Id_Identitas_Siswa']); ?>" class="btn btn-warning"><i
                             class="fas fa-pencil-alt"></i></a>
                         <a href="../../controller/admin/siswa.php?kodeBaru=<?= e($row['Id_Identitas_Siswa']); ?>" class="btn btn-info" title="Buat kode pendaftaran baru"

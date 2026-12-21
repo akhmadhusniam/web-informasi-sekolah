@@ -42,7 +42,7 @@
                     <th>Harga</th>
                     <th>Status Pembayaran</th>
                     <th>Tanggal Ubah</th>
-                    <th class="text-center">Action</th>
+                    <th class="text-center">Aksi</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -62,8 +62,7 @@
                   	<td><?= e($row['harga']); ?></td>
                   	<td><?= e($row['status']); ?></td>
                   	<td><?= e($row['tgl_ubah']); ?></td>              	
-                    <td class="text-center" width="120px">
-                      <!-- <a href="#" class="btn btn-success my-2" data-toggle="modal" data-target="#exampleModal"><i class="fas fa-eye"></i></a> -->
+                    <td class="text-center" style="white-space:nowrap">
                       <a href="ubahData.php?id=<?= e($row['id_administrasi']); ?>" class="btn btn-warning"><i class="fas fa-pencil-alt"></i></a>
                       <a href="../../controller/admin/administrasi.php?hapusData=<?= e($row['id_administrasi']); ?>" class="btn btn-danger my-2" onclick="return confirm('Anda Yakin');"><i class="fas fa-trash"></i></a>
                   	</td>

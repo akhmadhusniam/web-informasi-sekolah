@@ -41,7 +41,7 @@
                     <th>Harga</th>
                     <th>Status Pembayaran</th>
                     <th>Tanggal</th>
-                    <th class="text-center">Action</th>
+                    <th class="text-center">Aksi</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -61,8 +61,7 @@
                   	<td><?php if ($row['harga'] == NULL) { echo '-'; } echo $row['harga']; ?></td>
                   	<td><?php if ($row['status'] == NULL) { echo 'Belum Lunas'; } echo $row['status']; ?></td>
                   	<td><?php if ($row['tgl_ubah'] == NULL) { echo '-'; } echo $row['tgl_ubah']; ?></td>              	
-                    <td class="text-center" width="120px">
-                      <!-- <a href="#" class="btn btn-success my-2" data-toggle="modal" data-target="#exampleModal"><i class="fas fa-eye"></i></a> -->
+                    <td class="text-center" style="white-space:nowrap">
                       <a href="#" class="btn btn-primary" onclick="cetak(<?= e(json_encode($row['NISN'])); ?>)"><i class="fas fa-print"></i></a>
                   	</td>
                   </tr>

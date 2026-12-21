@@ -66,7 +66,7 @@
 
           <nav class="site-navigation text-left mr-auto d-lg-block" role="navigation">
             <ul class="site-menu main-menu js-clone-nav mr-auto ">
-              <li class="active"><a href="" class="">Home</a></li>
+              <li class="active"><a href="" class="">Beranda</a></li>
             </ul>
           </nav>
 
