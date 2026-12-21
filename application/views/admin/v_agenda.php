@@ -181,7 +181,7 @@
                   <div class="input-group-addon">
                     <i class="fa fa-calendar"></i>
                   </div>
-                  <input type="text" name="xselesai" class="form-control pull-right" id="datepicker2" required>
+                  <input type="text" name="xselesai" class="form-control pull-right" id="datepicker2" placeholder="Kosongkan bila hanya sehari">
                 </div>
               </div>
               <!-- /.input group -->
@@ -285,7 +285,7 @@
                       <i class="fa fa-calendar"></i>
                     </div>
                     <input type="text" name="xselesai" value="<?php echo html_escape($agenda_selesai); ?>"
-                      class="form-control pull-right datepicker4" required>
+                      class="form-control pull-right datepicker4" placeholder="Kosongkan bila hanya sehari">
                   </div>
                 </div>
                 <!-- /.input group -->
@@ -379,6 +379,7 @@
   <!-- SlimScroll -->
   <script src="<?php echo base_url() . 'assets/plugins/slimScroll/jquery.slimscroll.min.js' ?>"></script>
   <script src="<?php echo base_url() . 'assets/plugins/datepicker/bootstrap-datepicker.js' ?>"></script>
+  <script src="<?php echo base_url() . 'assets/plugins/datepicker/locales/bootstrap-datepicker.id.js' ?>"></script>
   <!-- FastClick -->
   <script src="<?php echo base_url() . 'assets/plugins/fastclick/fastclick.js' ?>"></script>
   <!-- AdminLTE App -->
@@ -399,18 +400,22 @@
 
       $('#datepicker').datepicker({
         autoclose: true,
+        language: 'id',
         format: 'yyyy-mm-dd'
       });
       $('#datepicker2').datepicker({
         autoclose: true,
+        language: 'id',
         format: 'yyyy-mm-dd'
       });
       $('.datepicker3').datepicker({
         autoclose: true,
+        language: 'id',
         format: 'yyyy-mm-dd'
       });
       $('.datepicker4').datepicker({
         autoclose: true,
+        language: 'id',
         format: 'yyyy-mm-dd'
       });
 

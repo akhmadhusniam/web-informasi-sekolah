@@ -24,6 +24,10 @@ class Agenda extends CI_Controller{
 		$tempat=$this->input->post('xtempat');
 		$waktu=$this->input->post('xwaktu');
 		$keterangan=$this->input->post('xketerangan');
+		if($e=$this->tanggal_salah($mulai,$selesai)){
+			$this->session->set_flashdata('gagal',$e);
+			redirect('admin/agenda');
+		}
 		$this->m_agenda->simpan_agenda($nama_agenda,$deskripsi,$mulai,$selesai,$tempat,$waktu,$keterangan);
 		echo $this->session->set_flashdata('msg','success');
 		redirect('admin/agenda');
@@ -38,10 +42,25 @@ class Agenda extends CI_Controller{
 		$tempat=$this->input->post('xtempat');
 		$waktu=$this->input->post('xwaktu');
 		$keterangan=$this->input->post('xketerangan');
+		if($e=$this->tanggal_salah($mulai,$selesai)){
+			$this->session->set_flashdata('gagal',$e);
+			redirect('admin/agenda');
+		}
 		$this->m_agenda->update_agenda($kode,$nama_agenda,$deskripsi,$mulai,$selesai,$tempat,$waktu,$keterangan);
 		echo $this->session->set_flashdata('msg','info');
 		redirect('admin/agenda');
 	}
+	// tanggal bisa diketik manual: tanpa ini teks sembarang tersimpan 0000-00-00 dan agendanya dianggap sudah lewat
+	private function tanggal_salah($mulai,$selesai){
+		if(!$mulai) return 'Tanggal mulai wajib diisi.';
+		foreach(array_filter(array($mulai,$selesai)) as $t){
+			$d=DateTime::createFromFormat('!Y-m-d',$t);
+			if(!$d || $d->format('Y-m-d')!==$t) return 'Tanggal harus berformat tahun-bulan-tanggal, misalnya 2027-01-04.';
+		}
+		if($selesai && $selesai<$mulai) return 'Tanggal selesai tidak boleh sebelum tanggal mulai.';
+		return '';
+	}
+
 	function hapus_agenda(){
 		$kode=strip_tags($this->input->post('kode'));
 		$this->m_agenda->hapus_agenda($kode);
