@@ -8,7 +8,7 @@ if (!isset($_SESSION['namaPeserta'])) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
 	<meta charset="UTF-8">

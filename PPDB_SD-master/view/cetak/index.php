@@ -6,7 +6,7 @@ if (!isset($_SESSION['nisnPeserta']) || $_SESSION['nisnPeserta'] !== ($_GET['id'
 }
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="id">
 
 <head>
 	<title>Kartu Peserta | PPDB</title>

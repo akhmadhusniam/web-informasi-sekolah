@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <title>SD NEGERI 1 SUMAMPIR</title>

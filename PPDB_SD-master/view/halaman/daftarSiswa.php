@@ -4,7 +4,7 @@ $title = "Pendaftaran Peserta Didik Baru"; // Judulnya
 // require("../template/header.php"); // include headernya
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
 	<meta charset="UTF-8">
