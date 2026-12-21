@@ -24,7 +24,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 |
 */
 $produksi = is_file(APPPATH.'config/produksi.php') ? require APPPATH.'config/produksi.php' : NULL; // lihat produksi.contoh.php
-$config['base_url'] = $produksi ? $produksi['base_url'] : 'http://localhost/mschool/';
+// lokal: mengikuti nama folder proyek (spasi jadi %20), jadi tetap benar walau foldernya diganti nama
+$folder = str_replace(array('\\',' '), array('/','%20'), dirname($_SERVER['SCRIPT_NAME']));
+$config['base_url'] = $produksi ? $produksi['base_url'] : 'http://localhost'.rtrim($folder,'/.').'/';
 
 /*
 |--------------------------------------------------------------------------
@@ -53,7 +55,7 @@ $config['index_page'] = '';
 |
 | WARNING: If you set this to 'PATH_INFO', URIs will always be URL-decoded!
 */
-$config['uri_protocol']	= 'REQUEST_URI';
+$config['uri_protocol']	= 'PATH_INFO'; // REQUEST_URI gagal bila nama folder berisi spasi; tanpa PATH_INFO CI tetap memakai REQUEST_URI
 
 /*
 |--------------------------------------------------------------------------

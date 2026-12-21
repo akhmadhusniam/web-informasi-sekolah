@@ -8,6 +8,8 @@ RewriteRule \.(sql|md|rst)$ - [F,NC,L]
 RewriteRule ^composer\.json$ - [F,L]
 RewriteRule ^(assets|theme|PPDB_SD-master/(assets|images))/.*\.(php\d?|phtml|phar)$ - [F,NC,L]
 
+# lewat PATH_INFO, termasuk beranda, supaya alamat tetap terbaca walau nama folder berisi spasi
+RewriteRule ^$ index.php/ [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.+)$ index.php?/$1 [L]
+RewriteRule ^(.+)$ index.php/$1 [L]
