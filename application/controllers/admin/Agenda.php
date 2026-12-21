@@ -20,7 +20,7 @@ class Agenda extends CI_Controller{
 		$nama_agenda=strip_tags($this->input->post('xnama_agenda'));
 		$deskripsi=$this->input->post('xdeskripsi');
 		$mulai=$this->input->post('xmulai');
-		$selesai=$this->input->post('xselesai');
+		$selesai=$this->input->post('xselesai') ?: NULL; // '' tersimpan 0000-00-00, agendanya lalu dianggap sudah lewat
 		$tempat=$this->input->post('xtempat');
 		$waktu=$this->input->post('xwaktu');
 		$keterangan=$this->input->post('xketerangan');
@@ -34,7 +34,7 @@ class Agenda extends CI_Controller{
 		$nama_agenda=strip_tags($this->input->post('xnama_agenda'));
 		$deskripsi=$this->input->post('xdeskripsi');
 		$mulai=$this->input->post('xmulai');
-		$selesai=$this->input->post('xselesai');
+		$selesai=$this->input->post('xselesai') ?: NULL; // '' tersimpan 0000-00-00, agendanya lalu dianggap sudah lewat
 		$tempat=$this->input->post('xtempat');
 		$waktu=$this->input->post('xwaktu');
 		$keterangan=$this->input->post('xketerangan');

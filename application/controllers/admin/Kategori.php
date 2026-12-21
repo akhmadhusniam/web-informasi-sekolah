@@ -32,6 +32,11 @@ class Kategori extends CI_Controller{
 	}
 	function hapus_kategori(){
 		$kode=strip_tags($this->input->post('kode'));
+		// tanpa ini beritanya menunjuk ke kategori yang sudah tidak ada
+		if($this->db->where('tulisan_kategori_id',$kode)->count_all_results('tbl_tulisan')){
+			$this->session->set_flashdata('gagal','Kategori ini masih dipakai berita. Pindahkan beritanya ke kategori lain dulu.');
+			redirect('admin/kategori');
+		}
 		$this->m_kategori->hapus_kategori($kode);
 		echo $this->session->set_flashdata('msg','success-hapus');
 		redirect('admin/kategori');
