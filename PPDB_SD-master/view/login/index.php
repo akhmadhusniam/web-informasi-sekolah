@@ -108,7 +108,7 @@ if (isset($_SESSION['idne'])) {
               </div>
             </div>
             <div class="mt-5 text-muted text-center">
-              Developer : <a href="//linkedin.com/in/bejosuseno" target="blank">SD NEGERI 1 SUMAMPIR</a>
+              <a href="../../../">SD Negeri 1 Sumampir</a>
             </div>
             <div class="simple-footer">
               Copyright &copy; 2024

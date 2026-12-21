@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="../../assets/style/css/aos.css">
 
   <!-- MAIN CSS -->
-  <link rel="stylesheet" href="../../assets/style/css/style.css">
+  <link rel="stylesheet" href="../../assets/style/css/style.css?v=<?= filemtime(__DIR__ . '/../../assets/style/css/style.css') ?>">
 
 </head>
 
@@ -45,16 +45,12 @@
       <div class="container mb-3">
         <div class="d-flex align-items-center">
           <div class="site-logo mr-auto">
-            <a href="index.html">SD N 1 SUMAMPIR<span class="text-primary">.</span></a>
+            <a href="index.php">SD N 1 SUMAMPIR<span class="text-primary">.</span></a>
           </div>
           <div class="site-quick-contact d-none d-lg-flex ml-auto ">
-            <div class="d-flex site-info align-items-center mr-5">
+            <div class="d-flex site-info align-items-center">
               <span class="block-icon mr-3"><span class="icon-map-marker text-yellow"></span></span>
               <span>Jl.riyanto no.10 Sumampir , Kec.Purwokerto Utara, Kab.Banyumas, Jawa Tengah <br> </span>
-            </div>
-            <div class="d-flex site-info align-items-center">
-              <span class="block-icon mr-3"><span class="icon-clock-o"></span></span>
-              <span>Sunday - Friday 8:00AM - 4:00PM <br> Saturday CLOSED</span>
             </div>
 
           </div>
@@ -111,43 +107,34 @@
       <div class="container">
         <div class="row mb-5">
           <div class="col-12 text-center">
-            <span class="text-cursive h5 text-red d-block">Our Gallery</span>
-            <h2 class="text-black">Gallery Of The Kids</h2>
+            <span class="text-cursive h5 text-red d-block">Galeri</span>
+            <h2 class="text-black">Kegiatan Siswa</h2>
           </div>
         </div>
         <div class="row">
-          <div class="col-md-3 mb-4">
+          <div class="col-6 col-md-4 mb-4">
             <a href="../../assets/style/images/img_1.jpg" data-fancybox="gal"><img
-                src="../../assets/style/images/img_1.jpg" alt="Image" class="img-fluid"></a>
+                src="../../assets/style/images/img_1.jpg" alt="Kegiatan siswa SD Negeri 1 Sumampir" class="img-fluid" loading="lazy"></a>
           </div>
-          <div class="col-md-3 mb-4">
+          <div class="col-6 col-md-4 mb-4">
             <a href="../../assets/style/images/img_2.jpg" data-fancybox="gal"><img
-                src="../../assets/style/images/img_2.jpg" alt="Image" class="img-fluid"></a>
+                src="../../assets/style/images/img_2.jpg" alt="Kegiatan siswa SD Negeri 1 Sumampir" class="img-fluid" loading="lazy"></a>
           </div>
-          <div class="col-md-3 mb-4">
+          <div class="col-6 col-md-4 mb-4">
             <a href="../../assets/style/images/img_3.jpg" data-fancybox="gal"><img
-                src="../../assets/style/images/img_3.jpg" alt="Image" class="img-fluid"></a>
+                src="../../assets/style/images/img_3.jpg" alt="Kegiatan siswa SD Negeri 1 Sumampir" class="img-fluid" loading="lazy"></a>
           </div>
-          <div class="col-md-3 mb-4">
+          <div class="col-6 col-md-4 mb-4">
             <a href="../../assets/style/images/img_4.jpg" data-fancybox="gal"><img
-                src="../../assets/style/images/img_4.jpg" alt="Image" class="img-fluid"></a>
+                src="../../assets/style/images/img_4.jpg" alt="Kegiatan siswa SD Negeri 1 Sumampir" class="img-fluid" loading="lazy"></a>
           </div>
-
-          <div class="col-md-3 mb-4">
+          <div class="col-6 col-md-4 mb-4">
             <a href="../../assets/style/images/img_5.jpg" data-fancybox="gal"><img
-                src="../../assets/style/images/img_5.jpg" alt="Image" class="img-fluid"></a>
+                src="../../assets/style/images/img_5.jpg" alt="Kegiatan siswa SD Negeri 1 Sumampir" class="img-fluid" loading="lazy"></a>
           </div>
-          <div class="col-md-3 mb-4">
-            <a href="../../assets/style/images/img_2.jpg" data-fancybox="gal"><img
-                src="../../assets/style/images/img_3.jpg" alt="Image" class="img-fluid"></a>
-          </div>
-          <div class="col-md-3 mb-4">
-            <a href="../../assets/style/images/img_2.jpg" data-fancybox="gal"><img
-                src="../../assets/style/images/img_2.jpg" alt="Image" class="img-fluid"></a>
-          </div>
-          <div class="col-md-3 mb-4">
-            <a href="../../assets/style/images/img_1.jpg" data-fancybox="gal"><img
-                src="../../assets/style/images/img_1.jpg" alt="Image" class="img-fluid"></a>
+          <div class="col-6 col-md-4 mb-4">
+            <a href="../../assets/style/images/img_6.jpg" data-fancybox="gal"><img
+                src="../../assets/style/images/img_6.jpg" alt="Kegiatan siswa SD Negeri 1 Sumampir" class="img-fluid" loading="lazy"></a>
           </div>
         </div>
       </div>
@@ -171,8 +158,7 @@
 
     <footer class="site-footer" style="padding: 20px 0 5px 0">
       <div class="container">
-        <p class="text-center"> Developer : <a href="//linkedin.com/in/bejosuseno" target="blank">SD NEGERI 1
-            SUMAMPIR</a> </p>
+        <p class="text-center"> <a href="../../../">SD Negeri 1 Sumampir</a> </p>
       </div>
     </footer>
 

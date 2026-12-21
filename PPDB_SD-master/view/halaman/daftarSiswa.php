@@ -716,7 +716,7 @@ $title = "Pendaftaran Peserta Didik Baru"; // Judulnya
 				Copyright &copy; 2024 <div class="bullet"></div> <a href=""></a>
 			</div>
 			<div class="footer-right">
-				Developer : <a href="" target="blank">SD NEGERI 1 SUMAMPIR </a>
+				<a href="../../../">SD Negeri 1 Sumampir</a>
 			</div>
 		</footer>
 	</div>

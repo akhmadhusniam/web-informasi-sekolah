@@ -63,7 +63,7 @@
 
               <div class="form-group">
                 <div class="d-block">
-                  <label for="tanggal_lahir" class="control-label">Password</label>
+                  <label for="tanggal_lahir" class="control-label">Tanggal Lahir</label>
                 </div>
                 <input id="tanggal_lahir" type="date" class="form-control" name="tanggal_lahir" tabindex="2" required>
                 <div class="invalid-feedback">
@@ -87,12 +87,12 @@
             </form>
 
             <div class="text-center mt-5 text-small">
-              Developer : <a href="" target="blank">SD NEGERI 1 SUMAMPIR</a>
+              <a href="../../../">SD Negeri 1 Sumampir</a>
             </div>
           </div>
         </div>
         <div
-          class="col-lg-8 col-12 order-lg-2 order-1 min-vh-100 background-walk-y position-relative overlay-gradient-bottom"
+          class="col-lg-8 d-none d-lg-block order-lg-2 min-vh-100 background-walk-y position-relative overlay-gradient-bottom"
           data-background="../../assets/img/unsplash/login-bg.jpg">
           <div class="absolute-bottom-left index-2">
             <div class="text-light p-5 pb-2">
