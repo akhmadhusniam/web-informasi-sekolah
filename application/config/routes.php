@@ -54,5 +54,7 @@ $route['administrator']='admin/login';
 $route['artikel']='blog';
 $route['artikel']='blog/index';
 $route['artikel/(:any)']='blog/detail/$1';
+$route['robots\.txt']='peta/robots';
+$route['sitemap\.xml']='peta/sitemap';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;

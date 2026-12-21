@@ -5,11 +5,23 @@ RewriteEngine On
 RewriteRule ^(application|system|tests|tools)(/|$) - [F,L]
 RewriteRule (^|/)\.(?!well-known) - [F,L]
 RewriteRule \.(sql|md|rst)$ - [F,NC,L]
-RewriteRule ^composer\.json$ - [F,L]
+RewriteRule ^(composer|skills-lock)\.json$ - [F,L]
 RewriteRule ^(assets|theme|PPDB_SD-master/(assets|images))/.*\.(php\d?|phtml|phar)$ - [F,NC,L]
+
+# permintaan otomatis browser, tanpa menyalakan CodeIgniter
+RewriteRule ^favicon\.ico$ theme/images/tutwuri-192.png [L]
 
 # lewat PATH_INFO, termasuk beranda, supaya alamat tetap terbaca walau nama folder berisi spasi
 RewriteRule ^$ index.php/ [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.+)$ index.php/$1 [L]
+
+<IfModule mod_headers.c>
+    # jangan tebak jenis berkas, jangan mau dimuat di frame situs lain (formulir login), jangan bocorkan alamat lengkap ke situs luar
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+</IfModule>
