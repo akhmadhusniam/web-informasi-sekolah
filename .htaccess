@@ -2,7 +2,7 @@ Options -Indexes
 RewriteEngine On
 
 # tidak boleh dibuka dari browser: kode, dump database, dokumentasi, file tersembunyi, PHP di folder aset/upload
-RewriteRule ^(application|system|tests)(/|$) - [F,L]
+RewriteRule ^(application|system|tests|tools)(/|$) - [F,L]
 RewriteRule (^|/)\.(?!well-known) - [F,L]
 RewriteRule \.(sql|md|rst)$ - [F,NC,L]
 RewriteRule ^composer\.json$ - [F,L]
