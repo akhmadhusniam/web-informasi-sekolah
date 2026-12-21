@@ -10,7 +10,7 @@
     <div class="pinggir"><h2 class="tgl">Daftar online</h2></div>
     <div class="isi teks">
         <p>Pendaftaran murid baru dilakukan lewat formulir PPDB online. Siapkan NISN, NIK, nomor Kartu Keluarga, dan data orang tua atau wali.</p>
-        <p>Setelah mendaftar, masuk kembali dengan NISN dan tanggal lahir anak untuk melengkapi data orang tua dan mencetak kartu peserta.</p>
+        <p>Setelah mendaftar, Anda mendapat kode pendaftaran. Catat kode itu: masuk kembali dengan NISN dan kode tersebut untuk melengkapi data orang tua dan mencetak kartu peserta. Jika kode hilang, minta kode baru ke sekolah.</p>
         <p>Data anak hanya dikirim lewat formulir pendaftaran, jangan lewat formulir Kontak.</p>
         <div class="aksi"><a class="tombol" href="<?php echo base_url('PPDB_SD-master/view/halaman/daftarSiswa.php'); ?>">Daftar online</a> <a class="tautan" href="<?php echo base_url('PPDB_SD-master/view/halaman/login.php'); ?>">Sudah mendaftar? Masuk</a></div>
     </div>

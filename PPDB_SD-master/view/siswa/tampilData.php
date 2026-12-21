@@ -63,6 +63,8 @@ require ("../template/header.php"); // include headernya
                       <td class="text-center" width="120px">
                         <a href="ubahData.php?id=<?= e($row['Id_Identitas_Siswa']); ?>" class="btn btn-warning"><i
                             class="fas fa-pencil-alt"></i></a>
+                        <a href="../../controller/admin/siswa.php?kodeBaru=<?= e($row['Id_Identitas_Siswa']); ?>" class="btn btn-info" title="Buat kode pendaftaran baru"
+                          onclick="return confirm('Buat kode pendaftaran baru? Kode lama peserta ini tidak berlaku lagi.');"><i class="fas fa-key"></i></a>
                         <a href="../../controller/admin/siswa.php?hapusData=<?= e($row['Id_Identitas_Siswa']); ?>"
                           class="btn btn-danger my-2" onclick="return confirm('Anda Yakin');"><i
                             class="fas fa-trash"></i></a>

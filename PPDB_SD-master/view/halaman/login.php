@@ -63,11 +63,11 @@
 
               <div class="form-group">
                 <div class="d-block">
-                  <label for="tanggal_lahir" class="control-label">Tanggal Lahir</label>
+                  <label for="kode" class="control-label">Kode Pendaftaran</label>
                 </div>
-                <input id="tanggal_lahir" type="date" class="form-control" name="tanggal_lahir" tabindex="2" required>
+                <input id="kode" type="text" class="form-control" name="kode" tabindex="2" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" maxlength="12">
                 <div class="invalid-feedback">
-                  Masukkan Tanggal Lahir anda!
+                  Masukkan kode pendaftaran dari saat mendaftar.
                 </div>
               </div>
 

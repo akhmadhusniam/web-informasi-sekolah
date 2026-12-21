@@ -45,6 +45,8 @@
 		$jarak_ke_sekolah	= mysqli_real_escape_string($conn, $_POST['jarak_ke_sekolah']);
 		$riwayat_penyakit	= mysqli_real_escape_string($conn, $_POST['riwayat_penyakit']);
 		$tgl_buat 			= date('Y-m-d H:i:s');
+		$kode 				= buat_kode();
+		$kode_hash 			= hash_kode($kode);
 
 		$query = mysqli_query($conn, "INSERT INTO identitas_siswa SET NISN = '$nisn',
 																	  No_KK = '$no_kk',
@@ -73,6 +75,7 @@
 																	  Kode_POS = '$kode_pos',
 																	  Jarak_ke_Sekolah = '$jarak_ke_sekolah',
 																	  Riwayat_Penyakit = '$riwayat_penyakit',
+																	  kode_daftar = '$kode_hash',
 																	  tgl_buat = '$tgl_buat' ");
 
 		if($query) {
@@ -93,6 +96,7 @@
 			                          Data berhasil ditambahkan.
 			                        </div>
 			                      </div>';
+			$_SESSION['alert'] .= kotak_kode($kode, $_POST['nama_lengkap']);
 			header('Location: ../../view/halaman/daftarSiswa.php');
 		} else {
 			$_SESSION['alert'] = '<div class="alert alert-danger alert-has-icon" id="alert">
@@ -378,25 +382,24 @@
 	// Login Peserta
 	if (isset($_POST['loginDataPeserta'])) {
 		$nisn 			= mysqli_real_escape_string($conn, $_POST['nisn']); 
-		$tanggal_lahir 	= mysqli_real_escape_string($conn, $_POST['tanggal_lahir']);
 		if (terkunci($conn, 'peserta:' . $_POST['nisn'])) {
 			$_SESSION['alert'] = pesan_terkunci();
 			header('Location: ../../view/halaman/login.php');
 			exit;
 		}
 
-		$query = mysqli_query($conn, "SELECT * FROM identitas_siswa WHERE NISN = '$nisn' AND Tanggal_Lahir = '$tanggal_lahir'") or die('Terjadi kesalahan database.');
+		$query = mysqli_query($conn, "SELECT * FROM identitas_siswa WHERE NISN = '$nisn'") or die('Terjadi kesalahan database.');
+		$row = mysqli_fetch_assoc($query);
+		// tanpa kode (didaftarkan sebelum ada kode) tidak bisa masuk: minta kode baru ke sekolah
 
-		if(mysqli_num_rows($query) > 0) {
+		if ($row && $row['kode_daftar'] && password_verify(rapikan_kode($_POST['kode'] ?? ''), $row['kode_daftar'])) {
 			hapus_gagal($conn, 'peserta:' . $_POST['nisn']);
 			session_regenerate_id(true);
-			foreach ($query as $row) {
-				$_SESSION['nisnPeserta'] = $nisn; 
-				$_SESSION['namaPeserta'] = $row['Nama_Peserta_Didik']; 
-				$_SESSION['tlPeserta'] = $tanggal_lahir; 
-				$_SESSION['status_ortu'] = $row['status_ortu']; 
-				header('Location: ../../view/halaman/daftarSiswa.php');
-			}
+			$_SESSION['nisnPeserta'] = $nisn; 
+			$_SESSION['namaPeserta'] = $row['Nama_Peserta_Didik']; 
+			$_SESSION['tlPeserta'] = $row['Tanggal_Lahir']; 
+			$_SESSION['status_ortu'] = $row['status_ortu']; 
+			header('Location: ../../view/halaman/daftarSiswa.php');
 		} else {
 			$_SESSION['alert'] = '<div class="alert alert-danger alert-has-icon" id="alert">
 			                        <div class="alert-icon"><i class="far fa-lightbulb"></i></div>
@@ -405,7 +408,7 @@
 			                            <span>×</span>
 			                          </button>
 			                          <div class="alert-title">Login Gagal</div>
-			                          NISN dan Tanggal Lahir anda tidak cocok.
+			                          NISN dan kode pendaftaran tidak cocok.
 			                        </div>
 			                      </div>';
 			header('Location: ../../view/halaman/login.php');

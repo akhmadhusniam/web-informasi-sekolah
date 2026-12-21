@@ -55,3 +55,28 @@
 	function pesan_terkunci() {
 		return '<div class="alert alert-danger" id="alert">Terlalu banyak percobaan masuk. Coba lagi dalam 15 menit.</div>';
 	}
+
+	// Kode masuk peserta: 8 karakter acak tanpa yang mudah tertukar (0/O, 1/I/L), ditulis ABCD-EFGH.
+	// 31^8 kemungkinan; bersama batas 5 percobaan/15 menit tidak bisa ditebak seperti tanggal lahir.
+	function buat_kode() {
+		$huruf = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+		$k = '';
+		for ($i = 0; $i < 8; $i++) $k .= $huruf[random_int(0, strlen($huruf) - 1)];
+		return substr($k, 0, 4) . '-' . substr($k, 4);
+	}
+
+	// "abcd efgh" atau "ABCD-EFGH" -> "ABCDEFGH"; hanya hash-nya yang disimpan
+	function rapikan_kode($kode) {
+		return preg_replace('/[^A-Z0-9]/', '', strtoupper((string) $kode));
+	}
+
+	function hash_kode($kode) {
+		return password_hash(rapikan_kode($kode), PASSWORD_DEFAULT);
+	}
+
+	function kotak_kode($kode, $nama) {
+		return '<div class="alert alert-warning" id="kode-daftar" role="alert" style="font-size:1rem">'
+			. 'Kode pendaftaran ' . e($nama) . ': <strong style="font-size:1.6rem;letter-spacing:.12em;white-space:nowrap">' . e($kode) . '</strong><br>'
+			. 'Catat atau foto kode ini sekarang. Kode ini dipakai bersama NISN untuk masuk kembali dan tidak bisa ditampilkan lagi. '
+			. 'Jika hilang, minta kode baru ke sekolah.</div>';
+	}

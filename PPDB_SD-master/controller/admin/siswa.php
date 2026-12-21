@@ -34,6 +34,8 @@
 		$jarak_ke_sekolah	= mysqli_real_escape_string($conn, $_POST['jarak_ke_sekolah']);
 		$riwayat_penyakit	= mysqli_real_escape_string($conn, $_POST['riwayat_penyakit']);
 		$tgl_buat 			= date('Y-m-d H:i:s');
+		$kode 				= buat_kode();
+		$kode_hash 			= hash_kode($kode);
 
 		$query = mysqli_query($conn, "INSERT INTO identitas_siswa SET NISN = '$nisn',
 																	  No_KK = '$no_kk',
@@ -62,6 +64,7 @@
 																	  Kode_POS = '$kode_pos',
 																	  Jarak_ke_Sekolah = '$jarak_ke_sekolah',
 																	  Riwayat_Penyakit = '$riwayat_penyakit',
+																	  kode_daftar = '$kode_hash',
 																	  tgl_buat = '$tgl_buat' ");
 
 		if($query) {
@@ -75,6 +78,7 @@
 			                          Data berhasil ditambahkan.
 			                        </div>
 			                      </div>';
+			$_SESSION['alert'] .= kotak_kode($kode, $_POST['nama_lengkap']);
 			header('Location: ../../view/siswa/tampilData.php');
 		} else {
 			$_SESSION['alert'] = '<div class="alert alert-danger alert-has-icon" id="alert">
@@ -176,6 +180,21 @@
 			                      </div>';
 			header('Location: ../../view/siswa/tampilData.php');
 		}
+	}
+
+	// Kode pendaftaran baru: kode lama langsung tidak berlaku
+	if (isset($_GET['kodeBaru'])) {
+		$id = (int) $_GET['kodeBaru'];
+		$kode = buat_kode();
+		$kode_hash = hash_kode($kode);
+		$row = mysqli_fetch_assoc(mysqli_query($conn, "SELECT Nama_Peserta_Didik FROM identitas_siswa WHERE Id_Identitas_Siswa = $id"));
+		if ($row && mysqli_query($conn, "UPDATE identitas_siswa SET kode_daftar = '$kode_hash' WHERE Id_Identitas_Siswa = $id")) {
+			$_SESSION['alert'] = kotak_kode($kode, $row['Nama_Peserta_Didik']);
+		} else {
+			$_SESSION['alert'] = '<div class="alert alert-danger" id="alert">Kode baru gagal dibuat.</div>';
+		}
+		header('Location: ../../view/siswa/tampilData.php');
+		exit;
 	}
 
 	// Hapus Data
