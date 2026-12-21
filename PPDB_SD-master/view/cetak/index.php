@@ -9,6 +9,9 @@ if (!isset($_SESSION['nisnPeserta']) || $_SESSION['nisnPeserta'] !== ($_GET['id'
 <html lang="id">
 
 <head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
 	<title>Kartu Peserta | PPDB</title>
 	<link rel="stylesheet" type="text/css" href="../../assets/style/css/bootstrap.min.css">
 </head>
@@ -21,12 +24,23 @@ if (!isset($_SESSION['nisnPeserta']) || $_SESSION['nisnPeserta'] !== ($_GET['id'
 	.large {
 		text-transform: uppercase;
 	}
+
+	/* kartu dibuka dari HP: lebar mengikuti layar, kolom label tidak terlipat */
+	table { width: 100%; }
+	td { vertical-align: top; padding: 2px 0; }
+	td:first-child { white-space: nowrap; padding-right: 8px; }
+	td:last-child { width: auto; overflow-wrap: anywhere; }
+
+	@media print {
+		.layar { display: none; }
+	}
 </style>
 
-<body style="width: 900px; font-family: unset;">
+<body style="max-width: 900px; margin: 0 auto; padding: 0 12px; font-family: unset;">
 	<br>
 	<div class="container-fluid">
-		<p style="font-size: 15px;font-weight: bold;text-align: center; width: 800px;">
+		<h1 style="font-size: 20px; font-weight: bold; text-align: center; margin-top: 8px;">KARTU PESERTA PPDB</h1>
+		<p style="font-size: 15px;font-weight: bold;text-align: center;">
 			SEKOLAH DASAR NEGERI 1 SUMAMPIR<br>
 			Jl.riyanto no.10 Sumampir , Kec.Purwokerto Utara, Kab.Banyumas, Jawa Tengah<br>
 			No. Telp : 0281- 633710
@@ -49,7 +63,7 @@ if (!isset($_SESSION['nisnPeserta']) || $_SESSION['nisnPeserta'] !== ($_GET['id'
 			?>
 
 			<div class="row">
-				<div class="col-md-6">
+				<div class="col-md-6 mb-4">
 					Identitas Calon Siswa Baru: <br><br>
 					<table>
 						<tr>
@@ -104,20 +118,20 @@ if (!isset($_SESSION['nisnPeserta']) || $_SESSION['nisnPeserta'] !== ($_GET['id'
 			<div class="container">
 				<div class="row container">
 					<div class="col-md-6" style="font-size: 30px; ">
-						<?php if ($row['harga'] != NULL) {
-							echo 'Rp. ';
-						}
-						echo $row['harga']; ?></div>
+						<?php if ($row['harga'] !== NULL) echo 'Rp ' . e(number_format((int) $row['harga'], 0, ',', '.')); ?></div>
 					<div class="col-md-6" style="font-size: 20px;">
-						<p style="border-style: double; text-align: center; width: 280px; padding: 5px;">
-							<?php if ($row['status'] == NULL) {
-								echo 'Belum Lunas';
-							}
-							echo $row['status']; ?></p>
+						<p style="border-style: double; text-align: center; max-width: 280px; padding: 5px;">
+							<?= e($row['status'] ?? 'Belum Lunas'); ?></p>
 					</div>
 				</div>
 			</div>
 		<?php } ?>
+		<?php if (!mysqli_num_rows($query)): ?>
+			<p style="text-align: center;">Data peserta tidak ditemukan.</p>
+		<?php endif; ?>
+		<p class="layar" style="text-align: center; margin: 24px 0;">
+			<button type="button" class="btn btn-primary" onclick="window.print()">Cetak atau simpan PDF</button>
+		</p>
 	</div>
 </body>
 <script>
