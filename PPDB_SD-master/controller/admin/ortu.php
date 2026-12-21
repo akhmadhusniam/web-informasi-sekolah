@@ -127,6 +127,7 @@
 
 		$query = mysqli_query($conn, "UPDATE orang_tua_wali SET Id_Identitas_Siswa = '$peserta',
 																Nama_Ayah = '$nama_ayah',
+																Status_Ayah = '$status_ayah',
 																Tgl_Lahir_Ayah = '$tanggal_lahir_ayah',
 																Telepon_Ayah = '$telepon_ayah',
 																Pendidikan_Terakhir_Ayah = '$pendidikan_terakhir_ayah',

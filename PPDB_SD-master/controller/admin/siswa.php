@@ -21,7 +21,7 @@
 		$suku				= mysqli_real_escape_string($conn, $_POST['suku']);
 		$bahasa				= mysqli_real_escape_string($conn, $_POST['bahasa']);
 		$kewarganegaraan	= mysqli_real_escape_string($conn, $_POST['kewarganegaraan']);
-		$status_anak		= mysqli_real_escape_string($conn, $_POST['suku']);
+		$status_anak		= mysqli_real_escape_string($conn, $_POST['status_anak']);
 		$anak_ke			= mysqli_real_escape_string($conn, $_POST['anak_ke']);
 		$jumlah_saudara		= mysqli_real_escape_string($conn, $_POST['jumlah_saudara']);
 		$jenis_tinggal		= mysqli_real_escape_string($conn, $_POST['jenis_tinggal']);
@@ -109,7 +109,7 @@
 		$suku				= mysqli_real_escape_string($conn, $_POST['suku']);
 		$bahasa				= mysqli_real_escape_string($conn, $_POST['bahasa']);
 		$kewarganegaraan	= mysqli_real_escape_string($conn, $_POST['kewarganegaraan']);
-		$status_anak		= mysqli_real_escape_string($conn, $_POST['suku']);
+		$status_anak		= mysqli_real_escape_string($conn, $_POST['status_anak']);
 		$anak_ke			= mysqli_real_escape_string($conn, $_POST['anak_ke']);
 		$jumlah_saudara		= mysqli_real_escape_string($conn, $_POST['jumlah_saudara']);
 		$jenis_tinggal		= mysqli_real_escape_string($conn, $_POST['jenis_tinggal']);
@@ -204,7 +204,7 @@
 			                            <span>×</span>
 			                          </button>
 			                          <div class="alert-title">Gagal</div>
-			                          Data gagal dihapus.
+			                          ' . (mysqli_errno($conn) == 1451 ? 'Siswa ini masih punya data orang tua atau administrasi. Hapus data itu dulu.' : 'Data gagal dihapus.') . '
 			                        </div>
 			                      </div>';
 			header('Location: ../../view/siswa/tampilData.php');

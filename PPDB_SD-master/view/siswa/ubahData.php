@@ -180,6 +180,15 @@ if (!isset($_GET['id'])) {
 										<!-- End Validation -->
 									</div>
 									<div class="form-group">
+										<label>Status Anak</label>
+										<input type="text" class="form-control" name="status_anak" maxlength="12" required=""
+											value="<?= e($row['Status_Anak']); ?>">
+										<!-- Validation -->
+										<div class="valid-feedback"> Baguss! </div>
+										<div class="invalid-feedback"> Wajib Diisi! </div>
+										<!-- End Validation -->
+									</div>
+									<div class="form-group">
 										<label>Bahasa</label>
 										<input type="text" class="form-control" name="bahasa" required=""
 											value="<?= e($row['Bahasa']); ?>">
