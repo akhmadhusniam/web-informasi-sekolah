@@ -60,7 +60,7 @@ class Blog extends CI_Controller{
  			 $x['populer']=$this->db->query("SELECT * FROM tbl_tulisan ORDER BY tulisan_views DESC LIMIT 5");
 			 $this->load->view('depan/v_blog',$x);
 		 }else{
-			 echo $this->session->set_flashdata('msg','<div class="alert alert-danger">Tidak Ada artikel untuk kategori <b>'.$kategori.'</b></div>');
+			 echo $this->session->set_flashdata('msg','<div class="alert alert-danger">Tidak Ada artikel untuk kategori <b>'.html_escape($kategori).'</b></div>');
 			 redirect('artikel');
 		 }
 	}

@@ -30,7 +30,7 @@ class M_agenda extends CI_Model{
 		return $hsl;
 	}
 	function agenda_perpage($offset,$limit){
-		$hsl=$this->db->query("SELECT tbl_agenda.*,COALESCE(agenda_selesai,agenda_mulai)<CURDATE() AS lewat FROM tbl_agenda ORDER BY lewat, IF(lewat,-TO_DAYS(agenda_mulai),TO_DAYS(agenda_mulai)), agenda_id limit ?,?", array((int)$offset,(int)$limit));
+		$hsl=$this->db->query("SELECT tbl_agenda.*,COALESCE(agenda_selesai,agenda_mulai)<CURDATE() AS lewat FROM tbl_agenda ORDER BY lewat, IF(lewat,-TO_DAYS(agenda_mulai),TO_DAYS(agenda_mulai)), agenda_id limit ?,?", array(max(0,(int)$offset),(int)$limit));
 		return $hsl;
 	}
 

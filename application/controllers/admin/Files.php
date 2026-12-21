@@ -22,14 +22,7 @@ class Files extends CI_Controller{
 	function download(){
 		$id=$this->uri->segment(4);
 		$get_db=$this->m_files->get_file_byid($id);
-		$q=$get_db->row_array();
-		$file=$q['file_data'];
-		$path='./assets/files/'.$file;
-		$data =  file_get_contents($path);
-		$name = $file;
-
-		force_download($name, $data); 
-		redirect('admin/files');
+		kirim_berkas($get_db->row_array());
 	}
 	
 	function simpan_file(){

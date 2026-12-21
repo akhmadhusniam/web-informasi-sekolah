@@ -11,6 +11,13 @@ class Contact extends CI_Controller{
 	}
 
   function kirim_pesan(){
+      // tanpa ini, membuka alamatnya saja (atau bot) sudah menyimpan pesan kosong
+      $this->load->library('form_validation');
+      $this->form_validation->set_rules('xnama','Nama','trim|required|max_length[40]');
+      $this->form_validation->set_rules('xemail','Email','trim|required|valid_email|max_length[60]');
+      $this->form_validation->set_rules('xphone','Nomor telepon','trim|required|max_length[20]');
+      $this->form_validation->set_rules('xmessage','Pesan','trim|required|max_length[5000]');
+      if(!$this->form_validation->run()) redirect('contact');
       $nama=htmlspecialchars($this->input->post('xnama',TRUE),ENT_QUOTES);
       $email=htmlspecialchars($this->input->post('xemail',TRUE),ENT_QUOTES);
       $kontak=htmlspecialchars($this->input->post('xphone',TRUE),ENT_QUOTES);

@@ -31,7 +31,7 @@ class M_pengumuman extends CI_Model{
 		return $hsl;
 	}
 	function pengumuman_perpage($offset,$limit){
-		$hsl=$this->db->query("SELECT pengumuman_id,pengumuman_judul,pengumuman_deskripsi,pengumuman_tanggal,DATE_FORMAT(pengumuman_tanggal,'%d/%m/%Y') AS tanggal,pengumuman_author FROM tbl_pengumuman ORDER BY pengumuman_id DESC limit ?,?", array((int)$offset,(int)$limit));
+		$hsl=$this->db->query("SELECT pengumuman_id,pengumuman_judul,pengumuman_deskripsi,pengumuman_tanggal,DATE_FORMAT(pengumuman_tanggal,'%d/%m/%Y') AS tanggal,pengumuman_author FROM tbl_pengumuman ORDER BY pengumuman_id DESC limit ?,?", array(max(0,(int)$offset),(int)$limit));
 		return $hsl;
 	}
 

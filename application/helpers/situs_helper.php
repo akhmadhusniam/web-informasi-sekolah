@@ -33,6 +33,14 @@ function paragraf($teks){
 	return preg_replace('~\bhttps?://(?:[^\s<&]|&amp;)+(?<![.,;:!?)])~','<a href="$0">$0</a>',$teks);
 }
 
+// baris tbl_files -> unduhan bernama sesuai judulnya; 404 bila baris atau berkasnya tidak ada
+function kirim_berkas($q){
+	$path=empty($q) ? '' : './assets/files/'.basename($q['file_data']);
+	if(!is_file($path)) show_404();
+	get_instance()->load->helper('download');
+	force_download((url_title($q['file_judul']) ?: 'berkas').'.'.pathinfo($path,PATHINFO_EXTENSION), file_get_contents($path));
+}
+
 function bagikan_wa($teks,$url){
 	return 'https://wa.me/?text='.rawurlencode($teks."\n".$url);
 }

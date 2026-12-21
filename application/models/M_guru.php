@@ -34,7 +34,7 @@ class M_guru extends CI_Model{
 		return $hsl;
 	}
 	function guru_perpage($offset,$limit){
-		$hsl=$this->db->query("SELECT * FROM tbl_guru limit ?,?", array((int)$offset,(int)$limit));
+		$hsl=$this->db->query("SELECT * FROM tbl_guru limit ?,?", array(max(0,(int)$offset),(int)$limit));
 		return $hsl;
 	}
 
