@@ -26,11 +26,4 @@ class M_files extends CI_Model{
 		$hsl=$this->db->query("SELECT file_id,file_judul,file_deskripsi,DATE_FORMAT(file_tanggal,'%d/%m/%Y') AS tanggal,file_oleh,file_download,file_data FROM tbl_files WHERE file_id=?", array($id));
 		return $hsl;
 	}
-
-	//Front-end
-	function get_files_home(){
-		$hsl=$this->db->query("SELECT file_id,file_judul,file_deskripsi,DATE_FORMAT(file_tanggal,'%d/%m/%Y') AS tanggal,file_oleh,file_download,file_data FROM tbl_files ORDER BY file_id DESC limit 7");
-		return $hsl;
-	}
-	
 }

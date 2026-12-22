@@ -41,10 +41,5 @@ class M_galeri extends CI_Model{
 		return $hsl;
 	}
 
-	function get_galeri_by_album_id($idalbum){
-		$hsl=$this->db->query("SELECT tbl_galeri.*,DATE_FORMAT(galeri_tanggal,'%d/%m/%Y') AS tanggal,album_nama FROM tbl_galeri join tbl_album on galeri_album_id=album_id where galeri_album_id=? ORDER BY galeri_id DESC", array($idalbum));
-		return $hsl;
-	}
-	
 
 }

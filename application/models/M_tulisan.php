@@ -27,10 +27,6 @@ class M_tulisan extends CI_Model{
 	}
 
 	//Front-End
-	function get_berita_slider(){
-		$hsl=$this->db->query("SELECT tbl_tulisan.*,DATE_FORMAT(tulisan_tanggal,'%d/%m/%Y') AS tanggal FROM tbl_tulisan where tulisan_img_slider='1' ORDER BY tulisan_id DESC");
-		return $hsl;
-	}
 	function get_berita_home(){
 		$hsl=$this->db->query("SELECT tbl_tulisan.*,DATE_FORMAT(tulisan_tanggal,'%d/%m/%Y') AS tanggal FROM tbl_tulisan ORDER BY tulisan_id DESC limit 4");
 		return $hsl;

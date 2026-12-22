@@ -52,8 +52,10 @@ class Blog extends CI_Controller{
 	}
 
 	function kategori(){
-		 $kategori=str_replace("-"," ",$this->uri->segment(3));
-		 $query = $this->db->query("SELECT tbl_tulisan.*,DATE_FORMAT(tulisan_tanggal,'%d/%m/%Y') AS tanggal FROM tbl_tulisan WHERE tulisan_kategori_nama LIKE ? ORDER BY tulisan_id DESC LIMIT 50", array('%'.$kategori.'%'));
+		 $slug=(string) $this->uri->segment(3);
+		 $kategori=str_replace("-"," ",$slug);
+		 // cocok persis dengan tautan dari v_blog (spasi jadi -); LIKE dulu ikut menangkap kategori lain
+		 $query = $this->db->query("SELECT tbl_tulisan.*,DATE_FORMAT(tulisan_tanggal,'%d/%m/%Y') AS tanggal FROM tbl_tulisan WHERE REPLACE(tulisan_kategori_nama,' ','-') = ? ORDER BY tulisan_id DESC LIMIT 50", array($slug));
 		 if($query->num_rows() > 0){
 			 $x['data']=$query;
 			 $x['category']=$this->kategori_terisi();
