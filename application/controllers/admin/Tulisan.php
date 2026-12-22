@@ -24,10 +24,22 @@ class Tulisan extends CI_Controller{
 	function get_edit(){
 		$kode=$this->uri->segment(4);
 		$x['data']=$this->m_tulisan->get_tulisan_by_kode($kode);
+		if($x['data']->num_rows()==0) show_404();
 		$x['kat']=$this->m_kategori->get_all_kategori();
 		$this->load->view('admin/v_edit_tulisan',$x);
 	}
+	// dicek sebelum unggah, supaya berita tidak tersimpan tanpa kategori dan gambarnya tidak tertinggal
+	private function kategori_nama($id){
+		$nama=$this->m_kategori->get_kategori_byid($id)->row('kategori_nama');
+		if($nama===NULL){
+			$this->session->set_flashdata('gagal','Kategori tidak ditemukan. Pilih kategori lain.');
+			redirect('admin/tulisan');
+		}
+		return $nama;
+	}
+
 	function simpan_tulisan(){
+		$kategori_nama=$this->kategori_nama($this->input->post('xkategori'));
 				$config['upload_path'] = './assets/images/'; //path folder
 	            $config['allowed_types'] = 'gif|jpg|png|jpeg'; //type yang dapat diakses bisa anda sesuaikan
 	            $config['encrypt_name'] = TRUE; //nama yang terupload nantinya
@@ -45,9 +57,6 @@ class Tulisan extends CI_Controller{
 													$isi=$this->input->post('xisi');
 													$slug=$this->slug_baru($judul);
 													$kategori_id=strip_tags($this->input->post('xkategori'));
-													$data=$this->m_kategori->get_kategori_byid($kategori_id);
-													$q=$data->row_array();
-													$kategori_nama=$q['kategori_nama'];
 													//$imgslider=$this->input->post('ximgslider');
 													$imgslider='0';
 													$kode=$this->session->userdata('idadmin');
@@ -79,6 +88,8 @@ class Tulisan extends CI_Controller{
 
 	// alamat tidak ikut berubah saat judul diubah, supaya tautan yang sudah dibagikan tetap jalan
 	function update_tulisan(){
+		if($this->m_tulisan->get_tulisan_by_kode($this->input->post('kode'))->num_rows()==0) show_404();
+		$kategori_nama=$this->kategori_nama($this->input->post('xkategori'));
 
 	            $config['upload_path'] = './assets/images/'; //path folder
 	            $config['allowed_types'] = 'gif|jpg|png|jpeg'; //type yang dapat diakses bisa anda sesuaikan
@@ -97,9 +108,6 @@ class Tulisan extends CI_Controller{
 	                        $judul=strip_tags($this->input->post('xjudul'));
 													$isi=$this->input->post('xisi');
 													$kategori_id=strip_tags($this->input->post('xkategori'));
-													$data=$this->m_kategori->get_kategori_byid($kategori_id);
-													$q=$data->row_array();
-													$kategori_nama=$q['kategori_nama'];
 													//$imgslider=$this->input->post('ximgslider');
 													$imgslider='0';
 													$kode=$this->session->userdata('idadmin');
@@ -124,9 +132,6 @@ class Tulisan extends CI_Controller{
 									$judul=strip_tags($this->input->post('xjudul'));
 									$isi=$this->input->post('xisi');
 									$kategori_id=strip_tags($this->input->post('xkategori'));
-									$data=$this->m_kategori->get_kategori_byid($kategori_id);
-									$q=$data->row_array();
-									$kategori_nama=$q['kategori_nama'];
 									//$imgslider=$this->input->post('ximgslider');
 									$imgslider='0';
 									$kode=$this->session->userdata('idadmin');
