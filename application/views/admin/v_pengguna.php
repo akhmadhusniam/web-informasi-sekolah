@@ -6,7 +6,7 @@
   <title>Pengguna | Panel SDN 1 Sumampir</title>
   <!-- Tell the browser to be responsive to screen width -->
   <meta content="width=device-width, initial-scale=1" name="viewport">
-  <link rel="shorcut icon" type="text/css" href="<?php echo base_url().'theme/images/tutwuri-192.png'?>">
+  <link rel="icon" type="image/png" href="<?php echo base_url().'theme/images/tutwuri-192.png'?>">
   <!-- Bootstrap 3.3.6 -->
   <link rel="stylesheet" href="<?php echo base_url().'assets/bootstrap/css/bootstrap.min.css'?>">
   <!-- Font Awesome -->
