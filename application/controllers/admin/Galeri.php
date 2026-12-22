@@ -106,9 +106,8 @@ class Galeri extends CI_Controller{
 
 	function hapus_galeri(){
 		$kode=$this->input->post('kode');
-		$album=$this->db->get_where('tbl_galeri',array('galeri_id'=>$kode))->row('galeri_album_id');
 		hapus_berkas_lama('tbl_galeri','galeri_id',$kode,'galeri_gambar');
-		$this->m_galeri->hapus_galeri($kode,$album);
+		$this->m_galeri->hapus_galeri($kode);
 		echo $this->session->set_flashdata('msg','success-hapus');
 		redirect('admin/galeri');
 	}

@@ -6,14 +6,7 @@ class M_galeri extends CI_Model{
 		return $hsl;
 	}
 	function simpan_galeri($judul,$album,$user_id,$user_nama,$gambar){
-		$this->db->trans_start();
-            $this->db->query("insert into tbl_galeri(galeri_judul,galeri_album_id,galeri_pengguna_id,galeri_author,galeri_gambar) values (?,?,?,?,?)", array($judul,$album,$user_id,$user_nama,$gambar));
-            $this->db->query("update tbl_album set album_count=album_count+1 where album_id=?", array($album));
-        $this->db->trans_complete();
-        if($this->db->trans_status()==true)
-        return true;
-        else
-        return false;
+		return $this->db->query("insert into tbl_galeri(galeri_judul,galeri_album_id,galeri_pengguna_id,galeri_author,galeri_gambar) values (?,?,?,?,?)", array($judul,$album,$user_id,$user_nama,$gambar));
 	}
 	
 	function update_galeri($galeri_id,$judul,$album,$user_id,$user_nama,$gambar){
@@ -24,15 +17,8 @@ class M_galeri extends CI_Model{
 		$hsl=$this->db->query("update tbl_galeri set galeri_judul=?,galeri_album_id=?,galeri_pengguna_id=?,galeri_author=? where galeri_id=?", array($judul,$album,$user_id,$user_nama,$galeri_id));
 		return $hsl;
 	}
-	function hapus_galeri($kode,$album){
-		$this->db->trans_start();
-            $this->db->query("delete from tbl_galeri where galeri_id=?", array($kode));
-            $this->db->query("update tbl_album set album_count=album_count-1 where album_id=?", array($album));
-        $this->db->trans_complete();
-        if($this->db->trans_status()==true)
-        return true;
-        else
-        return false;
+	function hapus_galeri($kode){
+		return $this->db->query("delete from tbl_galeri where galeri_id=?", array($kode));
 	}
 
 	//Front-End
