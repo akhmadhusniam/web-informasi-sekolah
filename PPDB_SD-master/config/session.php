@@ -52,6 +52,16 @@
 		mysqli_stmt_execute($st);
 	}
 
+	// Isian formulir bisa dilewati (atau diubah di browser), jadi panjang dan angka dicek lagi di server
+	function nomor_salah() {
+		foreach (['nisn' => ['NISN', 10], 'no_kk' => ['No. KK', 16], 'nik' => ['NIK', 16]] as $k => [$label, $n]) {
+			if (!preg_match('/^[0-9]{' . $n . '}$/', $_POST[$k] ?? '')) {
+				return '<div class="alert alert-danger" id="alert">' . $label . ' harus ' . $n . ' angka.</div>';
+			}
+		}
+		return '';
+	}
+
 	// Pesan bila INSERT/UPDATE identitas_siswa gagal karena NISN atau NIK sudah dipakai (kunci UNIQUE, errno 1062)
 	function pesan_ganda() {
 		return '<div class="alert alert-danger" id="alert">NISN atau NIK ini sudah terdaftar. Periksa lagi nomornya; jika anak ini sudah pernah didaftarkan, masuk lewat Login peserta dengan kode pendaftaran.</div>';

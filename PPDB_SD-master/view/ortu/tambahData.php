@@ -64,7 +64,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-nama_ayah">Nama Ayah</label>
 									<input id="isian-nama_ayah" type="text" class="form-control" name="nama_ayah" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -72,7 +71,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-status_ayah">Status Ayah</label>
 									<input id="isian-status_ayah" type="text" class="form-control" name="status_ayah" maxlength="10" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -81,7 +79,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-tanggal_lahir_ayah">Tanggal Lahir Ayah</label>
 									<input id="isian-tanggal_lahir_ayah" type="date" class="form-control" name="tanggal_lahir_ayah" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -89,7 +86,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-telepon_ayah">Telepon Ayah</label>
 									<input id="isian-telepon_ayah" type="number" class="form-control" name="telepon_ayah" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -97,7 +93,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-pendidikan_terakhir_ayah">Pendidikan Terakhir Ayah</label>
 									<input id="isian-pendidikan_terakhir_ayah" type="text" class="form-control" name="pendidikan_terakhir_ayah" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -105,7 +100,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-pekerjaan_ayah">Pekerjaan Ayah</label>
 									<input id="isian-pekerjaan_ayah" type="text" class="form-control" name="pekerjaan_ayah" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -113,7 +107,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-penghasilan_ayah">Penghasilan Ayah</label>
 									<input id="isian-penghasilan_ayah" type="date" class="form-control" name="penghasilan_ayah" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -122,7 +115,6 @@ require ("../template/header.php"); // include headernya
 									<textarea id="isian-alamat_ayah" type="text" class="form-control" name="alamat_ayah" required=""
 										style="height:80px"></textarea>
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -133,7 +125,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-nama_ibu">Nama Ibu</label>
 									<input id="isian-nama_ibu" type="text" class="form-control" name="nama_ibu" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -141,7 +132,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-status_ibu">Status Ibu</label>
 									<input id="isian-status_ibu" type="text" class="form-control" name="status_ibu" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -149,7 +139,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-tanggal_lahir_ibu">Tanggal Lahir Ibu</label>
 									<input id="isian-tanggal_lahir_ibu" type="date" class="form-control" name="tanggal_lahir_ibu" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -157,7 +146,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-telepon_ibu">Telepon Ibu</label>
 									<input id="isian-telepon_ibu" type="number" class="form-control" name="telepon_ibu" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -165,7 +153,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-pendidikan_terakhir_ibu">Pendidikan Terakhir Ibu</label>
 									<input id="isian-pendidikan_terakhir_ibu" type="text" class="form-control" name="pendidikan_terakhir_ibu" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -173,7 +160,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-pekerjaan_ibu">Pekerjaan Ibu</label>
 									<input id="isian-pekerjaan_ibu" type="text" class="form-control" name="pekerjaan_ibu" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -181,7 +167,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-penghasilan_ibu">Penghasilan Ibu</label>
 									<input id="isian-penghasilan_ibu" type="date" class="form-control" name="penghasilan_ibu" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -190,7 +175,6 @@ require ("../template/header.php"); // include headernya
 									<textarea id="isian-alamat_ibu" type="text" class="form-control" name="alamat_ibu" required=""
 										style="height:80px"></textarea>
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -201,7 +185,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-nama_wali">Nama Wali</label>
 									<input id="isian-nama_wali" type="text" class="form-control" name="nama_wali" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -209,7 +192,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-status_wali">Status Wali</label>
 									<input id="isian-status_wali" type="text" class="form-control" name="status_wali" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -217,7 +199,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-tanggal_lahir_wali">Tanggal Lahir Wali</label>
 									<input id="isian-tanggal_lahir_wali" type="date" class="form-control" name="tanggal_lahir_wali" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -225,7 +206,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-telepon_wali">Telepon Wali</label>
 									<input id="isian-telepon_wali" type="number" class="form-control" name="telepon_wali" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -233,7 +213,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-pendidikan_terakhir_wali">Pendidikan Terakhir Wali</label>
 									<input id="isian-pendidikan_terakhir_wali" type="text" class="form-control" name="pendidikan_terakhir_wali" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -241,7 +220,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-pekerjaan_wali">Pekerjaan Wali</label>
 									<input id="isian-pekerjaan_wali" type="text" class="form-control" name="pekerjaan_wali" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -249,7 +227,6 @@ require ("../template/header.php"); // include headernya
 									<label for="isian-penghasilan_wali">Penghasilan Wali</label>
 									<input id="isian-penghasilan_wali" type="date" class="form-control" name="penghasilan_wali" required="">
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>
@@ -258,7 +235,6 @@ require ("../template/header.php"); // include headernya
 									<textarea id="isian-alamat_wali" type="text" class="form-control" name="alamat_wali" required=""
 										style="height:80px"></textarea>
 									<!-- Validation -->
-									<div class="valid-feedback"> Baguss! </div>
 									<div class="invalid-feedback"> Wajib Diisi! </div>
 									<!-- End Validation -->
 								</div>

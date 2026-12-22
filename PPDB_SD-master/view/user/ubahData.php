@@ -59,26 +59,23 @@
 
 		        <div class="form-group">
 		          <label for="isian-nama">Nama Lengkap</label>
-		          <input id="isian-nama" type="text" class="form-control" name="nama" required="" minlength="8" value="<?= e($row['nama']); ?>">
+		          <input id="isian-nama" type="text" class="form-control" name="nama" required="" value="<?= e($row['nama']); ?>">
 		          <!-- Validation -->
-		          <div class="valid-feedback"> Baguss! </div>
-		          <div class="invalid-feedback"> Minimal 8 kata</div>
+		          <div class="invalid-feedback"> Wajib Diisi!</div>
 		          <!-- End Validation -->
 		        </div>
 		        <div class="form-group">
 		          <label for="isian-username">Username</label>
 		          <input id="isian-username" type="text" class="form-control" name="username" required="" minlength="8" value="<?= e($row['username']); ?>">
 		          <!-- Validation -->
-		          <div class="valid-feedback"> Baguss! </div>
-		          <div class="invalid-feedback"> Minimal 8 kata</div>
+		          <div class="invalid-feedback"> Minimal 8 karakter</div>
 		          <!-- End Validation -->
 		        </div>
 		        <div class="form-group">
 		          <label for="isian-password">Password</label>
 		          <input id="isian-password" type="password" class="form-control" name="password" minlength="8" placeholder="Kosongkan jika tidak diubah">
 		          <!-- Validation -->
-		          <div class="valid-feedback"> Baguss! </div>
-		          <div class="invalid-feedback"> Minimal 8 kata </div>
+		          <div class="invalid-feedback"> Minimal 8 karakter </div>
 		          <!-- End Validation -->
 		        </div>
 		        <div class="form-group mb-0">
@@ -89,7 +86,6 @@
 		            <option value="pegawai" <?php if ($row['hak'] == 'pegawai') { echo 'selected'; } ?>>Pegawai</option>
 		          </select>
 		          <!-- Validation -->
-		          <div class="valid-feedback"> Bagus! </div>
 		          <div class="invalid-feedback"> Wajib Diisi! </div>
 		          <!-- End Validation -->
 		        </div>

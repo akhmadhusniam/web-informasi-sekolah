@@ -6,6 +6,11 @@
 
 	// Tambah Data
 	if (isset($_POST['tambahData'])) {
+		if ($salah = nomor_salah()) {
+			$_SESSION['alert'] = $salah;
+			header('Location: ../../view/siswa/tambahData.php');
+			exit;
+		}
 		$nisn 				= mysqli_real_escape_string($conn, $_POST['nisn']); 
 		$no_kk 				= mysqli_real_escape_string($conn, $_POST['no_kk']); 
 		$nik 				= mysqli_real_escape_string($conn, $_POST['nik']); 
@@ -98,6 +103,11 @@
 
 	// Ubah Data
 	if (isset($_POST['ubahData'])) {
+		if ($salah = nomor_salah()) {
+			$_SESSION['alert'] = $salah;
+			header('Location: ../../view/siswa/tampilData.php');
+			exit;
+		}
 		$id 				= (int) $_POST['id'];
 		$nisn 				= mysqli_real_escape_string($conn, $_POST['nisn']); 
 		$no_kk 				= mysqli_real_escape_string($conn, $_POST['no_kk']); 
