@@ -148,9 +148,7 @@ class Tulisan extends CI_Controller{
 
 	function hapus_tulisan(){
 		$kode=$this->input->post('kode');
-		$gambar=$this->input->post('gambar');
-		$path='./assets/images/'.basename((string)$gambar);
-		if(is_file($path)) unlink($path);
+		hapus_berkas_lama('tbl_tulisan','tulisan_id',$kode,'tulisan_gambar');
 		$this->m_tulisan->hapus_tulisan($kode);
 		echo $this->session->set_flashdata('msg','success-hapus');
 		redirect('admin/tulisan');

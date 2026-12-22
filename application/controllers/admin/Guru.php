@@ -74,9 +74,7 @@ class Guru extends CI_Controller{
 	                {
 	                        $gbr = $this->upload->data();
 	                        rapikan_foto($gbr['full_path'],600);
-	                        $gambar=$this->input->post('gambar');
-							$path='./assets/images/'.basename((string)$gambar);
-							if(is_file($path)) unlink($path);
+	                        hapus_berkas_lama('tbl_guru','guru_id',$this->input->post('kode'),'guru_photo');
 
 	                        $photo=$gbr['file_name'];
 	                        $kode=$this->input->post('kode');
@@ -113,9 +111,7 @@ class Guru extends CI_Controller{
 
 	function hapus_guru(){
 		$kode=$this->input->post('kode');
-		$gambar=$this->input->post('gambar');
-		$path='./assets/images/'.basename((string)$gambar);
-		if(is_file($path)) unlink($path);
+		hapus_berkas_lama('tbl_guru','guru_id',$kode,'guru_photo');
 		$this->m_guru->hapus_guru($kode);
 		echo $this->session->set_flashdata('msg','success-hapus');
 		redirect('admin/guru');

@@ -72,9 +72,7 @@ class Files extends CI_Controller{
 	                        $judul=strip_tags($this->input->post('xjudul'));
 							$deskripsi=$this->input->post('xdeskripsi');
 							$oleh=strip_tags($this->input->post('xoleh'));
-							$data=$this->input->post('file');
-							$path='./assets/files/'.basename((string)$data);
-							if(is_file($path)) unlink($path);
+							hapus_berkas_lama('tbl_files','file_id',$kode,'file_data','files');
 							$this->m_files->update_file($kode,$judul,$deskripsi,$oleh,$file);
 							echo $this->session->set_flashdata('msg','info');
 							redirect('admin/files');
@@ -98,9 +96,7 @@ class Files extends CI_Controller{
 
 	function hapus_file(){
 		$kode=$this->input->post('kode');
-		$data=$this->input->post('file');
-		$path='./assets/files/'.basename((string)$data);
-		if(is_file($path)) unlink($path);
+		hapus_berkas_lama('tbl_files','file_id',$kode,'file_data','files');
 		$this->m_files->hapus_file($kode);
 		echo $this->session->set_flashdata('msg','success-hapus');
 		redirect('admin/files');

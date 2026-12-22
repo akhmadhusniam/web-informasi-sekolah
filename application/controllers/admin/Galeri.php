@@ -73,9 +73,7 @@ class Galeri extends CI_Controller{
 	                        $galeri_id=$this->input->post('kode');
 	                        $judul=strip_tags($this->input->post('xjudul'));
 							$album=strip_tags($this->input->post('xalbum'));
-							$images=$this->input->post('gambar');
-							$path='./assets/images/'.basename((string)$images);
-							if(is_file($path)) unlink($path);
+							hapus_berkas_lama('tbl_galeri','galeri_id',$galeri_id,'galeri_gambar');
 							$kode=$this->session->userdata('idadmin');
 							$user=$this->m_pengguna->get_pengguna_login($kode);
 							$p=$user->row_array();
@@ -108,10 +106,8 @@ class Galeri extends CI_Controller{
 
 	function hapus_galeri(){
 		$kode=$this->input->post('kode');
-		$album=$this->input->post('album');
-		$gambar=$this->input->post('gambar');
-		$path='./assets/images/'.basename((string)$gambar);
-		if(is_file($path)) unlink($path);
+		$album=$this->db->get_where('tbl_galeri',array('galeri_id'=>$kode))->row('galeri_album_id');
+		hapus_berkas_lama('tbl_galeri','galeri_id',$kode,'galeri_gambar');
 		$this->m_galeri->hapus_galeri($kode,$album);
 		echo $this->session->set_flashdata('msg','success-hapus');
 		redirect('admin/galeri');

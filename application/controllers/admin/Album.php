@@ -68,9 +68,7 @@ class Album extends CI_Controller{
 	                        $gambar=$gbr['file_name'];
 	                        $album_id=$this->input->post('kode');
 	                        $album_nama=strip_tags($this->input->post('xnama_album'));
-							$images=$this->input->post('gambar');
-							$path='./assets/images/'.basename((string)$images);
-							if(is_file($path)) unlink($path);
+							hapus_berkas_lama('tbl_album','album_id',$album_id,'album_cover');
 							$kode=$this->session->userdata('idadmin');
 							$user=$this->m_pengguna->get_pengguna_login($kode);
 							$p=$user->row_array();
@@ -107,9 +105,7 @@ class Album extends CI_Controller{
 			$this->session->set_flashdata('gagal','Album ini masih berisi foto. Hapus atau pindahkan fotonya dulu lewat menu Foto.');
 			redirect('admin/album');
 		}
-		$gambar=$this->input->post('gambar');
-		$path='./assets/images/'.basename((string)$gambar);
-		if(is_file($path)) unlink($path);
+		hapus_berkas_lama('tbl_album','album_id',$kode,'album_cover');
 		$this->m_album->hapus_album($kode);
 		echo $this->session->set_flashdata('msg','success-hapus');
 		redirect('admin/album');

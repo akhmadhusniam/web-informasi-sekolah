@@ -41,6 +41,12 @@ function kirim_berkas($q){
 	force_download((url_title($q['file_judul']) ?: 'berkas').'.'.pathinfo($path,PATHINFO_EXTENSION), file_get_contents($path));
 }
 
+// berkas lama dicari di database, bukan dari isian formulir, supaya yang terhapus pasti milik baris itu sendiri
+function hapus_berkas_lama($tabel,$kolom_id,$id,$kolom_berkas,$folder='images'){
+	$nama=basename((string)get_instance()->db->select($kolom_berkas)->get_where($tabel,array($kolom_id=>$id))->row($kolom_berkas));
+	if($nama!=='' && is_file('./assets/'.$folder.'/'.$nama)) unlink('./assets/'.$folder.'/'.$nama);
+}
+
 // alamat aset dengan versi = waktu ubah file, supaya browser pengunjung tidak memakai CSS/JS lama
 function aset($path){
 	return base_url($path).'?v='.@filemtime(FCPATH.$path);
