@@ -27,6 +27,12 @@ class Pengguna extends CI_Controller{
 		redirect('admin/pengguna');
 	}
 
+	// Hapus foto lama milik pengguna $kode; user_blank.png dipakai bersama jadi tidak ikut dihapus
+	private function hapus_foto($kode){
+		$p=basename((string)$this->m_pengguna->get_pengguna_login($kode)->row('pengguna_photo'));
+		if($p!=='' && $p!=='user_blank.png' && is_file('./assets/images/'.$p)) unlink('./assets/images/'.$p);
+	}
+
 	private function cek_username($username,$kode=0){
 		$ada=$this->db->where('pengguna_username',$username)->where('pengguna_id !=',(int)$kode)->count_all_results('tbl_pengguna');
 		if($ada) $this->tolak('Data belum tersimpan karena username itu sudah dipakai akun lain.');
@@ -118,6 +124,7 @@ class Pengguna extends CI_Controller{
                     		$nohp=$this->input->post('xkontak');
 							$level=$this->input->post('xlevel');
                             if (empty($password) && empty($konfirm_password)) {
+                            	$this->hapus_foto($kode);
                             	$this->m_pengguna->update_pengguna_tanpa_pass($kode,$nama,$jenkel,$username,$password,$email,$nohp,$level,$gambar);
 	                    		echo $this->session->set_flashdata('msg','info');
 	               				redirect('admin/pengguna');
@@ -125,6 +132,7 @@ class Pengguna extends CI_Controller{
      							echo $this->session->set_flashdata('msg','error');
 	               				redirect('admin/pengguna');
      						}else{
+	               				$this->hapus_foto($kode);
 	               				$this->m_pengguna->update_pengguna($kode,$nama,$jenkel,$username,$password,$email,$nohp,$level,$gambar);
 	                    		echo $this->session->set_flashdata('msg','info');
 	               				redirect('admin/pengguna');
@@ -164,11 +172,7 @@ class Pengguna extends CI_Controller{
 	function hapus_pengguna(){
 		$kode=$this->input->post('kode');
 		if((int)$kode===(int)$this->session->userdata('idadmin')) $this->tolak('Akun yang sedang Anda pakai tidak bisa dihapus.');
-		$data=$this->m_pengguna->get_pengguna_login($kode);
-		$q=$data->row_array();
-		$p=$q['pengguna_photo'];
-		$path=base_url().'assets/images/'.$p;
-		delete_files($path);
+		$this->hapus_foto($kode);
 		$this->m_pengguna->hapus_pengguna($kode);
 	    echo $this->session->set_flashdata('msg','success-hapus');
 	    redirect('admin/pengguna');

@@ -4,12 +4,19 @@
 	include("../../config/connection.php");
 	wajib_login('admin');
 
+	function tolak_user($pesan) {
+		$_SESSION['alert'] = '<div class="alert alert-danger" id="alert">' . $pesan . '</div>';
+		header('Location: ../../view/user/tampilData.php');
+		exit;
+	}
+
 	// Tambah Data
 	if (isset($_POST['tambahData'])) {
 		$nama = mysqli_real_escape_string($conn, $_POST['nama']); 
 		$username = mysqli_real_escape_string($conn, $_POST['username']); 
 		$password = password_hash($_POST['password'], PASSWORD_DEFAULT);
 		$hak = mysqli_real_escape_string($conn, $_POST['hak']); 
+		if (!in_array($hak, ['admin', 'pegawai'], true)) tolak_user('Hak akses tidak dikenal.');
 		$status = "aktif"; 
 		$tgl_buat = date('Y-m-d H:i:s');
 
@@ -55,6 +62,8 @@
 		// password kosong = tidak diubah
 		$setPassword = $_POST['password'] === '' ? '' : "password = '" . password_hash($_POST['password'], PASSWORD_DEFAULT) . "',"; 
 		$hak = mysqli_real_escape_string($conn, $_POST['hak']); 
+		if (!in_array($hak, ['admin', 'pegawai'], true)) tolak_user('Hak akses tidak dikenal.');
+		if ($id === (int) $_SESSION['idne'] && $hak !== 'admin') tolak_user('Hak akses akun yang sedang Anda pakai tidak bisa diturunkan.');
 
 		$query = mysqli_query($conn, "UPDATE user SET  nama = '$nama',
 															username = '$username',
@@ -92,6 +101,7 @@
 	// Hapus Data
 	if (isset($_GET['hapusData'])) {
 		$id = (int) $_GET['hapusData'];
+		if ($id === (int) $_SESSION['idne']) tolak_user('Akun yang sedang Anda pakai tidak bisa dihapus.');
 
 		$query = mysqli_query($conn, "DELETE FROM user WHERE id = $id");
 
