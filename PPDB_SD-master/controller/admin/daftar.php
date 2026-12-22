@@ -109,6 +109,7 @@
 			                          Data gagal ditambahkan.
 			                        </div>
 			                      </div>';
+			if (mysqli_errno($conn) == 1062) $_SESSION['alert'] = pesan_ganda();
 			header('Location: ../../view/halaman/daftarSiswa.php');
 		}
 	}
@@ -199,6 +200,7 @@
 			                          Data gagal diubah.
 			                        </div>
 			                      </div>';
+			if (mysqli_errno($conn) == 1062) $_SESSION['alert'] = pesan_ganda();
 			header('Location: ../../view/halaman/daftarSiswa.php');
 		}
 	}

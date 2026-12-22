@@ -17,7 +17,10 @@ class Contact extends CI_Controller{
       $this->form_validation->set_rules('xemail','Email','trim|required|valid_email|max_length[60]');
       $this->form_validation->set_rules('xphone','Nomor telepon','trim|required|max_length[20]');
       $this->form_validation->set_rules('xmessage','Pesan','trim|required|max_length[5000]');
-      if(!$this->form_validation->run()) redirect('contact');
+      if(!$this->form_validation->run()){
+          $this->session->set_flashdata('gagal','Pesan belum terkirim. Semua isian wajib diisi, email harus benar, dan pesan paling banyak 5000 huruf.');
+          redirect('contact');
+      }
       $nama=htmlspecialchars($this->input->post('xnama',TRUE),ENT_QUOTES);
       $email=htmlspecialchars($this->input->post('xemail',TRUE),ENT_QUOTES);
       $kontak=htmlspecialchars($this->input->post('xphone',TRUE),ENT_QUOTES);

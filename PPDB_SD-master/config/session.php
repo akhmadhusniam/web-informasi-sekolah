@@ -52,6 +52,11 @@
 		mysqli_stmt_execute($st);
 	}
 
+	// Pesan bila INSERT/UPDATE identitas_siswa gagal karena NISN atau NIK sudah dipakai (kunci UNIQUE, errno 1062)
+	function pesan_ganda() {
+		return '<div class="alert alert-danger" id="alert">NISN atau NIK ini sudah terdaftar. Periksa lagi nomornya; jika anak ini sudah pernah didaftarkan, masuk lewat Login peserta dengan kode pendaftaran.</div>';
+	}
+
 	function pesan_terkunci() {
 		return '<div class="alert alert-danger" id="alert">Terlalu banyak percobaan masuk. Coba lagi dalam 15 menit.</div>';
 	}
