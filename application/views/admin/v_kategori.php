@@ -190,7 +190,7 @@
             enctype="multipart/form-data"><input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
             <div class="modal-body">
               <input type="hidden" name="kode" value="<?php echo html_escape($kategori_id); ?>" />
-              <p>Apakah Anda yakin mau menghapus Pengguna <b><?php echo html_escape($kategori_nama); ?></b> ?</p>
+              <p>Apakah Anda yakin mau menghapus kategori <b><?php echo html_escape($kategori_nama); ?></b> ?</p>
 
             </div>
             <div class="modal-footer">

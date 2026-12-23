@@ -187,7 +187,7 @@
                                     <div class="form-group">
                                         <label for="inputUserName" class="col-sm-4 control-label">Foto</label>
                                         <div class="col-sm-7">
-                                            <input type="file" name="filefoto" accept=".jpg,.jpeg,.png,.gif" required/>
+                                            <input type="file" name="filefoto" accept=".jpg,.jpeg,.png,.gif"/>
                                         </div>
                                     </div>
 
