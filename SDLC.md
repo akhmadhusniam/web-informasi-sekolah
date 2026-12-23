@@ -2,7 +2,7 @@
 
 Papan kendali proyek. Perbarui di akhir setiap sprint.
 
-**Posisi per 23 Desember 2026: fase 2 (Scrum), Sprint 3 selesai, berikutnya Sprint 4. Fase 1 belum disahkan sekolah, fase 3 belum dimulai.**
+**Posisi per 23 Desember 2026: fase 2 (Scrum), Sprint 4 selesai, menunggu pengesahan sekolah. Fase 1 belum disahkan sekolah, fase 3 belum dimulai.**
 
 ## Fase 1. Water: kebutuhan dan rancangan
 Kebutuhan di bawah disusun dari fitur yang sudah ada, bukan dari dokumen sekolah, jadi perlu disahkan.
@@ -29,10 +29,10 @@ Sprint 1 dan 2 dikelompokkan belakangan dari riwayat git.
 | 1 (19 Des) | Desain "Buku Tulis", perbaikan panel | selesai |
 | 2 (21-22 Des) | Keamanan PPDB, aksesibilitas, sitemap, perapian | selesai |
 | 3 (23 Des) | Halaman pengumuman, telepon di Pesan masuk, beranda baru, waktu WIB | selesai |
+| 4 (23 Des) | Uji panel dan PPDB dari awal sampai akhir (216 pemeriksaan lulus), prestasi dari panel, isian PPDB tidak terpotong | selesai |
 
 Backlog, urut prioritas:
-1. Uji panel admin dan PPDB dari awal sampai akhir dengan login sungguhan
-2. Prestasi bisa diubah dari panel (sekarang tertulis di `v_home.php`)
+1. Foto di bagian prestasi beranda bisa diganti dari panel
 
 ## Fase 3. Fall: uji akhir dan rilis
 Dimulai setelah fase 1 disahkan dan backlog wajib selesai. Hosting ditunda sampai pemilik proyek memintanya.
