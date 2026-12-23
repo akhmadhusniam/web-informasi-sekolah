@@ -94,7 +94,7 @@ if (!isset($_GET['id'])) {
 									<div class="section-title mt-0 ">Data Ayah</div>
 									<div class="form-group">
 										<label for="isian-nama_ayah">Nama Ayah</label>
-										<input id="isian-nama_ayah" type="text" class="form-control" name="nama_ayah" required=""
+										<input id="isian-nama_ayah" type="text" class="form-control" name="nama_ayah" maxlength="60" required=""
 											value="<?= e($row['Nama_Ayah']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -102,7 +102,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-status_ayah">Status Ayah</label>
-										<input id="isian-status_ayah" type="text" class="form-control" name="status_ayah" maxlength="10" required=""
+										<input id="isian-status_ayah" type="text" class="form-control" name="status_ayah" maxlength="30" required=""
 											value="<?= e($row['Status_Ayah']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -119,7 +119,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-telepon_ayah">Telepon Ayah</label>
-										<input id="isian-telepon_ayah" type="number" class="form-control" name="telepon_ayah" required=""
+										<input id="isian-telepon_ayah" type="number" class="form-control" name="telepon_ayah" max="99999999999999" required=""
 											value="<?= e($row['Telepon_Ayah']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -127,7 +127,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-pendidikan_terakhir_ayah">Pendidikan Terakhir Ayah</label>
-										<input id="isian-pendidikan_terakhir_ayah" type="text" class="form-control" name="pendidikan_terakhir_ayah" required=""
+										<input id="isian-pendidikan_terakhir_ayah" type="text" class="form-control" name="pendidikan_terakhir_ayah" maxlength="50" required=""
 											value="<?= e($row['Pendidikan_Terakhir_Ayah']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -135,7 +135,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-pekerjaan_ayah">Pekerjaan Ayah</label>
-										<input id="isian-pekerjaan_ayah" type="text" class="form-control" name="pekerjaan_ayah" required=""
+										<input id="isian-pekerjaan_ayah" type="text" class="form-control" name="pekerjaan_ayah" maxlength="50" required=""
 											value="<?= e($row['Pekerjaan_Ayah']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -143,7 +143,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-penghasilan_ayah">Penghasilan Ayah</label>
-										<input id="isian-penghasilan_ayah" type="text" class="form-control" name="penghasilan_ayah" required=""
+										<input id="isian-penghasilan_ayah" type="text" class="form-control" name="penghasilan_ayah" maxlength="10" required=""
 											value="<?= e($row['Penghasilan_Ayah']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -151,7 +151,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-alamat_ayah">Alamat Ayah</label>
-										<textarea id="isian-alamat_ayah" type="text" class="form-control" name="alamat_ayah" required=""
+										<textarea id="isian-alamat_ayah" type="text" class="form-control" name="alamat_ayah" maxlength="165" required=""
 											style="height:80px"><?= e($row['Alamat_Ayah']); ?></textarea>
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -162,7 +162,7 @@ if (!isset($_GET['id'])) {
 									<div class="section-title mt-0 ">Data Ibu</div>
 									<div class="form-group">
 										<label for="isian-nama_ibu">Nama Ibu</label>
-										<input id="isian-nama_ibu" type="text" class="form-control" name="nama_ibu" required=""
+										<input id="isian-nama_ibu" type="text" class="form-control" name="nama_ibu" maxlength="60" required=""
 											value="<?= e($row['Nama_Ibu']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -170,7 +170,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-status_ibu">Status Ibu</label>
-										<input id="isian-status_ibu" type="text" class="form-control" name="status_ibu" required=""
+										<input id="isian-status_ibu" type="text" class="form-control" name="status_ibu" maxlength="30" required=""
 											value="<?= e($row['Status_Ibu']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -186,7 +186,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-telepon_ibu">Telepon Ibu</label>
-										<input id="isian-telepon_ibu" type="number" class="form-control" name="telepon_ibu" required=""
+										<input id="isian-telepon_ibu" type="number" class="form-control" name="telepon_ibu" max="99999999999999" required=""
 											value="<?= e($row['Telepon_Ibu']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -194,7 +194,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-pendidikan_terakhir_ibu">Pendidikan Terakhir Ibu</label>
-										<input id="isian-pendidikan_terakhir_ibu" type="text" class="form-control" name="pendidikan_terakhir_ibu" required=""
+										<input id="isian-pendidikan_terakhir_ibu" type="text" class="form-control" name="pendidikan_terakhir_ibu" maxlength="50" required=""
 											value="<?= e($row['Pendidikan_Terakhir_Ibu']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -202,7 +202,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-pekerjaan_ibu">Pekerjaan Ibu</label>
-										<input id="isian-pekerjaan_ibu" type="text" class="form-control" name="pekerjaan_ibu" required=""
+										<input id="isian-pekerjaan_ibu" type="text" class="form-control" name="pekerjaan_ibu" maxlength="50" required=""
 											value="<?= e($row['Pekerjaan_Ibu']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -210,7 +210,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-penghasilan_ibu">Penghasilan Ibu</label>
-										<input id="isian-penghasilan_ibu" type="text" class="form-control" name="penghasilan_ibu" required=""
+										<input id="isian-penghasilan_ibu" type="text" class="form-control" name="penghasilan_ibu" maxlength="10" required=""
 											value="<?= e($row['Penghasilan_Ibu']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -218,7 +218,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-alamat_ibu">Alamat Ibu</label>
-										<textarea id="isian-alamat_ibu" type="text" class="form-control" name="alamat_ibu" required=""
+										<textarea id="isian-alamat_ibu" type="text" class="form-control" name="alamat_ibu" maxlength="165" required=""
 											style="height:80px"><?= e($row['Alamat_Ibu']); ?></textarea>
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -229,7 +229,7 @@ if (!isset($_GET['id'])) {
 									<div class="section-title mt-0 ">Data Wali</div>
 									<div class="form-group">
 										<label for="isian-nama_wali">Nama Wali</label>
-										<input id="isian-nama_wali" type="text" class="form-control" name="nama_wali" required=""
+										<input id="isian-nama_wali" type="text" class="form-control" name="nama_wali" maxlength="60" required=""
 											value="<?= e($row['Nama_Wali']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -237,7 +237,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-status_wali">Status Wali</label>
-										<input id="isian-status_wali" type="text" class="form-control" name="status_wali" required=""
+										<input id="isian-status_wali" type="text" class="form-control" name="status_wali" maxlength="30" required=""
 											value="<?= e($row['Status_Wali']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -253,7 +253,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-telepon_wali">Telepon Wali</label>
-										<input id="isian-telepon_wali" type="number" class="form-control" name="telepon_wali" required=""
+										<input id="isian-telepon_wali" type="number" class="form-control" name="telepon_wali" max="99999999999999" required=""
 											value="<?= e($row['Telepon_Wali']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -261,7 +261,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-pendidikan_terakhir_wali">Pendidikan Terakhir Wali</label>
-										<input id="isian-pendidikan_terakhir_wali" type="text" class="form-control" name="pendidikan_terakhir_wali" required=""
+										<input id="isian-pendidikan_terakhir_wali" type="text" class="form-control" name="pendidikan_terakhir_wali" maxlength="50" required=""
 											value="<?= e($row['Pendidikan_Terakhir_Wali']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -269,7 +269,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-pekerjaan_wali">Pekerjaan Wali</label>
-										<input id="isian-pekerjaan_wali" type="text" class="form-control" name="pekerjaan_wali" required=""
+										<input id="isian-pekerjaan_wali" type="text" class="form-control" name="pekerjaan_wali" maxlength="50" required=""
 											value="<?= e($row['Pekerjaan_Wali']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -277,7 +277,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-penghasilan_wali">Penghasilan Wali</label>
-										<input id="isian-penghasilan_wali" type="text" class="form-control" name="penghasilan_wali" required=""
+										<input id="isian-penghasilan_wali" type="text" class="form-control" name="penghasilan_wali" maxlength="10" required=""
 											value="<?= e($row['Penghasilan_Wali']); ?>">
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
@@ -285,7 +285,7 @@ if (!isset($_GET['id'])) {
 									</div>
 									<div class="form-group">
 										<label for="isian-alamat_wali">Alamat Wali</label>
-										<textarea id="isian-alamat_wali" type="text" class="form-control" name="alamat_wali" required=""
+										<textarea id="isian-alamat_wali" type="text" class="form-control" name="alamat_wali" maxlength="165" required=""
 											style="height:80px"><?= e($row['Alamat_Wali']); ?></textarea>
 										<!-- Validation -->
 										<div class="invalid-feedback"> Wajib Diisi! </div>
