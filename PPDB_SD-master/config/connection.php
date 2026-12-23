@@ -1,4 +1,5 @@
 <?php
+	date_default_timezone_set('Asia/Jakarta'); // waktu daftar ditulis dalam WIB
 	// Di hosting, isi application/config/produksi.php (lihat produksi.contoh.php)
 	$produksi = __DIR__ . '/../../application/config/produksi.php';
 	if (is_file($produksi)) {

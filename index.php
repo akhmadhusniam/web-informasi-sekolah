@@ -1,4 +1,5 @@
 <?php
+date_default_timezone_set('Asia/Jakarta'); // bawaan XAMPP Europe/Berlin, 6 jam di belakang WIB
 /**
  * CodeIgniter
  *
