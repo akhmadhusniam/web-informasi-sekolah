@@ -55,7 +55,7 @@
                       <tr>
                         <th style="width:70px;">Tanggal</th>
                         <th>Nama</th>
-                        <th>Email</th>
+                        <th>Kontak</th>
                         <th>Pesan</th>
                         <th style="text-align:right;">Aksi</th>
                       </tr>
@@ -80,10 +80,11 @@
                             <?php echo $inbox_nama; ?>
                           </td>
                           <td>
-                            <?php echo $inbox_email; ?>
+                            <a href="tel:<?php echo preg_replace('/[^0-9+]/', '', $i['inbox_kontak']); ?>"><?php echo $i['inbox_kontak']; ?></a><br>
+                            <a href="mailto:<?php echo $inbox_email; ?>"><?php echo $inbox_email; ?></a>
                           </td>
                           <td>
-                            <?php echo $inbox_msg; ?>
+                            <?php echo nl2br($inbox_msg); ?>
                           </td>
                           <td style="text-align:right;">
                             <a class="btn" data-toggle="modal" data-target="#ModalHapus<?php echo $inbox_id; ?>"><span

@@ -17,6 +17,9 @@ class Peta extends CI_Controller{
 		foreach($this->db->query("SELECT tulisan_slug, tulisan_tanggal FROM tbl_tulisan ORDER BY tulisan_id DESC")->result() as $r){
 			$alamat[site_url('artikel/'.$r->tulisan_slug)]=substr($r->tulisan_tanggal,0,10);
 		}
+		foreach($this->db->query("SELECT pengumuman_id, pengumuman_tanggal FROM tbl_pengumuman ORDER BY pengumuman_id DESC")->result() as $r){
+			$alamat[site_url('pengumuman/baca/'.$r->pengumuman_id)]=substr($r->pengumuman_tanggal,0,10);
+		}
 		$xml='<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";
 		foreach($alamat as $loc=>$ubah){
 			$xml.='<url><loc>'.htmlspecialchars($loc,ENT_XML1).'</loc>'.($ubah ? '<lastmod>'.$ubah.'</lastmod>' : '')."</url>\n";

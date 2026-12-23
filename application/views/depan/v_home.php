@@ -36,7 +36,7 @@
                     <article class="butir akan">
                         <time><?php echo tanggal_indo($row->pengumuman_tanggal); ?></time>
                         <div>
-                            <h4><a href="<?php echo site_url('pengumuman') . '#p' . $row->pengumuman_id; ?>"><?php echo html_escape($row->pengumuman_judul); ?></a></h4>
+                            <h4><a href="<?php echo site_url('pengumuman/baca/' . $row->pengumuman_id); ?>"><?php echo html_escape($row->pengumuman_judul); ?></a></h4>
                             <p><?php echo cuplikan($row->pengumuman_deskripsi, 24); ?></p>
                         </div>
                     </article>

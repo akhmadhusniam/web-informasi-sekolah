@@ -4,9 +4,9 @@
     <article class="catatan baris akan" id="p<?php echo $row->pengumuman_id; ?>">
         <div class="pinggir"><span class="tgl"><?php echo tanggal_indo($row->pengumuman_tanggal); ?></span></div>
         <div class="isi">
-            <h2><?php echo html_escape($row->pengumuman_judul); ?></h2>
+            <h2><a href="<?php echo site_url('pengumuman/baca/' . $row->pengumuman_id); ?>"><?php echo html_escape($row->pengumuman_judul); ?></a></h2>
             <div class="teks"><p><?php echo paragraf($row->pengumuman_deskripsi); ?></p></div>
-            <div class="aksi"><a class="tautan" href="<?php echo html_escape(bagikan_wa($row->pengumuman_judul, site_url('pengumuman') . '#p' . $row->pengumuman_id)); ?>">Bagikan lewat WhatsApp</a></div>
+            <div class="aksi"><a class="tautan" href="<?php echo html_escape(bagikan_wa($row->pengumuman_judul, site_url('pengumuman/baca/' . $row->pengumuman_id))); ?>">Bagikan lewat WhatsApp</a></div>
         </div>
     </article>
 <?php endforeach; ?>

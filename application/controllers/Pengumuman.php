@@ -25,4 +25,11 @@ class Pengumuman extends CI_Controller{
 						$this->load->view('depan/v_pengumuman',$x);
 	}
 
+	// alamat tetap untuk dibagikan; halaman daftar bergeser setiap ada pengumuman baru
+	function baca($id=''){
+		$x['row']=ctype_digit($id) ? $this->m_pengumuman->get_pengumuman_byid($id)->row() : NULL;
+		if(!$x['row']) show_404();
+		$this->load->view('depan/v_pengumuman_detail',$x);
+	}
+
 }

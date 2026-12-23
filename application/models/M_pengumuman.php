@@ -26,6 +26,10 @@ class M_pengumuman extends CI_Model{
 		return $hsl;
 	}
 
+	function get_pengumuman_byid($kode){
+		return $this->db->get_where('tbl_pengumuman', array('pengumuman_id'=>$kode));
+	}
+
 	function pengumuman(){
 		$hsl=$this->db->query("SELECT pengumuman_id,pengumuman_judul,pengumuman_deskripsi,DATE_FORMAT(pengumuman_tanggal,'%d/%m/%Y') AS tanggal,pengumuman_author FROM tbl_pengumuman ORDER BY pengumuman_id DESC");
 		return $hsl;

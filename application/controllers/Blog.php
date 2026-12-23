@@ -26,7 +26,7 @@ class Blog extends CI_Controller{
 						$x['populer']=$this->db->query("SELECT * FROM tbl_tulisan ORDER BY tulisan_views DESC LIMIT 5");
 						$this->load->view('depan/v_blog',$x);
 	}
-	function detail($slugs){
+	function detail($slugs=''){
 		$slug=htmlspecialchars($slugs,ENT_QUOTES);
 		$query = $this->db->get_where('tbl_tulisan', array('tulisan_slug' => $slug));
 		if($query->num_rows() > 0){
