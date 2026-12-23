@@ -41,16 +41,22 @@ Kisi dua kolom: `--batas` (keterangan) dan isi. Semua halaman memakai kelas `.ba
 
 Menu: Profil (Sambutan, Visi & Misi, Guru), Kabar (Berita, Pengumuman, Agenda), Galeri, Unduhan, Kontak, Info SPMB.
 
+Beranda, dari atas ke bawah:
+1. **Gerbang**: gambar SVG gerbang sekolah dan Gunung Slamet (`_gerbang.php`), bukan foto stok. Langit mengikuti jam WIB (`.pagi .siang .sore .malam`). Kartu "Hari ini" membaca agenda.
+2. **Pengumuman dan agenda**: pengumuman terbaru paling besar; tanggal agenda berupa lembar kalender sobek (`.sobek`), hari Minggu merah.
+3. **Cerita**: satu berita besar, tiga berita kecil.
+4. **Piala**: bidang kuning papan nama.
+5. **Papan tulis**: visi sekolah, berbingkai kayu.
+6. **Mau sekolah di sini?**: langkah SPMB dan foto gerbang aslinya.
+
 ## 6. Kedalaman
 Kertas itu datar. Satu-satunya bayangan ada pada foto yang ditempel dan menu tarik-turun.
 
 ## 7. Gerak (L3)
 Tanpa pustaka; CSS + `theme/js/situs.js`.
-- Beranda: judul tertulis dari kiri, lalu foto gerbang membesar memenuhi layar saat digulir (pin-scrub).
-- Kabar: daftar isi menetap di kiri, panel berganti di kanan.
-- Visi: kata yang berserakan menyatu menjadi kalimat.
+- Beranda: judul tertulis dari kiri, lalu gerbang terbuka dan pengunjung masuk ke halaman kabar saat menggulir (pin-scrub, desktop). Di ponsel gerbang terbuka sendiri.
 - Antarhalaman: lembar bergeser (`@view-transition`).
-- Kejutan kecil: dengan tetikus, pengunjung bisa mencoret-coret di halaman depan.
+- Kejutan kecil: dengan tetikus, pengunjung bisa mencoret papan tulis (bagian visi) dengan kapur.
 - WebGL sengaja tidak dipakai: banyak orang tua membuka situs dari ponsel murah.
 - Semua gerak mati bila `prefers-reduced-motion` atau mode hemat data aktif, dan isi tetap terbaca tanpa JavaScript.
 
@@ -63,7 +69,7 @@ Jangan:
 3. menaruh teks isi di atas garis buku;
 4. menambah pustaka animasi;
 5. memakai foto murid tanpa izin orang tua;
-6. memakai merah untuk hal selain garis tepi, menu aktif, dan peringatan;
+6. memakai merah untuk hal selain garis tepi, menu aktif, peringatan, hari Minggu di kalender, dan bendera;
 7. mencampur bahasa Inggris di antarmuka;
 8. membuat header atau footer sendiri di view, pakai `_atas` dan `_bawah`.
 

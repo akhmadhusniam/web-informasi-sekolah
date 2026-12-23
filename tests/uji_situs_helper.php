@@ -16,6 +16,8 @@ $uji = array(
 	array(rentang_indo('2026-01-12', '2026-01-14'), '12–14 Januari 2026'),
 	array(rentang_indo('2026-01-30', '2026-02-02'), '30 Januari – 2 Februari 2026'),
 	array(rentang_indo('2026-12-30', '2027-01-02'), '30 Desember 2026 – 2 Januari 2027'),
+	array(sisa_hari('2027-01-01', '2026-12-31'), 'besok'),
+	array(sisa_hari('2027-01-04', '2026-12-23'), '12 hari lagi'),
 	array(cuplikan('<p>satu</p><p>dua &amp; tiga</p>', 3), 'satu dua &amp; …'),
 	array(cuplikan('&lt;script&gt;x', 5), '&lt;script&gt;x'),
 	array(paragraf("a <b>b</b> \"c\""), 'a b &quot;c&quot;'),

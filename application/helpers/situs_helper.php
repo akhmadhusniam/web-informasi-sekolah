@@ -2,6 +2,7 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 const BULAN = array(1=>'Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember');
+const HARI = array(1=>'Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu');
 
 // "2026-01-12" atau timestamp MySQL -> "12 Januari 2026"; kosong bila tanggalnya tidak ada
 function tanggal_indo($tanggal){
@@ -17,6 +18,12 @@ function rentang_indo($mulai,$selesai){
 	$awal=tanggal_indo($mulai);
 	if(date('Y',$a)===date('Y',$b)) $awal=substr($awal,0,-5);
 	return $awal.' – '.tanggal_indo($selesai);
+}
+
+// jarak dari hari ini (Y-m-d) ke tanggal yang akan datang: "besok" atau "12 hari lagi"
+function sisa_hari($tanggal,$kini){
+	$n=(int)round((strtotime($tanggal)-strtotime($kini))/86400);
+	return $n===1 ? 'besok' : $n.' hari lagi';
 }
 
 // potongan teks polos yang aman ditampilkan
