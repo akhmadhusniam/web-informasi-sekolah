@@ -271,7 +271,7 @@ dialog.lihat button { min-height: 44px; padding: 0 1.25rem; background: var(--ke
 .piala img { width: 100%; height: 100%; min-height: 30rem; object-fit: cover; }
 .piala > div { align-self: center; padding: 3rem var(--kanan) 3rem clamp(1.5rem, 4vw, 4.5rem); }
 .piala h2 { margin-bottom: .8rem; }
-.piala dl { margin-top: 1.5rem; border-top: 2px solid var(--tinta); }
+.piala dl { margin: 1rem 0 1.75rem; border-top: 2px solid var(--tinta); }
 .piala dl div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; padding: .7rem 0; border-bottom: 1px solid var(--tinta); }
 .piala dt { font-size: 1.2rem; }
 .piala dd { font-size: clamp(1.6rem, 2.8vw, 2.5rem); font-weight: 700; line-height: 1.3; }

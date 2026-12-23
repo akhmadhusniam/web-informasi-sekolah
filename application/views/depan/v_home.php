@@ -103,18 +103,24 @@ $sobek = function ($tanggal) {
     </section>
 <?php endif; ?>
 
-<section class="piala">
-    <img src="<?php echo base_url('theme/images/prestasi.jpg'); ?>" width="1600" height="900" loading="lazy" alt="Tiga piala FLS2N: juara dua seni tari, juara dua kriya anyam, dan juara tiga gambar bercerita">
-    <div>
-        <h2 class="tulis akan">Tiga piala pulang</h2>
-        <p>Festival dan Lomba Seni Siswa Nasional (FLS2N), tingkat Kecamatan Purwokerto Utara.</p>
-        <dl>
-            <div><dt>Seni tari</dt><dd>Juara II</dd></div>
-            <div><dt>Kriya anyam</dt><dd>Juara II</dd></div>
-            <div><dt>Gambar bercerita</dt><dd>Juara III</dd></div>
-        </dl>
-    </div>
-</section>
+<?php if ($prestasi->num_rows()): ?>
+    <section class="piala">
+        <img src="<?php echo base_url('theme/images/prestasi.jpg'); ?>" width="1600" height="900" loading="lazy" alt="Tiga piala FLS2N: juara dua seni tari, juara dua kriya anyam, dan juara tiga gambar bercerita">
+        <div>
+            <h2 class="tulis akan">Prestasi siswa</h2>
+            <?php $ajang = NULL;
+            foreach ($prestasi->result() as $row): ?>
+                <?php if ($row->prestasi_ajang !== $ajang): // satu judul untuk lomba-lomba dari ajang yang sama ?>
+                    <?php if ($ajang !== NULL) echo '</dl>'; ?>
+                    <p><?php echo html_escape($ajang = $row->prestasi_ajang); ?></p>
+                    <dl>
+                <?php endif; ?>
+                <div><dt><?php echo html_escape($row->prestasi_lomba); ?></dt><dd><?php echo html_escape($row->prestasi_hasil); ?></dd></div>
+            <?php endforeach; ?>
+            </dl>
+        </div>
+    </section>
+<?php endif; ?>
 
 <?php if ($this->config->item('visi')): ?>
     <section class="papan-tulis">

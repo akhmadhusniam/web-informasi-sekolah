@@ -5,7 +5,7 @@ $pesan_baru = $this->db->where('inbox_status', '1')->count_all_results('tbl_inbo
 $menu = array(
 	'Utama' => array('dashboard' => array('Beranda', 'home'), 'inbox' => array('Pesan masuk', 'envelope')),
 	'Kabar' => array('pengumuman' => array('Pengumuman', 'bullhorn'), 'agenda' => array('Agenda', 'calendar'), 'tulisan' => array('Berita', 'newspaper-o'), 'kategori' => array('Kategori berita', 'tag')),
-	'Isi sekolah' => array('galeri' => array('Foto', 'picture-o'), 'album' => array('Album foto', 'clone'), 'files' => array('Unduhan', 'download'), 'guru' => array('Guru', 'graduation-cap')),
+	'Isi sekolah' => array('galeri' => array('Foto', 'picture-o'), 'album' => array('Album foto', 'clone'), 'files' => array('Unduhan', 'download'), 'guru' => array('Guru', 'graduation-cap'), 'prestasi' => array('Prestasi', 'trophy')),
 	'Akun' => array('pengguna' => array('Pengguna', 'users')),
 );
 ?>
