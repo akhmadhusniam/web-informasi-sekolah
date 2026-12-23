@@ -11,7 +11,7 @@
             <p>Wassalamu'alaikum wr. wb.</p>
         </div>
         <?php if (is_file(FCPATH . 'theme/images/kepsek.jpg')): // foto orang: tidak ikut git sampai ada izin, jadi bisa tidak ada di server ?>
-        <img class="akan tegak" src="<?php echo base_url('theme/images/kepsek.jpg'); ?>" width="300" height="400" alt="Kepala sekolah di ruang kerjanya">
+        <img class="tegak" src="<?php echo base_url('theme/images/kepsek.jpg'); ?>" width="300" height="400" alt="Kepala sekolah di ruang kerjanya">
         <?php endif; ?>
     </div>
 </div>

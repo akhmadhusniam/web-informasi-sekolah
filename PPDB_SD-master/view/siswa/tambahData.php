@@ -89,7 +89,7 @@ require ("../template/header.php"); // include headernya
 								<div class="form-group">
 									<label for="isian-jenis_kelamin">Jenis Kelamin</label>
 									<select id="isian-jenis_kelamin" class="form-control" name="jenis_kelamin" required="">
-										<option value=""> ~~~ PILIH JENIS KELAMIN ~~~ </option>
+										<option value=""> Pilih jenis kelamin </option>
 										<option value="Laki-Laki">Laki-Laki</option>
 										<option value="Perempuan">Perempuan</option>
 									</select>

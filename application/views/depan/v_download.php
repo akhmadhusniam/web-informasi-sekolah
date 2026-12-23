@@ -1,7 +1,7 @@
 <?php $this->load->view('depan/_atas', array('judul' => 'Unduhan', 'pengantar' => 'Formulir, surat edaran, dan bahan belajar yang bisa disimpan atau dicetak.')); ?>
 
 <?php foreach ($data->result() as $row): ?>
-    <article class="catatan baris akan">
+    <article class="catatan baris">
         <div class="pinggir"><?php echo tanggal_indo($row->file_tanggal); ?><br><?php echo html_escape(strtoupper(pathinfo((string) $row->file_data, PATHINFO_EXTENSION))); ?></div>
         <div class="isi berkas">
             <div>

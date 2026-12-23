@@ -81,7 +81,7 @@
 		        <div class="form-group mb-0">
 		          <label for="isian-hak">Hak</label>
 		          <select id="isian-hak" class="form-control" name="hak" required="">
-		            <option value=""> ~~~ PILIH HAK AKSESNYA ~~~ </option>
+		            <option value=""> Pilih hak akses </option>
 		            <option value="admin" <?php if ($row['hak'] == 'admin') { echo 'selected'; } ?>>Admin</option>
 		            <option value="pegawai" <?php if ($row['hak'] == 'pegawai') { echo 'selected'; } ?>>Pegawai</option>
 		          </select>

@@ -2,7 +2,7 @@
 
 <section class="baris">
     <div class="pinggir"><h2 class="tgl">Visi</h2></div>
-    <div class="isi"><p class="tulis kalimat-visi"><?php echo html_escape($this->config->item('visi')); ?></p></div>
+    <div class="isi"><p class="kalimat-visi"><?php echo html_escape($this->config->item('visi')); ?></p></div>
 </section>
 <?php if ($this->config->item('misi')): ?>
     <section class="bagian baris">

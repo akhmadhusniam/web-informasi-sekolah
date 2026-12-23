@@ -114,7 +114,7 @@ if (!isset($_GET['id'])) {
 									<div class="form-group">
 										<label for="isian-jenis_kelamin">Jenis Kelamin</label>
 										<select id="isian-jenis_kelamin" class="form-control" name="jenis_kelamin" required="">
-											<option value=""> ~~~ PILIH JENIS KELAMIN ~~~ </option>
+											<option value=""> Pilih jenis kelamin </option>
 											<option value="Laki-Laki" <?php if ($row['Jenis_Kelamin'] == 'Laki-Laki') {
 												echo 'selected';
 											} ?>>Laki-Laki</option>

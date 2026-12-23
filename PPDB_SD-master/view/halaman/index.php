@@ -2,136 +2,50 @@
 <html lang="id">
 
 <head>
-  <title>SD NEGERI 1 SUMAMPIR</title>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-  <link href="https://fonts.googleapis.com/css?family=DM+Sans:300,400,700|Indie+Flower" rel="stylesheet">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pendaftaran murid baru | SD Negeri 1 Sumampir</title>
   <link rel="icon" href="../../assets/img/avatar/icone.png">
-
-  <link rel="stylesheet" href="../../assets/style/fonts/icomoon/style.css">
-
-  <link rel="stylesheet" href="../../assets/style/css/bootstrap.min.css">
-  <link rel="stylesheet" href="../../assets/style/css/jquery.fancybox.min.css">
-  <link rel="stylesheet" href="../../assets/style/css/owl.carousel.min.css">
-  <link rel="stylesheet" href="../../assets/style/css/owl.theme.default.min.css">
-  <link rel="stylesheet" href="../../assets/style/fonts/flaticon/font/flaticon.css">
-  <link rel="stylesheet" href="../../assets/style/css/aos.css">
-
-  <!-- MAIN CSS -->
-  <link rel="stylesheet" href="../../assets/style/css/style.css?v=<?= filemtime(__DIR__ . '/../../assets/style/css/style.css') ?>">
-
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="../../../theme/css/situs.css?v=<?= filemtime(__DIR__ . '/../../../theme/css/situs.css') ?>">
 </head>
 
-<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
-
-
-  <div class="site-wrap" id="home-section">
-
-    <div class="site-mobile-menu site-navbar-target">
-      <div class="site-mobile-menu-header">
-        <div class="site-mobile-menu-close mt-3">
-          <span class="icon-close2 js-menu-toggle"></span>
-        </div>
-      </div>
-      <div class="site-mobile-menu-body"></div>
+<body>
+  <header class="kepala">
+    <div class="wadah">
+      <a class="nama" href="../../../"><img src="../../../theme/images/tutwuri-192.png" alt="" width="44" height="44">SD Negeri 1 Sumampir</a>
+      <a class="tautan" href="../../../">Situs sekolah</a>
     </div>
-
-
-
-    <header class="site-navbar site-navbar-target" role="banner">
-
-      <div class="container mb-3">
-        <div class="d-flex align-items-center">
-          <div class="site-logo mr-auto">
-            <a href="index.php">SD N 1 SUMAMPIR<span class="text-primary">.</span></a>
-          </div>
-          <div class="site-quick-contact d-none d-lg-flex ml-auto ">
-            <div class="d-flex site-info align-items-center">
-              <span class="block-icon mr-3"><span class="icon-map-marker text-yellow"></span></span>
-              <span>Jl.riyanto no.10 Sumampir , Kec.Purwokerto Utara, Kab.Banyumas, Jawa Tengah <br> </span>
-            </div>
-
-          </div>
-        </div>
+  </header>
+  <main class="lembar">
+    <div class="kop"><div class="wadah">
+      <h1>Pendaftaran murid baru</h1>
+      <p class="pengantar">Isi formulir dari rumah. Data bisa dilengkapi lagi nanti dengan kode pendaftaran.</p>
+      <div class="aksi">
+        <a class="tombol" href="daftarSiswa.php">Isi formulir</a>
+        <a class="tombol tombol-garis" href="login.php">Sudah mendaftar? Masuk</a>
       </div>
-
-
-      <div class="container">
-        <div class="menu-wrap d-flex align-items-center">
-          <!-- <span class="d-inline-block d-lg-none"><a href="#" class="text-black site-menu-toggle js-menu-toggle py-5"><span class="icon-menu h3 text-black"></span></a></span> -->
-
-
-
-          <nav class="site-navigation text-left mr-auto d-lg-block" role="navigation">
-            <ul class="site-menu main-menu js-clone-nav mr-auto ">
-              <li class="active"><a href="" class="">Beranda</a></li>
-            </ul>
-          </nav>
-
-          <div class="top-social ml-auto">
-            <a href="login.php"><span class="text-success">Login Peserta</span></a>
-            <a href="daftarSiswa.php"><span class="text-teal">Daftar Peserta</span></a> |
-            <a href="../login"><span class="text-yellow">Login Admin</span></a>
-          </div>
-        </div>
-      </div>
-
-
-
-    </header>
-
-    <div class="ftco-blocks-cover-1">
-      <!-- data-stellar-background-ratio="0.5" style="background-image: url('../../assets/style/images/hero_1.jpg')" -->
-      <div class="site-section-cover overlay" data-stellar-background-ratio="0.5"
-        style="background-image: url('../../assets/style/images/hero_1.jpg')">
-        <div class="container">
-          <div class="row align-items-center ">
-
-            <div class="col-md-5 mt-5 pt-5">
-              <span class="text-cursive h5 text-red"></span>
-              <h1 class="mb-3 font-weight-bold text-teal">Penerimaan Peserta Didik Baru</h1>
-              <p></p>
-              <p class="mt-5"><a href="daftarSiswa.php" class="btn btn-primary py-4 btn-custom-1">Daftar Sekarang</a>
-              </p>
-            </div>
-
-          </div>
-        </div>
-      </div>
+    </div></div>
+    <section class="wadah">
+      <h2>Cara mendaftar</h2>
+      <ol class="misi" style="margin-top: 1.5rem">
+        <li>Siapkan NISN, NIK, nomor Kartu Keluarga, dan data orang tua atau wali.</li>
+        <li>Isi formulir, lalu catat kode pendaftaran yang muncul.</li>
+        <li>Masuk lagi dengan NISN dan kode itu untuk melengkapi data orang tua dan mencetak kartu peserta.</li>
+      </ol>
+      <p style="margin-top: 1.5rem">Kode hilang? <a href="../../../contact">Hubungi sekolah</a> untuk meminta kode baru.</p>
+    </section>
+  </main>
+  <footer class="kaki">
+    <div class="wadah">
+      <p>Jl. Riyanto No. 10, Sumampir, Purwokerto Utara, Banyumas</p>
+      <ul>
+        <li><a href="tel:+62281633710">0281-633710</a></li>
+        <li><a href="../login">Masuk petugas</a></li>
+      </ul>
+      <small>&copy; <?= date('Y') ?> SD Negeri 1 Sumampir</small>
     </div>
-
-
-    <div class="site-section py-5 bg-warning">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-md-12 d-flex">
-            <h2 class="text-white m-0">Pendaftaran Peserta Didik Baru</h2>
-            <a href="daftarSiswa.php" class="btn btn-primary btn-custom-1 py-3 px-5 ml-auto">Daftar!</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-    <footer class="site-footer" style="padding: 20px 0 5px 0">
-      <div class="container">
-        <p class="text-center"> <a href="../../../">SD Negeri 1 Sumampir</a> </p>
-      </div>
-    </footer>
-
-  </div>
-
-  <script src="../../assets/style/js/jquery-3.3.1.min.js"></script>
-  <script src="../../assets/style/js/popper.min.js"></script>
-  <script src="../../assets/style/js/bootstrap.min.js"></script>
-  <script src="../../assets/style/js/owl.carousel.min.js"></script>
-  <script src="../../assets/style/js/jquery.fancybox.min.js"></script>
-
-  <!-- <script src="../../assets/style/js/aos.js"></script> -->
-  <!-- <script src="../../assets/style/js/main.js"></script> -->
-
+  </footer>
 </body>
 
 </html>

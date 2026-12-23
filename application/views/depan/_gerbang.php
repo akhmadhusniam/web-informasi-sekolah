@@ -1,8 +1,8 @@
 <?php // Gambar gerbang sekolah. Warna langit, gunung, dan gelapnya malam diatur dari situs.css (.pagi .siang .sore .malam) ?>
 <svg class="gerbang" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Gambar gerbang SD Negeri 1 Sumampir berdinding hijau dengan Gunung Slamet di belakangnya">
     <defs><linearGradient id="gelap" x2="0" y2="1"><stop offset=".05" stop-color="#0b1338" stop-opacity="0" /><stop offset=".35" stop-color="#0b1338" /></linearGradient></defs>
-    <g class="kamera">
-        <circle class="surya" cx="1390" cy="330" r="52" />
+    <g>
+        <circle class="surya" cx="1270" cy="250" r="52" />
         <path class="gunung" d="M-500 730C280 650 540 500 730 372Q762 350 790 362Q815 372 848 352C1040 470 1310 650 2100 710V900H-500Z" />
         <path class="gunung-sisi" d="M848 352C1040 470 1310 650 2100 710V900H980C960 700 900 520 822 366Z" />
         <path class="bukit" d="M-500 660C160 590 330 610 520 640S980 560 1180 600S1500 580 2100 630V900H-500Z" />
@@ -41,7 +41,7 @@
         <path fill="none" stroke="#fcfdfb" stroke-width="6" d="<?php foreach (array(200, 320, 440, 1050, 1170, 1290) as $x) echo "M$x 645h82v82h-82zM" . ($x + 41) . ' 645v82'; ?>" />
 
         <rect x="250" y="688" width="270" height="122" fill="#1f2523" stroke="#b9a349" stroke-width="7" />
-        <g fill="#f4c430" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700">
+        <g fill="#ffc928" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700">
             <text x="385" y="746" font-size="19.500">SD NEGERI 1 SUMAMPIR</text>
             <text x="385" y="780" font-size="15">KEC. PURWOKERTO UTARA</text>
         </g>
@@ -50,9 +50,9 @@
         <g class="daun kiri"><path d="M654 700Q730 664 798 700V826H654Z" /><path d="M672 692V826M694 684V826M716 680V826M738 680V826M760 684V826M782 692V826M654 770H798" /></g>
         <g class="daun kanan"><path d="M802 700Q870 664 946 700V826H802Z" /><path d="M818 692V826M840 684V826M862 680V826M884 680V826M906 684V826M928 692V826M802 770H946" /></g>
         <rect x="600" y="586" width="400" height="60" fill="#1f2523" />
-        <text x="800" y="628" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="31" fill="#f4c430">SD NEGERI 1 SUMAMPIR</text>
+        <text x="800" y="628" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="31" fill="#ffc928">SD NEGERI 1 SUMAMPIR</text>
 
-        <path fill="#e9ece8" d="M1127 392H1134V826H1127Z" /><circle cx="1130.500" cy="388" r="7" fill="#f4c430" />
+        <path fill="#e9ece8" d="M1127 392H1134V826H1127Z" /><circle cx="1130.500" cy="388" r="7" fill="#ffc928" />
         <g class="bendera"><path fill="#d5344a" d="M1134 400C1170 388 1200 414 1244 400V434C1200 448 1170 422 1134 434Z" /><path fill="#fcfdfb" d="M1134 434C1170 422 1200 448 1244 434V468C1200 482 1170 456 1134 468Z" /></g>
     </g>
 </svg>

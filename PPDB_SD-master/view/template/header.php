@@ -25,6 +25,7 @@ if (!isset($title)) {
   <!-- Template CSS -->
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/custom.css?v=<?= filemtime(__DIR__ . "/../../assets/css/custom.css") ?>">
 
   <!-- General JS Scripts -->
   <script src="../../assets/bootstrap-4/js/jquery-3.3.1.min.js"></script>
@@ -86,7 +87,7 @@ if (!isset($title)) {
           </div>
           <ul class="sidebar-menu">
             <li class="menu-header">Menu</li>
-            <li <?php if ($title == "Dashboard") {
+            <li <?php if ($title == "Beranda") {
               echo 'class="active"';
             } ?>><a class="nav-link" href="../home"><i
                   class="fas fa-fire"></i> <span>Beranda</span></a></li>

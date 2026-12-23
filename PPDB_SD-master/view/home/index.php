@@ -1,5 +1,5 @@
 <?php
-  $title = "Dashboard"; // Judulnya
+  $title = "Beranda"; // Judulnya
   require("../template/header.php"); // include headernya
 
   include('../../config/connection.php'); // database

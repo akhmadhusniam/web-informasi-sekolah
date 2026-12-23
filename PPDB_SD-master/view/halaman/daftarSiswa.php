@@ -22,6 +22,7 @@ $title = "Pendaftaran Peserta Didik Baru"; // Judulnya
 	<!-- Template CSS -->
 	<link rel="stylesheet" href="../../assets/css/style.css">
 	<link rel="stylesheet" href="../../assets/css/components.css">
+	<link rel="stylesheet" href="../../assets/css/custom.css?v=<?= filemtime(__DIR__ . "/../../assets/css/custom.css") ?>">
 
 	<!-- General JS Scripts -->
 	<script src="../../assets/bootstrap-4/js/jquery-3.3.1.min.js"></script>
@@ -99,7 +100,7 @@ $title = "Pendaftaran Peserta Didik Baru"; // Judulnya
 					</aside>
 				</div>
 			<?php } else {
-				echo '<style>.main-content { padding-left: 30px; } .navbar { left: 30px; }</style>';
+				echo '<style>.main-content { padding: 40px 20px; max-width: 1100px; margin: auto; } .main-footer { padding-left: 20px; margin-top: 0; } .navbar-bg { display: none; }</style>';
 			} ?>
 
 			<!-- Main Content -->
@@ -199,7 +200,7 @@ $title = "Pendaftaran Peserta Didik Baru"; // Judulnya
 													<div class="form-group">
 														<label for="isian-jenis_kelamin">Jenis Kelamin</label>
 														<select id="isian-jenis_kelamin" class="form-control" name="jenis_kelamin" required="">
-															<option value=""> ~~~ PILIH JENIS KELAMIN ~~~ </option>
+															<option value=""> Pilih jenis kelamin </option>
 															<option value="Laki-Laki">Laki-Laki</option>
 															<option value="Perempuan">Perempuan</option>
 														</select>
@@ -452,7 +453,7 @@ $title = "Pendaftaran Peserta Didik Baru"; // Judulnya
 														<div class="form-group">
 															<label for="isian-jenis_kelamin">Jenis Kelamin</label>
 															<select id="isian-jenis_kelamin" class="form-control" name="jenis_kelamin" required="">
-																<option value=""> ~~~ PILIH JENIS KELAMIN ~~~ </option>
+																<option value=""> Pilih jenis kelamin </option>
 																<option value="Laki-Laki" <?php if ($row['Jenis_Kelamin'] == 'Laki-Laki') {
 																	echo 'selected';
 																} ?>>Laki-Laki</option>

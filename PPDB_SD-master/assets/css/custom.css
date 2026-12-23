@@ -1,8 +1,71 @@
-/**
- *
- * You can write your CSS code here, DO NOT touch the default JavaScript file
- * because it will make it harder for you to update.
- * 
- */
+/* Tema PPDB: lapisan di atas Stisla. Warna sama dengan theme/css/situs.css, aturan di DESIGN.md */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap");
+:root { --alas: #f5faf6; --garis: #dbe8df; --tinta: #12291f; --tinta-lembut: #4b6257; --hijau: #0b7a4b; --hijau-tua: #075535; --kuning: #ffc928; --merah: #c92f45; --mint: #dff4e6; }
 
-/*# sourceMappingURL=custom.css.map */
+body { background: var(--alas); color: var(--tinta); font: 400 16px/1.6 "Plus Jakarta Sans", "Segoe UI", sans-serif; }
+a, a:hover { color: var(--hijau); }
+:focus-visible { outline: 3px solid var(--kuning) !important; outline-offset: 2px; }
+.navbar-bg { height: 70px; background: #fff; border-bottom: 1px solid var(--garis); }
+.main-navbar { height: 70px; }
+.navbar .nav-link, .navbar .nav-link:hover { color: var(--tinta) !important; }
+.main-content { padding-top: 100px; }
+
+/* menu samping */
+.main-sidebar { background: var(--hijau-tua) !important; box-shadow: none !important; }
+.main-sidebar .sidebar-brand a, .main-sidebar .sidebar-brand a:hover { color: #fff; font-weight: 800; letter-spacing: 0; }
+.main-sidebar .sidebar-menu li.menu-header { color: #bfe3cd; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.main-sidebar .sidebar-menu li a, .main-sidebar .sidebar-menu li ul.dropdown-menu li a { color: #fff; font-size: 15px; font-weight: 600; box-shadow: none !important; }
+.main-sidebar .sidebar-menu li a:hover, .main-sidebar .sidebar-menu li ul.dropdown-menu li a:hover { background: var(--hijau); color: #fff !important; }
+.main-sidebar .sidebar-menu li.active > a, .main-sidebar .sidebar-menu li ul.dropdown-menu li.active > a { background: var(--kuning) !important; color: var(--tinta) !important; }
+.main-sidebar .sidebar-menu li.active > a::before { display: none !important; }
+.main-sidebar .sidebar-menu li ul.dropdown-menu { background: none; }
+
+/* isi */
+.section .section-header { padding: 0; margin: 0 0 24px; background: none; border: 0; box-shadow: none; }
+.section .section-header h1 { font-size: 30px; font-weight: 800; line-height: 1.3; letter-spacing: -.02em; color: var(--tinta); }
+.section .section-title { margin: 0 0 16px !important; font-size: 20px; color: var(--tinta); }
+.section .section-title::before { display: none; }
+.card, .card.card-primary { border: 1px solid var(--garis); border-radius: 18px; box-shadow: none; }
+.card .card-header { border-color: var(--garis); }
+.card .card-header h4 { color: var(--tinta); }
+.card.card-statistic-1 .card-header h4 { color: var(--tinta-lembut); font-size: 15px; }
+.card.card-statistic-1 .card-icon { border-radius: 14px; }
+.card.card-statistic-1 .card-body { color: var(--tinta); font-weight: 800; }
+.table, .table:not(.table-sm):not(.table-md):not(.dataTable) td { color: var(--tinta); }
+.table thead th, .table:not(.table-sm) thead th { background: none; border-bottom: 1px solid var(--garis); color: var(--tinta-lembut); }
+.table-striped tbody tr:nth-of-type(odd) { background: var(--alas); }
+
+.btn { min-height: 44px; padding: 9px 18px; border-radius: 99px !important; font-size: 15px; font-weight: 700; line-height: 1.6; letter-spacing: 0; box-shadow: none !important; }
+.btn-primary, .btn-primary:focus, .btn-primary.disabled { background: var(--hijau) !important; border-color: var(--hijau) !important; }
+.btn-primary:hover, .btn-primary:active { background: var(--hijau-tua) !important; border-color: var(--hijau-tua) !important; }
+.btn-danger { background: var(--merah) !important; border-color: var(--merah) !important; }
+.bg-primary { background: var(--hijau) !important; }
+.text-primary { color: var(--hijau) !important; }
+.page-item.active .page-link { background: var(--hijau); border-color: var(--hijau); color: #fff; }
+.page-link { color: var(--hijau); }
+
+.form-group > label, .form-group .control-label { color: var(--tinta); font-size: 15px; font-weight: 700; letter-spacing: 0; }
+.form-control, .form-control:not(.form-control-sm):not(.form-control-lg) { min-height: 48px; font-size: 16px !important; color: var(--tinta); background: #fff; border: 1.5px solid #8ba598; border-radius: 12px; }
+.form-control:focus { border-color: var(--hijau); box-shadow: 0 0 0 3px var(--kuning); }
+.alert { border-radius: 14px; }
+.alert.alert-success { background: var(--mint); color: var(--tinta); }
+.alert.alert-danger { background: #ffe2d9; color: var(--tinta); }
+.alert .close { color: var(--tinta); }
+
+/* formulir panjang: dua kolom di layar lebar supaya lebih cepat selesai */
+@media (min-width: 992px) {
+  form .modal-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; align-items: start; }
+  form .modal-body > :not(.form-group) { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .card .card-body form .modal-body { padding: 0; }
+  .card .card-body, .card .card-header { padding: 18px; }
+}
+.btn.btn-icon .fas, .btn.btn-icon .far { margin: 0 4px 0 0; }
+.btn.btn-icon.icon-left { display: inline-flex; align-items: center; }
+form .modal-footer { background: none; padding-inline: 0; }
+.card.card-statistic-1 .card-icon { width: 52px; height: 52px; line-height: 52px; }
+.card.card-statistic-1 .card-icon i { font-size: 18px; line-height: 52px; }
+.card.card-statistic-1 .card-wrap { display: flow-root; }
+.card.card-statistic-1 .card-header h4 { word-break: normal; line-height: 1.4; }
+.card.card-statistic-1 .card-wrap .card-header, .card.card-statistic-1 .card-wrap .card-body { padding-left: 0 !important; padding-right: 12px; }

@@ -4,11 +4,11 @@
     <div class="pinggir"></div>
     <div class="isi">
         <?php if (is_file(FCPATH . 'theme/images/profilguru-1200.jpg')): // foto orang: tidak ikut git sampai ada izin, jadi bisa tidak ada di server ?>
-        <figure class="sampul akan"><img src="<?php echo base_url('theme/images/profilguru-1200.jpg'); ?>" width="1200" height="900" alt="Para guru SD Negeri 1 Sumampir berfoto bersama"></figure>
+        <figure class="sampul"><img src="<?php echo base_url('theme/images/profilguru-1200.jpg'); ?>" width="1200" height="900" alt="Para guru SD Negeri 1 Sumampir berfoto bersama"></figure>
         <?php endif; ?>
         <ul class="guru">
             <?php foreach ($data->result() as $row): ?>
-                <li class="akan">
+                <li>
                     <img src="<?php echo base_url('assets/images/' . ($row->guru_photo ?: 'blank.png')); ?>" loading="lazy" alt="">
                     <strong><?php echo html_escape($row->guru_nama); ?></strong>
                     <?php echo html_escape($row->guru_mapel); ?>

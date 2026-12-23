@@ -26,6 +26,7 @@ if (!isset($_SESSION['namaPeserta'])) {
 	<!-- Template CSS -->
 	<link rel="stylesheet" href="../../assets/css/style.css">
 	<link rel="stylesheet" href="../../assets/css/components.css">
+	<link rel="stylesheet" href="../../assets/css/custom.css?v=<?= filemtime(__DIR__ . "/../../assets/css/custom.css") ?>">
 
 	<!-- General JS Scripts -->
 	<script src="../../assets/bootstrap-4/js/jquery-3.3.1.min.js"></script>
@@ -103,7 +104,7 @@ if (!isset($_SESSION['namaPeserta'])) {
 					</aside>
 				</div>
 			<?php } else {
-				echo '<style>.main-content { padding-left: 30px; } .navbar { left: 30px; }</style>';
+				echo '<style>.main-content { padding: 40px 20px; max-width: 1100px; margin: auto; } .main-footer { padding-left: 20px; margin-top: 0; } .navbar-bg { display: none; }</style>';
 			} ?>
 
 			<!-- Main Content -->

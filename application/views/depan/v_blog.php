@@ -21,7 +21,7 @@
     </div>
 </div>
 <?php foreach ($data->result() as $row): ?>
-    <article class="catatan baris akan">
+    <article class="catatan baris">
         <div class="pinggir">
             <span class="tgl"><?php echo tanggal_indo($row->tulisan_tanggal); ?></span>
             <?php echo html_escape($row->tulisan_kategori_nama); ?>

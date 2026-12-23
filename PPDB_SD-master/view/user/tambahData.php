@@ -63,7 +63,7 @@
 		        <div class="form-group mb-0">
 		          <label for="isian-hak">Hak</label>
 		          <select id="isian-hak" class="form-control" name="hak" required="">
-		            <option value=""> ~~~ PILIH HAK AKSESNYA ~~~ </option>
+		            <option value=""> Pilih hak akses </option>
 		            <option value="admin">Admin</option>
 		            <option value="pegawai">Pegawai</option>
 		          </select>

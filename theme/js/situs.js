@@ -1,6 +1,5 @@
 (() => {
   const semua = (s) => [...document.querySelectorAll(s)];
-  const gerak = document.documentElement.classList.contains('gerak');
 
   // menu ponsel
   const tombol = document.querySelector('.menu-tombol');
@@ -41,62 +40,6 @@
     lihat.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') tampil(ke + 1);
       if (e.key === 'ArrowLeft') tampil(ke - 1);
-    });
-  }
-
-  if (!gerak) return;
-  document.documentElement.classList.add('siap');
-
-  // muncul saat digulir
-  const penampil = new IntersectionObserver((isi) => isi.forEach((i) => {
-    if (i.isIntersecting) { i.target.classList.add('tampak'); penampil.unobserve(i.target); }
-  }), { rootMargin: '0px 0px -8%' });
-  semua('.akan').forEach((el) => penampil.observe(el));
-
-  // adegan: --p bergerak 0..1 selama bagian itu melewati layar
-  const adegan = semua('[data-adegan]');
-  let menunggu = false;
-  const hitung = () => {
-    menunggu = false;
-    adegan.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
-      el.style.setProperty('--p', p.toFixed(4));
-      el.style.setProperty('--kata', p > .2 ? 'hidden' : 'visible');
-    });
-  };
-  const minta = () => { if (!menunggu) { menunggu = true; requestAnimationFrame(hitung); } };
-  if (adegan.length) {
-    addEventListener('scroll', minta, { passive: true });
-    addEventListener('resize', minta);
-    hitung();
-  }
-
-  // coretan kapur di papan tulis, khusus tetikus
-  const kanvas = document.querySelector('.coretan');
-  if (kanvas && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const papan = kanvas.parentElement;
-    const kapur = kanvas.getContext('2d');
-    const siapkan = () => { // mengatur ukuran juga mengosongkan kanvas
-      kanvas.width = papan.clientWidth;
-      kanvas.height = papan.clientHeight;
-      kapur.strokeStyle = 'rgb(252 253 251 / .85)';
-      kapur.lineWidth = 5;
-      kapur.lineCap = kapur.lineJoin = 'round';
-    };
-    papan.querySelector('.kapur').hidden = false;
-    papan.querySelector('.kapur button').addEventListener('click', siapkan);
-    siapkan();
-    addEventListener('resize', siapkan);
-    papan.addEventListener('pointerdown', (e) => {
-      if (e.button || e.target.closest('a, button')) return;
-      e.preventDefault();
-      const k = kanvas.getBoundingClientRect();
-      kapur.beginPath();
-      kapur.moveTo(e.clientX - k.left, e.clientY - k.top);
-      const tulis = (m) => { kapur.lineTo(m.clientX - k.left, m.clientY - k.top); kapur.stroke(); };
-      addEventListener('pointermove', tulis);
-      addEventListener('pointerup', () => removeEventListener('pointermove', tulis), { once: true });
     });
   }
 })();

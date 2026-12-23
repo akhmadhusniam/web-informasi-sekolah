@@ -6,19 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masuk panel | SD Negeri 1 Sumampir</title>
   <link rel="icon" href="<?php echo base_url() . 'theme/images/tutwuri-192.png'; ?>">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;family=Playwrite+ID&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="<?php echo aset('theme/css/situs.css'); ?>">
 </head>
 
 <body>
-  <main class="lembar layar-penuh">
-    <div class="kop bergaris baris">
-      <p class="pinggir"><span>Panel guru</span></p>
-      <div class="isi"><h1 class="tulis">Masuk</h1></div>
-    </div>
-    <div class="baris">
-      <div class="pinggir"></div>
-      <div class="isi">
+  <main class="tengah">
+      <div>
+        <img src="<?php echo base_url() . 'theme/images/tutwuri-192.png'; ?>" alt="" width="56" height="56">
+        <h1>Masuk ke panel sekolah</h1>
         <?php echo $this->session->flashdata('msg'); ?>
         <form class="isian" action="<?php echo site_url() . 'admin/login/auth'; ?>" method="post">
           <input type="hidden" name="<?php echo $this->security->get_csrf_token_name(); ?>" value="<?php echo $this->security->get_csrf_hash(); ?>">
@@ -28,7 +24,6 @@
         </form>
         <p class="aksi"><a href="<?php echo base_url(); ?>">Kembali ke situs</a></p>
       </div>
-    </div>
   </main>
 </body>
 

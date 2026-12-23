@@ -46,7 +46,7 @@ require ("../template/header.php"); // include headernya
 								<div class="form-group">
 									<label for="isian-peserta">Peserta</label>
 									<select id="isian-peserta" class="form-control" name="peserta" required="">
-										<option value=""> ~~~ PILIH PESERTA ~~~ </option>
+										<option value=""> Pilih peserta </option>
 										<?php
 										include ('../../config/connection.php');
 										$data = mysqli_query($conn, "SELECT Id_Identitas_Siswa, NISN, Nama_Peserta_Didik FROM identitas_siswa WHERE status_ortu = 0");

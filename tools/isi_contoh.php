@@ -29,20 +29,20 @@ function sampul($berkas, $label, $frasa) {
 	$w = 1600; $h = 900;
 	$im = imagecreatetruecolor($w, $h);
 	$warna = function ($hex) use ($im) { return imagecolorallocate($im, hexdec(substr($hex, 1, 2)), hexdec(substr($hex, 3, 2)), hexdec(substr($hex, 5, 2))); };
-	imagefill($im, 0, 0, $warna('#fcfdfb'));
-	for ($y = 120; $y < $h; $y += 64) imagefilledrectangle($im, 0, $y, $w, $y + 1, $warna('#bcd6e2'));
-	imagefilledrectangle($im, 190, 0, 193, $h, $warna('#d5344a'));
-	$tebal = 'C:/Windows/Fonts/trebucbd.ttf';
-	$biasa = 'C:/Windows/Fonts/trebuc.ttf';
-	imagettftext($im, 30, 0, 250, 168, $warna('#0d6443'), $tebal, mb_strtoupper($label));
-	$tangan = 'C:/Windows/Fonts/segoesc.ttf';
-	for ($ukuran = 120; $ukuran > 40; $ukuran -= 4) { // kecilkan sampai muat di potongan 4:3 thumbnail daftar berita (x 200–1400)
-		$k = imagettfbbox($ukuran, -4, $tangan, $frasa);
-		if (max($k[2], $k[4]) <= 1400 - 260 - 30) break;
+	// latar, bukit belakang, bukit depan; dipilih dari frasanya supaya tetap sama setiap kali dibuat
+	$paduan = array(array('#d9f0fb', '#c3e8cc', '#9fd8ae'), array('#fff0bf', '#ffdc73', '#ffc928'), array('#ffe2d9', '#ffc6b5', '#f7a78f'), array('#dff4e6', '#b4e0c1', '#7cc08d'));
+	list($latar, $belakang, $depan) = $paduan[strlen($frasa) % 4];
+	imagefill($im, 0, 0, $warna($latar));
+	imagefilledellipse($im, 420, 1010, 1700, 620, $warna($belakang));
+	imagefilledellipse($im, 1350, 1040, 1500, 640, $warna($depan));
+	$tebal = 'C:/Windows/Fonts/segoeuib.ttf';
+	imagettftext($im, 30, 0, 250, 230, $warna('#075535'), $tebal, $label);
+	for ($ukuran = 120; $ukuran > 40; $ukuran -= 4) { // kecilkan sampai muat di potongan 4:3 (x 200-1400)
+		$k = imagettfbbox($ukuran, 0, $tebal, $frasa);
+		if ($k[2] <= 1400 - 250 - 30) break;
 	}
-	imagettftext($im, $ukuran, -4, 260, 520, $warna('#17265f'), $tangan, $frasa);
-	imagettftext($im, 28, 0, 250, 830, $warna('#4c5a86'), $biasa, 'SD Negeri 1 Sumampir');
-	imagejpeg($im, $berkas, 85);
+	imagettftext($im, $ukuran, 0, 245, 430, $warna('#12291f'), $tebal, $frasa);
+	imagejpeg($im, $berkas, 88);
 }
 
 function slug($judul) { return trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($judul)), '-'); }
@@ -81,7 +81,7 @@ $berita = array(
 <li>kelas 5 dan 6: tarik tambang dan bakiak beregu.</li>
 </ul>
 <p>Yang dinilai bukan hanya siapa yang paling cepat, tetapi juga sportivitas. Pemenang mendapat hadiah alat tulis yang dibagikan setelah upacara 17 Agustus.</p>'),
-	array('2026-09-24 11:00:00', 1, 'Pendidikan', 'Belajar Bangun Datar dengan Lidi dan Plastisin', 'segitiga, persegi', '
+	array('2026-09-24 11:00:00', 1, 'Pendidikan', 'Belajar Bangun Datar dengan Lidi dan Plastisin', 'Segitiga, persegi', '
 <p>Pelajaran matematika kelas 4 tentang bangun datar dibuat lebih nyata. Siswa diminta membawa lidi dan plastisin dari rumah, lalu membentuk segitiga, persegi, dan trapesium di atas meja.</p>
 <p>Dengan memegang sendiri bangun yang dibuatnya, siswa lebih mudah menghitung jumlah sisi dan sudut, membandingkan panjang sisi, dan melihat perbedaan persegi dengan persegi panjang. Setelah itu mereka menggambar hasilnya di buku tulis dan menuliskan sifat-sifat setiap bangun.</p>
 <p>Guru kelas berencana memakai cara yang sama untuk materi bangun ruang di kelas 5, dengan kerangka kubus dan balok dari lidi.</p>'),

@@ -74,7 +74,7 @@
           highlightFill: warna.getPropertyValue('--tinta').trim(),
           data: <?php echo json_encode(array_map('intval', array_column($visitor, 'jumlah'))); ?>
         }]
-      }, { responsive: true, barShowStroke: false, scaleBeginAtZero: true, scaleShowVerticalLines: false, scaleGridLineColor: warna.getPropertyValue('--garis').trim(), scaleFontFamily: 'Andika, sans-serif', tooltipTemplate: 'Tanggal <%= label %>: <%= value %> pengunjung' });
+      }, { responsive: true, barShowStroke: false, scaleBeginAtZero: true, scaleShowVerticalLines: false, scaleGridLineColor: warna.getPropertyValue('--garis').trim(), scaleFontFamily: '"Plus Jakarta Sans", sans-serif', tooltipTemplate: 'Tanggal <%= label %>: <%= value %> pengunjung' });
     </script>
   <?php endif; ?>
 </body>

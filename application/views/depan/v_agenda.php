@@ -8,7 +8,7 @@ foreach ($data->result() as $row): ?>
             <h2 class="isi judul-kelompok"><?php echo $row->lewat ? 'Sudah lewat' : 'Akan datang'; ?></h2>
         </div>
     <?php endif; ?>
-    <article class="catatan baris akan<?php echo $row->lewat ? ' lewat' : ''; ?>" id="a<?php echo $row->agenda_id; ?>">
+    <article class="catatan baris<?php echo $row->lewat ? ' lewat' : ''; ?>" id="a<?php echo $row->agenda_id; ?>">
         <div class="pinggir"><span class="tgl"><?php echo rentang_indo($row->agenda_mulai, $row->agenda_selesai); ?></span></div>
         <div class="isi">
             <h3><?php echo html_escape($row->agenda_nama); ?></h3>

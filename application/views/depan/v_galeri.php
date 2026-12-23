@@ -8,7 +8,7 @@ foreach ($album as $nama => $foto): ?>
         <div class="pinggir"><h2 class="tgl"><?php echo html_escape($nama); ?></h2> <?php echo count($foto); ?> foto</div>
         <div class="isi foto-kisi">
             <?php foreach ($foto as $row): ?>
-                <a class="akan" href="<?php echo base_url('assets/images/' . $row->galeri_gambar); ?>"><img src="<?php echo base_url('assets/images/' . $row->galeri_gambar); ?>" loading="lazy" alt="<?php echo html_escape($row->galeri_judul); ?>"></a>
+                <a href="<?php echo base_url('assets/images/' . $row->galeri_gambar); ?>"><img src="<?php echo base_url('assets/images/' . $row->galeri_gambar); ?>" loading="lazy" alt="<?php echo html_escape($row->galeri_judul); ?>"></a>
             <?php endforeach; ?>
         </div>
     </section>
